@@ -31,8 +31,11 @@ adb push sample3.mp4 "/sdcard/khtest/random001.mp4" >/dev/null
 adb shell mv "/sdcard/khtest/umi-pool.mp4" "/sdcard/khtest/うみ体育生泳池.mp4"
 adb shell mv "/sdcard/khtest/SATOSHI-socks.mp4" "/sdcard/khtest/SATOSHI白袜.mp4"
 
-adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1
+adb shell am start -W -n $PKG/.MainActivity
 sleep 5; shot 01-launch
+echo "PIDOF $(adb shell pidof $PKG)"
+adb shell dumpsys activity activities | grep -m3 -i "khyingku\|topResumed"
+adb logcat -d | grep -i "khyingku" | tail -20
 if wait_text "添加视频文件夹"; then say launch_empty PASS; else say launch_empty FAIL; adb logcat -d | grep -A5 "FATAL\|AndroidRuntime" | tail -30; exit 1; fi
 
 adb shell am start -n $PKG/.MainActivity --es add_path /sdcard/khtest >/dev/null
