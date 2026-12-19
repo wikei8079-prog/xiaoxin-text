@@ -166,7 +166,8 @@ tap "喜欢"; dump
 grep -q "未分类(1197)" ui.xml && say sort_inbox_updated PASS || say sort_inbox_updated FAIL
 for i in 1 2 3 4 5 6; do dump; grep -q "极品(4)" ui.xml && break; scroll_down; done
 dump; grep -q "极品(4)" ui.xml && say sort_group_updated PASS || say sort_group_updated FAIL
-tap "开始快速整理"; sleep 2; scroll_up; dump
+scroll_up; scroll_up; scroll_up; scroll_up; scroll_up; scroll_up
+tap "开始快速整理"; sleep 2; dump
 grep -q "4 / 1200" ui.xml && say sort_resume PASS || say sort_resume FAIL
 scroll_down; tap "撤销上一步"; sleep 1; scroll_up; scroll_up; dump
 grep -q "3 / 1200" ui.xml && say sort_undo PASS || say sort_undo FAIL
