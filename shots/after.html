@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kei's Life</title>
+<style>
+:root{--bg:#F6F3EC;--paper:#FBF9F4;--card:#FFFFFF;--ink:#22344A;--sub:#8494A7;--line:#E7E1D4;--sea:#2E4A67;--mist:#718CA8;--mistbg:#E8EEF3;--sand:#E9DFC9;--sandbg:#F3ECDC;--sage:#7E9B84;--green:#2E7D5B;--greenbg:#E6F0E9;--gold:#B08A3E;--goldbg:#F7EED8;--red:#B5503C;--nav:rgba(251,249,244,.92);--serif:"Songti SC","Noto Serif SC","STSong",serif}
+html[data-theme=dark]{--bg:#141C26;--paper:#182230;--card:#1D2938;--ink:#E8EEF4;--sub:#94A6B8;--line:#2A394B;--sea:#A9C6E0;--mist:#8AA8C4;--mistbg:#22344A;--sand:#4A4232;--sandbg:#2B2A20;--sage:#93B29A;--green:#6FC49C;--greenbg:#173026;--gold:#D9B264;--goldbg:#2E2716;--red:#E08A76;--nav:rgba(20,28,38,.92)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.6;padding-bottom:calc(96px + env(safe-area-inset-bottom));overflow-x:hidden;word-break:break-word}
+.page{display:none;max-width:600px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 20px 10px}
+.page.on{display:block;animation:pagein .32s cubic-bezier(.22,.8,.3,1)}
+@keyframes pagein{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.page.on,#sheet{animation:none}*{transition:none!important}}
+h1{font-family:var(--serif);font-size:31px;font-weight:600;margin:3px 0 2px;letter-spacing:1px;color:var(--ink)}
+.sub{color:var(--sub);font-size:13px}
+.kicker{font-size:10.5px;letter-spacing:3.2px;color:var(--mist);font-weight:700;text-transform:uppercase}
+.mast{padding:6px 0 14px;border-bottom:2px solid var(--ink);margin-bottom:4px}
+.mast .brand{font-family:var(--serif);font-size:34px;letter-spacing:.5px;line-height:1.15}
+.mast .brand em{font-style:normal;color:var(--mist)}
+.mast-row{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+.datenum{font-family:var(--serif);font-size:52px;line-height:.95;color:var(--sea);text-align:right}
+.datenum small{display:block;font-size:11px;letter-spacing:2.5px;color:var(--sub);font-family:inherit;margin-top:4px}
+.hero-greet{font-family:var(--serif);font-size:17.5px;margin:14px 0 2px;color:var(--sea)}
+.sec{padding:20px 0 6px;border-top:1px solid var(--line);margin-top:14px}
+.sec:first-of-type{border-top:none}
+.sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.sec-head h3{font-family:var(--serif);font-size:18px;font-weight:600;margin:0;letter-spacing:.5px}
+.sec-head .en{font-size:9.5px;letter-spacing:2.4px;color:var(--mist);font-weight:700}
+.sec-head .tag{margin-left:auto;font-size:12px;color:var(--sub)}
+.card{padding:18px 0 8px;margin:10px 0;border-top:1px solid var(--line)}
+.card h3{font-family:var(--serif);margin:0 0 10px;font-size:17px;font-weight:600;display:flex;align-items:baseline;gap:9px;letter-spacing:.5px}
+.card h3 .tag{margin-left:auto;font-size:12px;color:var(--sub);font-weight:400;font-family:inherit}
+.card.solid,.card[style*="background"]{background:var(--sandbg)!important;border:none;border-radius:4px 22px 4px 22px;padding:18px 18px 12px}
+details.card summary{cursor:pointer;font-family:var(--serif);font-weight:600;font-size:17px;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+.btn{display:inline-block;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:9px 15px;font-size:14px;cursor:pointer;transition:transform .12s,background .15s,opacity .15s;font-family:inherit}
+.btn:active{transform:scale(.96);opacity:.85}
+.btn.pri{background:var(--sea);color:#FBF9F4;border-color:var(--sea)}
+html[data-theme=dark] .btn.pri{color:#101926}
+.btn.grn{background:var(--green);color:#fff;border-color:var(--green)}
+.btn.warn{color:var(--red);border-color:transparent}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:10px}
+.btn.block{display:block;width:100%;text-align:center;margin:9px 0}
+input[type=text],input[type=number],input[type=date],textarea,select{width:100%;border:1px solid transparent;background:var(--paper);color:var(--ink);border-radius:13px;padding:11px 13px;font-size:15px;margin:5px 0;font-family:inherit;outline:none;transition:border-color .15s,background .15s}
+input:focus,textarea:focus,select:focus{border-color:var(--mist);background:var(--card)}
+textarea{min-height:76px;resize:vertical}
+label.fl{font-size:12.5px;color:var(--sub);display:block;margin-top:10px;letter-spacing:.5px}
+input[type=checkbox]{accent-color:var(--sea)}
+input[type=range]{accent-color:var(--mist)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:7px 12px;font-size:13.5px;cursor:pointer;transition:all .15s;font-family:inherit}
+.chip:active{transform:scale(.95)}
+.chip.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.grn.sel{background:var(--green);border-color:var(--green);color:#fff}
+.row{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}
+.mut{color:var(--sub);font-size:13px}
+.empty{text-align:left;color:var(--sub);padding:14px 2px;font-size:13.5px}
+.empty .big{font-family:var(--serif);font-size:16px;color:var(--ink);margin-bottom:3px}
+.item{padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .del{color:var(--sub);background:none;border:none;font-size:17px;cursor:pointer;padding:4px}
+.done-txt{text-decoration:line-through;color:var(--sub)}
+.bar{height:5px;background:var(--mistbg);border-radius:99px;overflow:hidden;margin:9px 0}
+.bar>i{display:block;height:100%;background:var(--mist);border-radius:99px;transition:width .45s}
+.bar.g>i{background:var(--sage)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dir-card{border-top:2px solid var(--mist);padding:12px 2px 6px}
+.dir-card .en{font-size:10px;letter-spacing:2.6px;color:var(--mist);font-weight:700}
+.dir-card .nm{font-family:var(--serif);font-size:16.5px;font-weight:600;margin:3px 0 5px}
+.dir-card .num{font-family:var(--serif);font-size:27px;color:var(--sea)}
+.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.stat:last-child{border:none}
+.cover{position:relative;overflow:hidden;border-radius:6px 26px 6px 26px;color:#F7F3E8;padding:20px;min-height:172px;display:flex;flex-direction:column;justify-content:flex-end;margin:14px 0}
+.cover .ct{font-family:var(--serif);font-size:23px;line-height:1.35;position:relative;z-index:2}
+.cover .cs{font-size:12.5px;opacity:.88;position:relative;z-index:2;margin-top:5px}
+.cover .ck{font-size:10px;letter-spacing:3px;font-weight:700;opacity:.85;position:relative;z-index:2}
+.cover .big{position:absolute;right:-6px;top:-26px;font-family:var(--serif);font-size:150px;opacity:.16;line-height:1;z-index:1}
+.cover .ring{position:absolute;border:1.5px solid rgba(247,243,232,.4);border-radius:50%;z-index:1}
+.c1{background:linear-gradient(140deg,#39597A,#718CA8 62%,#A9BCCB)}
+.c2{background:linear-gradient(140deg,#5C7263,#8AA58E 60%,#C4CDB4)}
+.c3{background:linear-gradient(140deg,#8A6B45,#B99B6B 58%,#DCC79E)}
+.c4{background:linear-gradient(140deg,#2E4A67,#4E6E8C 55%,#93A9BC)}
+.c5{background:linear-gradient(140deg,#6E7F6A,#9AA88F 60%,#CBD2B8)}
+.c6{background:linear-gradient(140deg,#7A6A55,#A6906F 58%,#CDBB9C)}
+.cover.tall{min-height:230px}.cover.short{min-height:126px}
+.cover.tpl2{border-radius:26px 6px 26px 6px;justify-content:flex-start}
+.cover.tpl3{border-radius:6px;text-align:center;align-items:center;justify-content:center}
+.hscroll{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.hcard{flex:0 0 62%;max-width:250px}
+.hcard .cover{margin:0;min-height:138px}
+.hcard .ht{font-weight:600;margin-top:9px;font-size:14.5px}
+.tl{position:relative;padding-left:56px}
+.tl:before{content:"";position:absolute;left:44px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tl .ti{position:relative;padding:9px 0;border-bottom:1px solid var(--line)}
+.tl .ti:last-child{border:none}
+.tl .tm{position:absolute;left:-56px;top:12px;width:38px;text-align:right;font-size:11.5px;color:var(--mist);font-weight:700;letter-spacing:.5px}
+.tl .ti:before{content:"";position:absolute;left:-15.5px;top:16px;width:7px;height:7px;border-radius:50%;background:var(--bg);border:2px solid var(--mist)}
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:10px 0}
+.qgrid button{border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:13px 2px 10px;font-size:12.5px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:inherit;transition:all .15s}
+.qgrid button svg{width:22px;height:22px;stroke:var(--sea);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.qgrid button.sel{background:var(--mistbg);border-color:var(--mist)}
+.qgrid button:active{transform:scale(.95)}
+.photowall{columns:2;column-gap:12px}
+.photowall figure{margin:0 0 12px;break-inside:avoid}
+.photowall img{width:100%;border-radius:4px 18px 4px 18px;display:block}
+.photowall figcaption{font-size:12px;color:var(--sub);margin-top:5px}
+img.photo{width:100%;border-radius:4px 18px 4px 18px;margin:9px 0;display:block}
+img{max-width:100%}
+#nav{position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));background:var(--nav);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:26px;display:flex;padding:7px 6px;z-index:50;box-shadow:0 10px 30px rgba(34,52,74,.13);max-width:572px;margin:0 auto}
+#nav button{flex:1;background:none;border:none;color:var(--sub);font-size:11px;padding:5px 0 3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-family:inherit;position:relative;transition:color .15s}
+#nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#nav button.on{color:var(--sea);font-weight:700}
+#nav button.on:after{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold);position:absolute;bottom:-1px}
+#nav button.on.deer{color:var(--green)}
+#nav button:active{transform:scale(.93)}
+#toast{position:fixed;left:50%;bottom:108px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:all .3s;z-index:99;max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#sheetWrap{display:none;position:fixed;inset:0;background:rgba(24,36,50,.45);z-index:80}
+#sheet{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--paper);border-radius:26px 26px 0 0;padding:14px 20px calc(20px + env(safe-area-inset-bottom));animation:up .3s cubic-bezier(.22,.8,.3,1);max-width:600px;margin:0 auto}
+#sheet:before{content:"";display:block;width:38px;height:4.5px;border-radius:99px;background:var(--line);margin:0 auto 14px}
+@keyframes up{from{transform:translateY(46px);opacity:0}}
+#sheet h3{font-family:var(--serif);margin:0 0 6px;font-size:18px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:13px}
+.cal .hd{color:var(--sub);font-size:12px;padding:4px 0}
+.cal .d{padding:8px 0;border-radius:11px;cursor:pointer;position:relative}
+.cal .d.has{background:var(--mistbg)}
+.cal .d.ok{background:var(--greenbg);color:var(--green);font-weight:600}
+.cal .d.fail{background:#F7E8E4;color:var(--red)}
+html[data-theme=dark] .cal .d.fail{background:#38231E}
+.cal .d.today{outline:2px solid var(--mist)}
+.cal .d.fut{opacity:.35}
+#fx{position:fixed;inset:0;display:none;z-index:90;pointer-events:none}
+#fxtxt{display:none;position:fixed;left:0;right:0;top:34%;text-align:center;z-index:91;pointer-events:none}
+#fxtxt .t{font-family:var(--serif);font-size:31px;font-weight:700;color:var(--sea);text-shadow:0 2px 16px var(--bg)}
+#fxtxt .s{color:var(--sub);margin-top:6px}
+.breath{width:154px;height:154px;border-radius:50%;border:2.5px solid var(--green);margin:16px auto;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:34px;color:var(--green);transition:transform 4s ease-in-out}
+.breath.in{transform:scale(1.16)}
+.ach{display:inline-block;border:1px solid var(--line);border-radius:11px;padding:8px 12px;margin:4px 4px 0 0;font-size:13px;color:var(--sub)}
+.ach.got{color:var(--gold);border-color:var(--gold);background:var(--goldbg)}
+body.kb #nav{display:none}
+body.kb{padding-bottom:16px}
+#undoBar{display:none;position:fixed;left:50%;bottom:108px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 15px;border-radius:99px;font-size:14px;z-index:98;align-items:center;gap:12px;max-width:92vw}
+#undoBar button{background:none;border:none;color:var(--gold);font-size:14px;font-weight:700;cursor:pointer}
+@media (max-width:360px){.page{padding-left:15px;padding-right:15px}h1{font-size:27px}.mast .brand{font-size:29px}.datenum{font-size:43px}.grid2{gap:10px}.qgrid{grid-template-columns:repeat(4,1fr);gap:7px}}
+</style></head><body>
+<div id="app"></div>
+<nav id="nav"></nav>
+<div id="sheetWrap"><div id="sheet"></div></div>
+<div id="toast"></div><div id="undoBar"><span id="undoTxt"></span><button data-act="undo-del">撤销</button></div><canvas id="fx"></canvas>
+<div id="fxtxt"><div class="t" id="fxTitle"></div><div class="s" id="fxSub"></div></div>
+<script>
+"use strict";
+/* Kei's Life 10.2 · 本地优先 · 无云同步 · 无任何凭证 */
+var KEY="jieDeerV1",BKEY="jieDeerV1_backup_pre9",BKEY10="jieDeerV1_backup_pre10",BKEY11="jieDeerV1_backup_pre11",BKEY12="jieDeerV1_backup_pre12",PKEY="jieDeerPhotos",IKEY="jieDeerV1_backup_preimport";
+function pad(n){return(n<10?"0":"")+n}
+function dstr(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function today(){return dstr(new Date())}
+function parseD(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function mondayOf(s){var d=parseD(s),w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return dstr(d)}
+function addDays(s,n){var d=parseD(s);d.setDate(d.getDate()+n);return dstr(d)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function uid(p){return p+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36)}
+var DIRS={body:{en:"BODY",n:"身体与形象",goal:2,ex:"健身 · 散步 · 皮肤护理 · 理发 · 穿搭 · 体态"},
+people:{en:"PEOPLE",n:"关系与社交",goal:1,ex:"约朋友 · 聚会 · 认识新朋友 · 联系老朋友"},
+skills:{en:"SKILLS",n:"能力与未来",goal:2,ex:"编程 · AI 应用 · 网络安全 · 项目 · 职业探索"},
+exp:{en:"EXPERIENCES",n:"体验与回忆",goal:1,ex:"新地方 · 展览 · 新餐厅 · 活动 · 拍照"}};
+function defaultGoals(){var g={};for(var k in DIRS)g[k]=DIRS[k].goal;return g}
+function migrateData(S){
+  if(!S||typeof S!=="object")S={};
+  var fromVer=S.schemaVer||0;
+  var migrated=fromVer!==12;
+  S.settings=S.settings||null;S.checkins=S.checkins||{};S.urges=S.urges||[];
+  S.posts=S.posts||[];S.quests=S.quests||{};S.questClear=S.questClear||{};
+  S.life=S.life||[];S.wishes=S.wishes||[];S.plans=S.plans||{};
+  S.dayMeta=S.dayMeta||{};S.budget=S.budget||2000;
+  if(!Array.isArray(S.actions))S.actions=[];
+  if(!Array.isArray(S.projects))S.projects=[];
+  if(!S.explore||typeof S.explore!=="object")S.explore={fav:[],done:{}};
+  if(!Array.isArray(S.explore.fav))S.explore.fav=[];
+  if(!S.explore.done||typeof S.explore.done!=="object")S.explore.done={};
+  if(!Array.isArray(S.explore.custom))S.explore.custom=[];
+  if(!S.explore.seen||typeof S.explore.seen!=="object")S.explore.seen={};
+  if(!Array.isArray(S.explore.liked))S.explore.liked=[];
+  if(!Array.isArray(S.interests))S.interests=[];
+  if(!Array.isArray(S.people))S.people=[];
+  if(!S.challenges||typeof S.challenges!=="object")S.challenges={};
+  if(!S.monthly||typeof S.monthly!=="object")S.monthly={};
+  if(!Array.isArray(S.places))S.places=[];
+  if(!Array.isArray(S.sounds))S.sounds=[];
+  if(!Array.isArray(S.capsules))S.capsules=[];
+  if(!S.yearly||typeof S.yearly!=="object")S.yearly={};
+  if(!S.weeklyMoments||typeof S.weeklyMoments!=="object")S.weeklyMoments={};
+  if(!S.prefs||typeof S.prefs!=="object")S.prefs={};
+  if(!S.prefs.personalize||typeof S.prefs.personalize!=="object")S.prefs.personalize={};
+  var pz=S.prefs.personalize;
+  if(pz.enabled==null)pz.enabled=true;
+  if(!pz.cats||typeof pz.cats!=="object")pz.cats={};
+  ["interests","explore","topics","people","places"].forEach(function(k){if(pz.cats[k]==null)pz.cats[k]=true});
+  if(!Array.isArray(pz.hiddenTopics))pz.hiddenTopics=[];
+  if(!Array.isArray(pz.dismissed))pz.dismissed=[];
+  if(!pz.reminder)pz.reminder="low";
+  if(pz.relaxed==null)pz.relaxed=false;
+  if(pz.lastRemind==null)pz.lastRemind="";
+  if(!S.weeklyReviews||typeof S.weeklyReviews!=="object")S.weeklyReviews={};
+  if(!S.growth||typeof S.growth!=="object")S.growth={};
+  if(!S.growth.goals)S.growth.goals=defaultGoals();
+  for(var k in DIRS)if(!(S.growth.goals[k]>0))S.growth.goals[k]=DIRS[k].goal;
+  if(!S.prefs||typeof S.prefs!=="object")S.prefs={};
+  if(!S.prefs.theme)S.prefs.theme="light";
+  if(migrated){S.schemaVer=12;S.migratedAt=Date.now();delete S.sync;}
+  S.updatedAt=S.updatedAt||0;
+  return{S:S,migrated:migrated,fromVer:fromVer};
+}
+function growthPoints(S){
+  var seen={},pts=0;
+  (S.actions||[]).forEach(function(a){if(!a||!a.id||seen[a.id])return;seen[a.id]=1;pts+=1+(a.special?1:0)});
+  (S.wishes||[]).forEach(function(w){if(w&&w.done)pts+=1});
+  return pts;
+}
+function weekActions(S,anyDay){var m=mondayOf(anyDay),e=addDays(m,7);
+  return (S.actions||[]).filter(function(a){return a.date>=m&&a.date<e})}
+function weekCountByDir(S,anyDay){var c={body:0,people:0,skills:0,exp:0};
+  weekActions(S,anyDay).forEach(function(a){if(c[a.dir]!=null)c[a.dir]++});return c}
+function weekGoalTotal(S){var g=(S.growth&&S.growth.goals)||defaultGoals(),t=0;for(var k in DIRS)t+=g[k]||0;return t}
+
+/* ===== 第二阶段核心逻辑（纯函数，可测试） ===== */
+function exploreScore(item,state,now){
+  var s=0,id=item.id;
+  if(state.fav.indexOf(id)>=0)s+=30;
+  if(state.liked.indexOf(id)>=0)s+=20;
+  if(state.done[id])s-=15;
+  var seen=state.seen[id];
+  if(seen){var days=(now-seen)/864e5;if(days<1)s-=60;else if(days<3)s-=35;else if(days<7)s-=15;}
+  return s;
+}
+function filterExplore(items,f){
+  return items.filter(function(e){
+    if(f.cat&&f.cat!=="all"&&e.cat!==f.cat)return false;
+    if(f.time==="short"&&!(e.mins<=30))return false;
+    if(f.time==="mid"&&!(e.mins>30&&e.mins<=90))return false;
+    if(f.time==="long"&&!(e.mins>90))return false;
+    if(f.tag==="low"&&!e.low)return false;
+    if(f.tag==="campus"&&!e.campus)return false;
+    if(f.tag==="solo"&&e.who==="多人")return false;
+    if(f.tag==="multi"&&e.who==="独处")return false;
+    if(f.tag==="fav"&&!e.fav)return false;
+    return true});
+}
+function recommendExplore(items,state,f,now,skip){
+  var list=filterExplore(items,f||{});
+  if(!list.length)return null;
+  var scored=list.map(function(e,i){return{e:e,sc:exploreScore(e,state,now),i:i}})
+    .sort(function(a,b){return b.sc-a.sc||a.i-b.i});
+  var top=scored.slice(0,Math.min(5,scored.length));
+  return top[(skip||0)%top.length].e;
+}
+var CHALLENGE_POOL=[
+["主动约一个朋友","people"],["去一个没去过的地方","exp"],["完成一个小作品","skills"],
+["体验一种新活动","exp"],["主动认识一个新的人","people"],["完成一次一直想做的小事","exp"],
+["认真运动三次","body"],["给家人打个电话","people"],["学一个新技能的入门","skills"],
+["拍一组生活照片","exp"],["整理一次自己的空间","body"],["读完一本书的三分之一","skills"],
+["尝试一种没吃过的食物","exp"],["早睡三天","body"],["和朋友一起做件事","people"],
+["把一个想法做成原型","skills"],["去操场看一次日落","exp"],["写一篇长一点的感想","exp"]];
+function weekSeed(week){var s=0;for(var i=0;i<week.length;i++)s=(s*31+week.charCodeAt(i))%9973;return s}
+function ensureChallenges(S,week){
+  if(!S.challenges[week]||!Array.isArray(S.challenges[week].items)){
+    var seed=weekSeed(week),items=[],used={};
+    for(var i=0;items.length<3;i++){var cid=(seed+i*5)%CHALLENGE_POOL.length;
+      if(used[cid])continue;used[cid]=1;items.push({cid:cid,status:"active"})}
+    S.challenges[week]={items:items};
+  }
+  return S.challenges[week];
+}
+function replaceChallenge(S,week,idx){
+  var ch=ensureChallenges(S,week),used={};
+  ch.items.forEach(function(x){used[x.cid]=1});
+  for(var i=0;i<CHALLENGE_POOL.length;i++){
+    var cid=(ch.items[idx].cid+1+i)%CHALLENGE_POOL.length;
+    if(!used[cid]){ch.items[idx]={cid:cid,status:"active"};return ch.items[idx]}}
+  return null;
+}
+function completeChallenge(S,week,idx,date,ts){
+  var ch=ensureChallenges(S,week),it=ch.items[idx];
+  if(!it||it.status==="done")return null;
+  var aid="ch-"+week+"-"+it.cid;
+  if(S.actions.some(function(a){return a.id===aid})){it.status="done";return null}
+  var c=CHALLENGE_POOL[it.cid];
+  var act={id:aid,date:date,ts:ts,dir:c[1],name:"每周挑战："+c[0],note:"",minutes:null,special:false};
+  S.actions.push(act);
+  S.life.push({id:"chl-"+week+"-"+it.cid,ts:ts,date:date,type:"special",text:"完成了本周挑战："+c[0]});
+  it.status="done";it.doneAt=date;
+  return act;
+}
+var INTEREST_TYPES=["电影","动漫","电视剧","音乐","地点","活动","技能","其他想法"];
+var INTEREST_STATUS=["想尝试","正在体验","已体验","暂时搁置"];
+function setInterestStatus(it,status,ts){
+  if(INTEREST_STATUS.indexOf(status)<0)return false;
+  it.status=status;it.updatedAt=ts;
+  if(status==="已体验"&&!it.doneAt)it.doneAt=ts;
+  return true;
+}
+function collectMonthly(S,ym){
+  var acts=(S.actions||[]).filter(function(a){return a.date&&a.date.slice(0,7)===ym});
+  var mems=[];
+  (S.life||[]).forEach(function(e){if(e.date&&e.date.slice(0,7)===ym)
+    mems.push({id:e.id,date:e.date,ts:e.ts,type:e.type,text:e.text,photo:e.photo,place:e.place,personId:e.personId,amount:e.amount})});
+  (S.posts||[]).forEach(function(p){var d=new Date(p.ts),ds=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+    if(ds.slice(0,7)===ym)mems.push({id:p.id,date:ds,ts:p.ts,type:"thought",text:p.text,photo:p.photo,personId:p.personId})});
+  mems.sort(function(a,b){return a.ts-b.ts});
+  var peopleById={};(S.people||[]).forEach(function(p){peopleById[p.id]=p.name});
+  var places={},people={},songs=[],films=[];
+  mems.forEach(function(m){
+    if(m.place)places[m.place]=1;
+    if(m.personId&&peopleById[m.personId])people[peopleById[m.personId]]=1;
+    if(m.type==="person")people[m.text]=1;
+    if(m.type==="song")songs.push(m.text);
+    if(m.type==="movie")films.push(m.text);
+  });
+  (S.interests||[]).forEach(function(it){
+    if(it.status==="已体验"&&it.doneAt&&dstr(new Date(it.doneAt)).slice(0,7)===ym){
+      if(it.type==="音乐")songs.push(it.title);
+      if(["电影","动漫","电视剧"].indexOf(it.type)>=0)films.push(it.title);
+      if(it.type==="地点")places[it.title]=1;
+    }});
+  var spend=mems.filter(function(m){return m.type==="spend"&&m.amount})
+    .reduce(function(s,m){return s+(+m.amount||0)},0);
+  var okDays=Object.keys(S.checkins||{}).filter(function(k){
+    return k.slice(0,7)===ym&&S.checkins[k].status==="ok"}).length;
+  return{ym:ym,actions:acts,mems:mems,
+    photos:mems.filter(function(m){return m.photo}).concat(acts.filter(function(a){return a.photo})),
+    places:Object.keys(places),people:Object.keys(people),songs:songs,films:films,
+    thoughts:mems.filter(function(m){return m.type==="thought"}),
+    special:acts.filter(function(a){return a.special}),spend:spend,okDays:okDays};
+}
+
+/* ===== 第三阶段核心逻辑（纯函数，可测试） ===== */
+function photoBytes(photos){var n=0;(photos||[]).forEach(function(ph){n+=(ph.data?ph.data.length:0)+200});return n}
+function capacityLevel(bytes){ /* localStorage 常见上限约 5MB（字符数） */
+  if(bytes>=4200000)return"full";if(bytes>=3200000)return"warn";return"ok"}
+function filterPhotos(photos,f){
+  return (photos||[]).filter(function(ph){
+    if(f.month&&ph.date.slice(0,7)!==f.month)return false;
+    if(f.cat&&f.cat!=="all"&&ph.cat!==f.cat)return false;
+    if(f.personId&&ph.personId!==f.personId)return false;
+    if(f.place&&ph.place!==f.place)return false;
+    return true}).sort(function(a,b){return b.ts-a.ts});
+}
+function capsuleState(cap,todayStr){
+  if(!cap)return"missing";
+  return todayStr>=cap.openDate?"due":"locked";
+}
+function capsuleDaysLeft(cap,todayStr){
+  return Math.round((parseD(cap.openDate)-parseD(todayStr))/864e5);
+}
+function collectYearly(S,photos,year){
+  var acts=(S.actions||[]).filter(function(a){return a.date&&a.date.slice(0,4)===year});
+  var mems=[];
+  (S.life||[]).forEach(function(e){if(e.date&&e.date.slice(0,4)===year)
+    mems.push({id:e.id,src:"life",date:e.date,ts:e.ts,type:e.type,text:e.text,place:e.place,personId:e.personId,annual:!!e.annual})});
+  (S.posts||[]).forEach(function(p){var ds=dstr(new Date(p.ts));
+    if(ds.slice(0,4)===year)mems.push({id:p.id,src:"post",date:ds,ts:p.ts,type:"thought",text:p.text,personId:p.personId,annual:!!p.annual})});
+  mems.sort(function(a,b){return a.ts-b.ts});
+  var phs=(photos||[]).filter(function(ph){return ph.date&&ph.date.slice(0,4)===year});
+  var months=[];
+  for(var m=1;m<=12;m++){var ym=year+"-"+pad(m);
+    var mm=mems.filter(function(x){return x.date.slice(0,7)===ym});
+    var ma=acts.filter(function(x){return x.date.slice(0,7)===ym});
+    var mp=phs.filter(function(x){return x.date.slice(0,7)===ym});
+    var rep=mm.filter(function(x){return x.annual})[0]||ma.filter(function(x){return x.special})[0]||mm[0]||ma[0]||null;
+    months.push({ym:ym,mems:mm.length,actions:ma.length,photos:mp.length,rep:rep})}
+  var peopleById={};(S.people||[]).forEach(function(p){peopleById[p.id]=p.name});
+  var people={},places={},songs={},films={};
+  mems.forEach(function(x){if(x.place)places[x.place]=1;
+    if(x.personId&&peopleById[x.personId])people[peopleById[x.personId]]=1;
+    if(x.type==="song")songs[x.text]=1;if(x.type==="movie")films[x.text]=1});
+  phs.forEach(function(ph){if(ph.place)places[ph.place]=1;
+    if(ph.personId&&peopleById[ph.personId])people[peopleById[ph.personId]]=1});
+  (S.places||[]).forEach(function(pl){if(pl.date&&pl.date.slice(0,4)===year)places[pl.name]=1});
+  (S.sounds||[]).forEach(function(sd){if(sd.date&&sd.date.slice(0,4)===year){
+    if(sd.kind==="歌曲")songs[sd.title]=1;else films[sd.title]=1}});
+  var byDir={body:0,people:0,skills:0,exp:0};
+  acts.forEach(function(a){if(byDir[a.dir]!=null)byDir[a.dir]++});
+  var okDays=Object.keys(S.checkins||{}).filter(function(k){
+    return k.slice(0,4)===year&&S.checkins[k].status==="ok"}).length;
+  return{year:year,months:months,actions:acts,mems:mems,photos:phs,byDir:byDir,okDays:okDays,
+    annualMoments:mems.filter(function(x){return x.annual}),
+    special:acts.filter(function(a){return a.special}),
+    people:Object.keys(people),places:Object.keys(places),
+    songs:Object.keys(songs),films:Object.keys(films)};
+}
+
+function weekMomentCandidates(S,anyDay){
+  var m=mondayOf(anyDay),e=addDays(m,7),out=[];
+  (S.life||[]).forEach(function(x){if(x.date>=m&&x.date<e)
+    out.push({id:"life:"+x.id,date:x.date,text:x.text,photo:x.photo||null,
+      score:(x.annual?3:0)+(x.photo?2:0)+(x.type==="special"?2:0)})});
+  (S.posts||[]).forEach(function(x){var ds=dstr(new Date(x.ts));
+    if(ds>=m&&ds<e)out.push({id:"post:"+x.id,date:ds,text:x.text,photo:x.photo||null,score:x.annual?3:1})});
+  (S.actions||[]).forEach(function(x){if(x.date>=m&&x.date<e)
+    out.push({id:"act:"+x.id,date:x.date,text:x.name,photo:x.photo||null,
+      score:(x.special?3:0)+(x.photo?2:0)})});
+  return out.sort(function(a,b){return b.score-a.score||(a.date<b.date?-1:1)});
+}
+
+/* ===== 第五阶段：本地洞察（纯函数，无外部 AI） ===== */
+function buildInsights(S){
+  var pz=(S.prefs&&S.prefs.personalize)||{};
+  if(pz.enabled===false)return[];
+  var cats=pz.cats||{},hidden=pz.hiddenTopics||[],dismissed=pz.dismissed||[],out=[];
+  function push(id,kind,text,basis){if(dismissed.indexOf(id)<0)out.push({id:id,kind:kind,text:text,basis:basis})}
+  if(cats.interests!==false){
+    var byType={},unexp=[];
+    (S.interests||[]).forEach(function(it){byType[it.type]=(byType[it.type]||0)+1;
+      if(it.status==="想尝试")unexp.push(it)});
+    Object.keys(byType).sort(function(a,b){return byType[b]-byType[a]}).slice(0,2).forEach(function(k){
+      if(hidden.indexOf("interest:"+k)>=0)return;
+      push("interest:"+k,"收藏","你收藏的「"+k+"」比较多，有 "+byType[k]+" 条。频率不等于喜好，只是回看时有个线索。",
+        "依据：兴趣收藏夹中类型为"+k+"的条目数")});
+    if(unexp.length)push("unexp","收藏","有 "+unexp.length+" 条收藏还停在「想尝试」，比如《"+unexp[0].title+"》。不急，想起来再说。",
+      "依据：状态为想尝试的收藏");
+  }
+  if(cats.explore!==false){
+    var doneCount=Object.keys((S.explore&&S.explore.done)||{}).length;
+    var favCount=((S.explore&&S.explore.fav)||[]).length;
+    if(doneCount)push("explore-done","探索","你已经完成过 "+doneCount+" 个生活探索。都是真实发生过的小事。",
+      "依据：探索完成记录");
+    if(favCount)push("explore-fav","探索","收藏了 "+favCount+" 个探索项目还没做完，留着慢慢来。",
+      "依据：探索收藏");
+  }
+  if(cats.topics!==false){
+    var byLifeType={};
+    (S.life||[]).forEach(function(e){byLifeType[e.type]=(byLifeType[e.type]||0)+1});
+    var top=Object.keys(byLifeType).sort(function(a,b){return byLifeType[b]-byLifeType[a]})[0];
+    if(top&&byLifeType[top]>=3&&hidden.indexOf("topic:"+top)<0)
+      push("topic:"+top,"主题","你的记录里「"+top+"」类出现了 "+byLifeType[top]+" 次。只是出现得多，不代表它定义你。",
+        "依据：生活记录分类计数");
+    var byDir={};
+    (S.actions||[]).forEach(function(a){byDir[a.dir]=(byDir[a.dir]||0)+1});
+    var topDir=Object.keys(byDir).sort(function(a,b){return byDir[b]-byDir[a]})[0];
+    if(topDir&&byDir[topDir]>=3&&hidden.indexOf("dir:"+topDir)<0)
+      push("dir:"+topDir,"行动","最近行动里「"+(DIRS[topDir]?DIRS[topDir].n:topDir)+"」占了 "+byDir[topDir]+" 次。其他方向慢慢来就好。",
+        "依据：行动记录方向计数");
+  }
+  if(cats.people!==false){
+    var byPerson={};
+    (S.life||[]).concat(S.posts||[]).forEach(function(e){if(e.personId)byPerson[e.personId]=(byPerson[e.personId]||0)+1});
+    var names={};(S.people||[]).forEach(function(p){names[p.id]=p.name});
+    var topP=Object.keys(byPerson).sort(function(a,b){return byPerson[b]-byPerson[a]})[0];
+    if(topP&&names[topP]&&byPerson[topP]>=2)
+      push("person:"+topP,"人物","和「"+names[topP]+"」有关的记录有 "+byPerson[topP]+" 条。共同经历在慢慢变多。",
+        "依据：关联该人物的回忆条数");
+  }
+  if(cats.places!==false){
+    var byPlace={};
+    (S.life||[]).forEach(function(e){if(e.place)byPlace[e.place]=(byPlace[e.place]||0)+1});
+    (S.places||[]).forEach(function(pl){byPlace[pl.name]=(byPlace[pl.name]||0)+1});
+    var topPl=Object.keys(byPlace).sort(function(a,b){return byPlace[b]-byPlace[a]})[0];
+    if(topPl&&byPlace[topPl]>=2&&hidden.indexOf("place:"+topPl)<0)
+      push("place:"+topPl,"地点","「"+topPl+"」在你的记录里出现了 "+byPlace[topPl]+" 次，像是个常去的地方。",
+        "依据：地点字段与足迹计数");
+  }
+  return out;
+}
+function shouldRemind(pz,todayStr){
+  if(!pz||pz.enabled===false)return false;
+  var f=pz.reminder||"low";
+  if(f==="off")return false;
+  if(!pz.lastRemind)return true;
+  var gap=Math.round((parseD(todayStr)-parseD(pz.lastRemind))/864e5);
+  return f==="weekly"?gap>=7:gap>=14;
+}
+function oldTimeCandidates(S,todayStr){
+  var out=[];
+  [30,90,180,365].forEach(function(days){
+    var target=addDays(todayStr,-days);
+    (S.life||[]).forEach(function(e){
+      if(Math.abs(Math.round((parseD(e.date)-parseD(target))/864e5))<=3)
+        out.push({kind:"memory",label:days+" 天前",date:e.date,text:e.text})});
+  });
+  (S.interests||[]).forEach(function(it){
+    if(it.status==="想尝试"&&it.createdAt&&Date.now()-it.createdAt>30*864e5)
+      out.push({kind:"interest",label:"收藏已久",date:dstr(new Date(it.createdAt)),text:it.title})});
+  (S.capsules||[]).forEach(function(c){
+    if(capsuleState(c,todayStr)==="due"&&!c.readAt)
+      out.push({kind:"capsule",label:"时间胶囊",date:c.openDate,text:c.title})});
+  return out.slice(0,5);
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={buildInsights:buildInsights,shouldRemind:shouldRemind,oldTimeCandidates:oldTimeCandidates,weekMomentCandidates:weekMomentCandidates,photoBytes:photoBytes,capacityLevel:capacityLevel,filterPhotos:filterPhotos,capsuleState:capsuleState,capsuleDaysLeft:capsuleDaysLeft,collectYearly:collectYearly,parseD:parseD,migrateData:migrateData,growthPoints:growthPoints,mondayOf:mondayOf,addDays:addDays,weekActions:weekActions,weekCountByDir:weekCountByDir,weekGoalTotal:weekGoalTotal,exploreScore:exploreScore,filterExplore:filterExplore,recommendExplore:recommendExplore,CHALLENGE_POOL:CHALLENGE_POOL,ensureChallenges:ensureChallenges,replaceChallenge:replaceChallenge,completeChallenge:completeChallenge,INTEREST_TYPES:INTEREST_TYPES,INTEREST_STATUS:INTEREST_STATUS,setInterestStatus:setInterestStatus,collectMonthly:collectMonthly,dstr:dstr};}
+</script>
+
+<script>
+/* ===== 数据加载与迁移 ===== */
+var S=null,PH={photos:[]},curPage="today",curSub=null,phFilter={month:"",cat:"all",personId:"",place:""},yearCursor=null,exFilter={cat:"all",time:"all",tag:"all"},exSkip=0,intFilter={type:"all",status:"all",q:""},pplQ="",monthCursor=null,calCursor=null,lifeCalCursor=null,memFilter="all",memQuery="",exploreIdx={},selQuick="sport",selMood="",selTrigger="",selMethod="",urgeOpen=false,randMem=null;
+(function load(){
+  var raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
+  var old=null;try{old=raw?JSON.parse(raw):null}catch(e){}
+  var r=migrateData(old);S=r.S;
+  if(r.migrated&&raw){try{var bk=r.fromVer>=11?BKEY12:(r.fromVer>=10?BKEY11:(r.fromVer>=9?BKEY10:BKEY));if(!localStorage.getItem(bk))localStorage.setItem(bk,raw)}catch(e){}}
+  try{var praw=localStorage.getItem(PKEY);if(praw){var pp=JSON.parse(praw);
+    if(pp&&Array.isArray(pp.photos))PH=pp}}catch(e){}
+  if(!S.settings)S.settings={name:"Kei",startDate:today(),target:30,motto:"认真生活，慢慢成为自己喜欢的人。"};
+  save(true);
+})();
+function save(skipTs){if(!skipTs)S.updatedAt=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("存储空间不足，照片可能太多了，先导出备份清理一下")}}
+function savePhotos(){
+  var bytes=photoBytes(PH.photos);
+  try{localStorage.setItem(PKEY,JSON.stringify(PH))}
+  catch(e){toast("照片存储空间不足，先导出含照片备份并删除一些照片");return false}
+  if(capacityLevel(bytes)==="warn")toast("照片占用约 "+(bytes/1048576).toFixed(1)+"MB，接近本地上限，记得导出备份");
+  if(capacityLevel(bytes)==="full")toast("照片占用约 "+(bytes/1048576).toFixed(1)+"MB，已接近上限，请导出备份并清理");
+  return true}
+function $(id){return document.getElementById(id)}
+var toastT=null;
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},2400)}
+function applyTheme(){var th=S.prefs.theme||"light";
+  var dark=th==="dark"||(th==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.setAttribute("data-theme",dark?"dark":"light")}
+var GREETS=["今天也可以慢慢来。","生活不需要每天都很精彩。","出去走走，说不定会遇到有趣的事情。","认真生活，慢慢成为自己喜欢的人。","允许今天什么都不做。","普通的日子也值得被记住。","先照顾好自己，再谈其他。"];
+var QUICK=[["sport","做了一件事","body"],["study","学了点东西","skills"],["social","遇见一个人","people"],["fresh","发现新东西","exp"],["food","一次消费",null],["person","好吃的东西",null],["song","听到一首歌",null],["thought","一段随想",null],["other","其他",null]];
+var QUICKN={};QUICK.forEach(function(q){QUICKN[q[0]]=q[1]});
+var OLDN={wake:"起床",food:"吃了什么",spend:"花钱",activity:"干了什么",meaning:"有意义",want:"想做想要",song:"好歌",person:"遇到的人",discover:"新发现",sleep:"睡觉",note:"随记",sport:"运动",study:"学习",social:"社交",fresh:"新鲜体验",thought:"生活感想",other:"其他",memory:"生活碎片",place:"地点",movie:"电影动漫",special:"特别经历"};
+function lifeName(t){return OLDN[t]||t||"记录"}
+function fmtDate(s){var d=parseD(s);return (d.getMonth()+1)+"月"+d.getDate()+"日"}
+function weekLabel(s){var m=mondayOf(s);return fmtDate(m)+" – "+fmtDate(addDays(m,6))}
+function plansToday(){var t=today();S.plans[t]=S.plans[t]||[];
+  S.plans[t]=S.plans[t].map(function(p){return typeof p==="string"?{id:uid("pl"),text:p,done:false}:p});return S.plans[t]}
+function streak(){var n=0,d=today();if(!S.checkins[d])d=addDays(d,-1);
+  while(S.checkins[d]&&S.checkins[d].status==="ok"){n++;d=addDays(d,-1)}return n}
+function totalOk(){var n=0;for(var k in S.checkins)if(S.checkins[k].status==="ok")n++;return n}
+function levelOf(pts){var lv=1,need=10,acc=0;while(pts>=acc+need){acc+=need;lv++;need+=5}return{lv:lv,cur:pts-acc,need:need}}
+function photoInput(cb){var inp=document.createElement("input");inp.type="file";inp.accept="image/*";
+  inp.onchange=function(){var f=inp.files[0];if(!f)return;var img=new Image(),url=URL.createObjectURL(f);
+    img.onload=function(){var max=900,sc=Math.min(1,max/Math.max(img.width,img.height));
+      var c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+      cb(c.toDataURL("image/jpeg",0.72))};
+    img.src=url};inp.click()}
+/* ===== 导航 ===== */
+var ICONS={
+today:'<svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 20a6 6 0 0 1 12 0"/><path d="M12 8V5M5.6 10.6 3.8 8.8M18.4 10.6l1.8-1.8"/></svg>',
+action:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
+memory:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14.5" rx="2.5"/><circle cx="8.6" cy="10" r="1.7"/><path d="M20.5 16.5 15.5 11.5 6 19.5"/></svg>',
+deer:'<svg viewBox="0 0 24 24"><path d="M12 20.5c-3.6 0-6.5-2.8-6.5-6.5 0-1.9 1-3.3 2.4-4.2C6.4 7.4 5.4 5 5.2 2.6c1.9.9 3.3 2.3 4.2 4.2.9-1.4 1.7-2.5 2.6-3.4.9.9 1.7 2 2.6 3.4.9-1.9 2.3-3.3 4.2-4.2-.2 2.4-1.2 4.8-2.7 7.2 1.4.9 2.4 2.3 2.4 4.2 0 3.7-2.9 6.5-6.5 6.5z"/></svg>',
+me:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c1.4-3.8 4.4-5.4 7.5-5.4s6.1 1.6 7.5 5.4"/></svg>'};
+var PAGES=[["today","今日"],["action","行动"],["memory","回忆"],["deer","戒🦌"],["me","我的"]];
+function renderNav(){$("nav").innerHTML=PAGES.map(function(p){
+  return '<button data-act="nav" data-p="'+p[0]+'" class="'+(curPage===p[0]?"on":"")+(p[0]==="deer"?" deer":"")+'">'+ICONS[p[0]]+p[1]+"</button>"}).join("")}
+function go(p){curPage=p;curSub=null;render();window.scrollTo(0,0)}
+function goSub(s){curSub=s;render();window.scrollTo(0,0)}
+function render(){applyTheme();renderNav();
+  var h=curSub?{explore:pageExplore,interests:pageInterests,people:pagePeople,monthly:pageMonthly,photos:pagePhotos,places:pagePlaces,sounds:pageSounds,capsules:pageCapsules,yearly:pageYearly,moments:pageMoments,insights:pageInsights}[curSub]()
+    :{today:pageToday,action:pageAction,memory:pageMemory,deer:pageDeer,me:pageMe}[curPage]();
+  $("app").innerHTML='<div class="page on">'+h+"</div>"}
+function empty(big,small){return '<div class="empty"><div class="big">'+big+'</div>'+(small||"")+"</div>"}
+function actionItem(a,showDate){
+  return '<div class="item row"><div class="grow"><div>'+esc(a.name)+(a.special?' <span style="color:var(--gold)">★ 特别经历</span>':"")+'</div>'+
+  '<div class="mut">'+DIRS[a.dir].n+(showDate?" · "+fmtDate(a.date):"")+(a.minutes?" · "+a.minutes+" 分钟":"")+(a.note?" · "+esc(a.note):"")+'</div>'+
+  (a.photo?'<img class="photo" src="'+a.photo+'">':"")+'</div>'+
+  '<button class="btn sm" data-act="act-edit" data-id="'+a.id+'">编辑</button>'+
+  '<button class="del" data-act="act-del" data-id="'+a.id+'">×</button></div>'}
+</script>
+<script>
+/* ===== 生活探索建议库：[分类,名称,介绍,耗时,难度,花钱,方向] ===== */
+var EXPLORE=[
+["solo","一个人","去图书馆坐一小时","不带目的，随手翻一本没看过的书，坐满一小时再走。","1 小时","容易","免费","skills"],
+["solo","一个人","傍晚绕校园走一圈","不戴耳机，留意平时没注意过的角落，拍一张照片。","30 分钟","容易","免费","exp"],
+["solo","一个人","给自己做一顿简单的饭","哪怕只是煮面加个蛋，认真摆盘，慢慢吃完。","40 分钟","容易","少量","body"],
+["solo","一个人","整理桌面和衣柜","只整理一小块，扔掉三件用不上的东西。","30 分钟","容易","免费","body"],
+["solo","一个人","写一封给半年后自己的信","写下现在的状态和期待，封存，半年后再打开。","20 分钟","容易","免费","exp"],
+["solo","一个人","早起看一次日出","提前一晚定好闹钟，去操场或天台看太阳升起来。","1 小时","中等","免费","exp"],
+["friends","和朋友","约朋友吃一顿饭","不用找理由，直接发消息：这周哪天一起吃饭？","2 小时","容易","少量","people"],
+["friends","和朋友","和室友一起运动","打球、跑步、健身房都行，约一次就好。","1 小时","容易","免费","people"],
+["friends","和朋友","联系一位老朋友","给很久没联系的人发条消息，聊聊近况。","15 分钟","容易","免费","people"],
+["friends","和朋友","一起探索学校周边小店","拉上朋友去一家没去过的小店，点没吃过的东西。","1.5 小时","容易","少量","people"],
+["friends","和朋友","参加一次社团或集体活动","哪怕只是去看看，认识一两个新面孔。","2 小时","中等","免费","people"],
+["friends","和朋友","和朋友互拍一组照片","在校园里找光线好的地方，互相拍几张像样的。","1 小时","容易","免费","people"],
+["body","身体外貌","认真护肤一周","洁面+保湿+防晒，连续七天，记录皮肤变化。","每天 5 分钟","容易","少量","body"],
+["body","身体外貌","去剪一个新发型","带上参考图，和理发师沟通你想要的样子。","1 小时","容易","少量","body"],
+["body","身体外貌","尝试一套新穿搭","用现有衣服搭出没穿过的组合，拍照记录。","30 分钟","容易","免费","body"],
+["body","身体外貌","体态训练 15 分钟","靠墙站、开肩、拉伸，纠正含胸驼背。","15 分钟","容易","免费","body"],
+["body","身体外貌","跑一次 3 公里","不用快，跑走结合也行，跑完记录感受。","30 分钟","中等","免费","body"],
+["body","身体外貌","睡前一小时不刷手机","洗澡、看书、拉伸，让睡眠质量变好。","1 小时","中等","免费","body"],
+["skills","能力未来","学一节编程课并动手写","看完立刻写一小段代码跑起来，不只看不动手。","45 分钟","中等","免费","skills"],
+["skills","能力未来","做一个小项目原型","把想法做成能打开的最小版本，哪怕很粗糙。","2 小时","中等","免费","skills"],
+["skills","能力未来","了解一个职业方向","查一个你感兴趣岗位的招聘要求，记下需要的技能。","40 分钟","容易","免费","skills"],
+["skills","能力未来","整理一份学习笔记","把最近学的东西用自己的话写成一页纸。","30 分钟","容易","免费","skills"],
+["skills","能力未来","看一期高质量访谈或讲座","选一个你佩服的人，记下三句有启发的话。","1 小时","容易","免费","skills"],
+["skills","能力未来","练 30 分钟英语听力","精听一段材料，听不懂的地方反复听。","30 分钟","中等","免费","skills"],
+["fresh","新鲜体验","去一个没去过的地方","学校周边、公园、老街都行，不用远。","半天","容易","少量","exp"],
+["fresh","新鲜体验","看一场展览或演出","美术馆、博物馆、校园演出，选一个去。","2 小时","容易","少量","exp"],
+["fresh","新鲜体验","尝试一家新餐厅","点一道没吃过的菜，认真评价一下。","1.5 小时","容易","少量","exp"],
+["fresh","新鲜体验","坐公交随便到一站下车","下车走走看看，再想办法回来。","2 小时","中等","少量","exp"],
+["fresh","新鲜体验","拍一组校园日常照片","用手机认真拍十张，选出最好的一张收藏。","1 小时","容易","免费","exp"],
+["fresh","新鲜体验","看一部一直想看的电影","关灯、备好零食，完整看完不刷手机。","2 小时","容易","少量","exp"],
+["hobby","兴趣探索","学一首歌的副歌","吉他、钢琴、清唱都行，录下来听听。","45 分钟","中等","免费","exp"],
+["hobby","兴趣探索","画一幅小画","不用好看，画你今天看到的东西。","30 分钟","容易","免费","exp"],
+["hobby","兴趣探索","读一本闲书的开头","只读前 30 页，喜欢再继续，不喜欢就换。","40 分钟","容易","免费","skills"],
+["hobby","兴趣探索","学一个魔术或小技巧","练到能表演给朋友看的程度。","40 分钟","中等","免费","exp"],
+["hobby","兴趣探索","尝试一项新运动","羽毛球、游泳、滑板、攀岩，选一个试试。","1.5 小时","中等","少量","body"],
+["hobby","兴趣探索","做一个手工小物件","折纸、拼图、模型都行，做完摆在桌上。","1 小时","容易","少量","exp"],
+["solo","独处探索","在食堂认真吃一顿早餐","不刷手机，慢慢吃，看看清晨的校园。","25 分钟","容易","少量","body","¥5-15","早起一点","独处",1,25],
+["solo","独处探索","去空教室自习一节课","找一间没人的教室，学 45 分钟再走。","45 分钟","容易","免费","skills","¥0","带上书","独处",1,45],
+["solo","独处探索","记录今天听到的五种声音","闭上眼睛听一分钟，把声音写下来。","10 分钟","容易","免费","exp","¥0","无","独处",1,10],
+["solo","独处探索","一个人去看一场校园演出","坐在后排也可以，完整看完。","1.5 小时","容易","免费","exp","¥0","提前看演出信息","独处",1,90],
+["friends","朋友与社交","请朋友喝杯奶茶聊聊","不用聊大事，聊聊最近在忙什么。","40 分钟","容易","少量","people","¥15-30","约好时间","多人",1,40],
+["friends","朋友与社交","组队去夜市逛一圈","一人选一样小吃，互相分着吃。","2 小时","容易","少量","people","¥30-60","约一两个朋友","多人",0,120],
+["friends","朋友与社交","和同学组队完成一次作业讨论","把难题拿出来一起想，比一个人闷着强。","1 小时","容易","免费","people","¥0","带上题目","多人",1,60],
+["friends","朋友与社交","给朋友推荐一首歌并聊聊","发过去，等回复，聊聊为什么喜欢。","15 分钟","容易","免费","people","¥0","选好一首歌","多人",1,15],
+["body","身体与外貌","量一次体重并记录围度","只记录不焦虑，一个月对比一次。","10 分钟","容易","免费","body","¥0","卷尺","独处",1,10],
+["body","身体与外貌","学一个简单的发型打理","看一个教程，用现有工具练一次。","20 分钟","容易","免费","body","¥0","吹风机或发泥","独处",1,20],
+["body","身体与外貌","饭后散步 20 分钟","连续三天饭后走走，看看睡眠变化。","20 分钟","容易","免费","body","¥0","无","独处",1,20],
+["body","身体与外貌","做一次全身拉伸","跟练一个 15 分钟拉伸视频。","15 分钟","容易","免费","body","¥0","瑜伽垫或床","独处",1,15],
+["skills","能力与未来","给自己的项目写一页说明","写清它解决什么问题、做到哪一步了。","40 分钟","容易","免费","skills","¥0","打开项目","独处",1,40],
+["skills","能力与未来","参加一次线上分享或直播课","记下三个能用上的点。","1 小时","容易","免费","skills","¥0","提前报名","独处",1,60],
+["skills","能力与未来","整理一份作品集目录","把做过的东西列出来，缺什么补什么。","45 分钟","中等","免费","skills","¥0","电脑","独处",1,45],
+["skills","能力与未来","向学长学姐请教一个问题","礼貌地问一个具体问题，认真道谢。","20 分钟","中等","免费","skills","¥0","先想好问题","多人",1,20],
+["fresh","新鲜体验","去学校没去过的教学楼看看","随便走走，看看别的专业的教室长什么样。","30 分钟","容易","免费","exp","¥0","无","独处",1,30],
+["fresh","新鲜体验","在菜市场买一次菜","认认没见过的蔬菜，和摊主聊两句。","1 小时","容易","少量","exp","¥10-30","带个袋子","独处",0,60],
+["fresh","新鲜体验","尝试一种没喝过的饮料","便利店随便挑一瓶没喝过的，认真评价。","10 分钟","容易","少量","exp","¥5-15","无","独处",1,10],
+["fresh","新鲜体验","看一次完整的晚霞","找个高处或操场，看完再走。","30 分钟","容易","免费","exp","¥0","看好日落时间","独处",1,30],
+["hobby","兴趣探索","学唱一首外语歌的片段","跟着歌词练，录下来对比。","40 分钟","中等","免费","exp","¥0","耳机","独处",1,40],
+["hobby","兴趣探索","拼一幅小拼图或乐高","选 200 片以内的，一次拼完。","1.5 小时","容易","少量","exp","¥20-50","拼图","独处",1,90],
+["hobby","兴趣探索","写一首四行小诗","写今天的一个瞬间，不用押韵。","15 分钟","容易","免费","exp","¥0","纸笔或备忘录","独处",1,15],
+["hobby","兴趣探索","学一个手机摄影构图技巧","学完立刻出去拍五张练手。","40 分钟","容易","免费","exp","¥0","手机","独处",1,40]];
+var EXCATS=[["solo","独处探索"],["friends","朋友与社交"],["body","身体与外貌"],["skills","能力与未来"],["fresh","新鲜体验"],["hobby","兴趣探索"]];
+function exploreCard(){
+  var cat=EXCATS[Math.floor(Date.now()/864e5)%EXCATS.length][0];
+  if(exploreIdx.cat)cat=exploreIdx.cat;
+  var list=EXPLORE.map(function(e,i){return{e:e,i:i}}).filter(function(x){return x.e[0]===cat});
+  var idx=exploreIdx[cat]||0;var cur=list[idx%list.length];var e=cur.e;
+  var fav=S.explore.fav.indexOf(cur.i)>=0,done=!!S.explore.done[cur.i];
+  var catName=(EXCATS.filter(function(c){return c[0]===cat})[0]||[])[1]||"探索";
+  return '<div class="sec"><div class="sec-head"><h3>生活探索</h3><span class="en">EXPLORE</span><span class="tag">不强迫，看看就好</span></div>'+
+  '<div class="chips">'+EXCATS.map(function(c){return '<button class="chip'+(c[0]===cat?" sel":"")+'" data-act="ex-cat" data-c="'+c[0]+'">'+c[1]+"</button>"}).join("")+"</div>"+
+  coverArt(e[1],catName+" · 今日灵感",e[1],e[2],"tall")+
+  '<div class="mut">预计 '+e[3]+' · 难度 '+e[4]+' · '+e[5]+(done?' · <span style="color:var(--green)">已体验</span>':"")+'</div>'+
+  '<div class="chips" style="margin-top:12px">'+
+  '<button class="btn sm pri" data-act="ex-done" data-i="'+cur.i+'">标记完成</button>'+
+  '<button class="btn sm" data-act="ex-plan" data-i="'+cur.i+'">加入计划</button>'+
+  '<button class="btn sm" data-act="ex-fav" data-i="'+cur.i+'">'+(fav?"已收藏":"收藏")+'</button>'+
+  '<button class="btn sm" data-act="ex-next" data-c="'+cat+'">换一个</button></div></div>';
+}
+
+/* ===== 第二阶段：探索中心 / 挑战 / 兴趣 / 人物 / 月刊 ===== */
+var EXPREP={solo:"无特别准备",friends:"约好朋友",body:"无特别准备",skills:"带上书或电脑",fresh:"看好时间和路线",hobby:"准备好材料"};
+function exItems(){
+  var items=EXPLORE.map(function(e,i){
+    var ext=e.length>7;
+    return{id:i,cat:e[0],name:e[1],desc:e[2],time:e[3],diff:e[4],cost:e[5],dir:e[6],
+      budget:ext?e[7]:(e[5]==="免费"?"¥0":"¥0-30"),prep:ext?e[8]:EXPREP[e[0]],
+      who:ext?e[9]:(e[0]==="friends"?"多人":e[0]==="solo"?"独处":"独处或多人"),
+      campus:ext?!!e[10]:true,mins:ext?e[11]:60,low:e[5]==="免费"||(ext&&/¥[0-9]-?[0-9]*/.test(e[7])),
+      fav:S.explore.fav.indexOf(i)>=0,done:!!S.explore.done[i],custom:false}});
+  S.explore.custom.forEach(function(c){
+    items.push({id:c.id,cat:c.cat,name:c.name,desc:c.desc||"",time:c.time||"",diff:c.diff||"容易",
+      cost:c.budget||"",dir:c.dir||"exp",budget:c.budget||"",prep:c.prep||"无特别准备",
+      who:c.who||"独处或多人",campus:!!c.campus,mins:c.mins||60,low:!c.budget||/¥0/.test(c.budget),
+      fav:S.explore.fav.indexOf(c.id)>=0,done:!!S.explore.done[c.id],custom:true})});
+  return items;
+}
+function exById(id){var all=exItems();for(var i=0;i<all.length;i++)if(String(all[i].id)===String(id))return all[i];return null}
+function exCatName(c){var x=EXCATS.filter(function(k){return k[0]===c})[0];return x?x[1]:c}
+function exMeta(e){return exCatName(e.cat)+" · "+e.time+(e.budget?" · "+e.budget:"")+" · "+e.who+" · 难度"+e.diff+(e.campus?" · 校园内":"")}
+function exButtons(e,main){
+  return '<div class="chips" style="margin-top:10px">'+
+  '<button class="btn sm pri" data-act="ex2-done" data-id="'+e.id+'">'+(e.done?"再体验一次":"标记完成")+'</button>'+
+  '<button class="btn sm" data-act="ex2-start" data-id="'+e.id+'">立即开始</button>'+
+  '<button class="btn sm" data-act="ex2-plan" data-id="'+e.id+'">加入计划</button>'+
+  '<button class="btn sm" data-act="ex2-fav" data-id="'+e.id+'">'+(e.fav?"已收藏":"收藏")+'</button>'+
+  (main?'<button class="btn sm" data-act="ex2-next">换一个</button>':"")+
+  (e.custom?'<button class="btn sm warn" data-act="ex2-del" data-id="'+e.id+'">删除</button>':"")+"</div>";
+}
+function subHead(title,sub){return '<button class="btn sm" data-act="sub-back">‹ 返回</button>'+
+  '<div class="mast" style="margin-top:12px"><div class="brand" style="font-size:27px">'+title+'</div><div class="sub">'+sub+"</div></div>"}
+function pageExplore(){
+  var items=exItems();
+  var state={fav:S.explore.fav,liked:S.explore.liked,done:S.explore.done,seen:S.explore.seen};
+  var rec=recommendExplore(items,state,exFilter,Date.now(),exSkip);
+  var list=filterExplore(items,exFilter);
+  var h=subHead("生活探索","发现兴趣，主动行动，增加真实经历。不强迫，看看就好。");
+  h+='<div class="card"><h3>筛选</h3><div class="chips">'+
+    [["all","全部"]].concat(EXCATS).map(function(c){
+      return '<button class="chip'+(exFilter.cat===c[0]?" sel":"")+'" data-act="exf-cat" data-c="'+c[0]+'">'+c[1]+"</button>"}).join("")+"</div>"+
+    '<div class="chips">'+[["all","不限时长"],["short","30分钟内"],["mid","半小时到1.5小时"],["long","1.5小时以上"]].map(function(c){
+      return '<button class="chip'+(exFilter.time===c[0]?" sel":"")+'" data-act="exf-time" data-c="'+c[0]+'">'+c[1]+"</button>"}).join("")+"</div>"+
+    '<div class="chips">'+[["all","全部"],["low","低预算"],["campus","校园内"],["solo","独处"],["multi","多人"],["fav","我的收藏"]].map(function(c){
+      return '<button class="chip'+(exFilter.tag===c[0]?" sel":"")+'" data-act="exf-tag" data-c="'+c[0]+'">'+c[1]+"</button>"}).join("")+"</div></div>";
+  if(rec){
+    h+='<div class="card"><h3>为你推荐<span class="tag">本地推荐 · 收藏和完成过的会优先</span></h3>'+
+    '<div style="font-size:18px;font-weight:600">'+esc(rec.name)+(rec.done?' <span style="color:var(--green);font-size:13px">已体验</span>':"")+"</div>"+
+    '<div class="mut" style="margin:4px 0">'+esc(rec.desc)+"</div>"+
+    '<div class="mut">'+exMeta(rec)+"</div>"+
+    '<div class="mut">所需准备：'+esc(rec.prep)+"</div>"+exButtons(rec,true)+"</div>";
+  }else h+='<div class="card">'+empty("这个筛选下暂时没有项目","放宽一点条件，或者自己添加一个。")+"</div>";
+  h+='<div class="card"><h3>全部探索<span class="tag">'+list.length+' 个</span></h3>'+
+    (list.length?list.map(function(e){
+      return '<div class="item"><div>'+esc(e.name)+(e.done?' <span style="color:var(--green);font-size:12px">已体验</span>':"")+
+      (e.fav?' <span style="color:var(--gold);font-size:12px">已收藏</span>':"")+"</div>"+
+      '<div class="mut">'+esc(e.desc)+"</div><div class=\"mut\">"+exMeta(e)+" · 准备："+esc(e.prep)+"</div>"+
+      exButtons(e,false)+"</div>"}).join("")
+      :empty("这里还空着","换个筛选，或者添加你自己的探索项目。"))+
+    '<button class="btn block" data-act="ex2-add" style="margin-top:12px">+ 添加我自己的探索项目</button></div>';
+  return h;
+}
+function challengeCard(){
+  var week=mondayOf(today()),ch=ensureChallenges(S,week);
+  var h='<div class="card"><h3>本周挑战<span class="tag">最多 3 个 · 可跳过 · 无惩罚</span></h3>';
+  h+=ch.items.map(function(it,i){
+    var c=CHALLENGE_POOL[it.cid];
+    return '<div class="item row"><div class="grow"><span class="'+(it.status==="done"?"done-txt":"")+'">'+esc(c[0])+"</span>"+
+    '<div class="mut">'+DIRS[c[1]].n+(it.status==="done"?" · 已完成，记录已生成":"")+"</div></div>"+
+    (it.status==="done"?'<span style="color:var(--green)">✓</span>':
+      '<button class="btn sm pri" data-act="ch-done" data-i="'+i+'">完成</button>'+
+      '<button class="btn sm" data-act="ch-swap" data-i="'+i+'">换一个</button>'+
+      '<button class="btn sm" data-act="ch-skip" data-i="'+i+'">跳过</button>')+"</div>"}).join("");
+  h+='<div class="mut">完成挑战会自动生成一条生活记录并计入对应成长线 +1 点；跳过或没做完没有任何惩罚。</div></div>';
+  return h;
+}
+function pageInterests(){
+  var list=S.interests.filter(function(it){
+    if(intFilter.type!=="all"&&it.type!==intFilter.type)return false;
+    if(intFilter.status!=="all"&&it.status!==intFilter.status)return false;
+    if(intFilter.q&&(it.title+ (it.note||"")).indexOf(intFilter.q)<0)return false;
+    return true});
+  var h=subHead("兴趣收藏夹","想看的、想听的、想去的、想学的，都先收进来。");
+  h+='<div class="card"><input type="text" id="intSearch" placeholder="搜索收藏…" value="'+esc(intFilter.q)+'">'+
+    '<div class="chips">'+[["all","全部类型"]].concat(INTEREST_TYPES.map(function(x){return[x,x]})).map(function(c){
+      return '<button class="chip'+(intFilter.type===c[0]?" sel":"")+'" data-act="intf-type" data-c="'+c[0]+'">'+c[1]+"</button>"}).join("")+"</div>"+
+    '<div class="chips">'+[["all","全部状态"]].concat(INTEREST_STATUS.map(function(x){return[x,x]})).map(function(c){
+      return '<button class="chip'+(intFilter.status===c[0]?" sel":"")+'" data-act="intf-status" data-c="'+c[0]+'">'+c[1]+"</button>"}).join("")+"</div>"+
+    '<button class="btn pri block" data-act="int-add">+ 添加收藏</button></div>';
+  h+='<div class="card"><h3>我的收藏<span class="tag">'+list.length+' 条</span></h3>'+
+    (list.length?list.map(function(it){
+      return '<div class="item"><div>'+esc(it.title)+(it.fav?' <span style="color:var(--gold);font-size:12px">★</span>':"")+"</div>"+
+      '<div class="mut">'+it.type+" · "+it.status+(it.note?" · "+esc(it.note):"")+"</div>"+
+      '<div class="chips">'+INTEREST_STATUS.map(function(s){
+        return '<button class="chip'+(it.status===s?" sel":"")+'" data-act="int-status" data-id="'+it.id+'" data-s="'+s+'">'+s+"</button>"}).join("")+
+      '<button class="btn sm" data-act="int-fav" data-id="'+it.id+'">'+(it.fav?"取消收藏":"收藏")+'</button>'+
+      '<button class="btn sm" data-act="int-edit" data-id="'+it.id+'">编辑</button>'+
+      '<button class="btn sm warn" data-act="int-del" data-id="'+it.id+'">删除</button></div></div>'}).join("")
+      :empty("收藏夹还空着","把想看的电影、想听的歌、想去的地方先记下来。"))+"</div>";
+  return h;
+}
+function pagePeople(){
+  var list=S.people.filter(function(p){return !pplQ||(p.name+(p.note||"")).indexOf(pplQ)>=0});
+  var h=subHead("人际关系记忆","可选功能，只记你想记的人。不采集通讯录，不评分。");
+  h+='<div class="card"><input type="text" id="pplSearch" placeholder="搜索人物…" value="'+esc(pplQ)+'">'+
+    '<button class="btn pri block" data-act="ppl-add" style="margin-top:10px">+ 记录一个人</button></div>';
+  h+='<div class="card"><h3>我记得的人<span class="tag">'+list.length+' 位</span></h3>'+
+    (list.length?list.map(function(p){
+      var linked=allMemories().filter(function(m){return m.personId===p.id});
+      return '<div class="item"><div style="font-weight:600">'+esc(p.name)+"</div>"+
+      (p.shared?'<div class="mut">共同经历：'+esc(p.shared)+"</div>":"")+
+      (p.recommend?'<div class="mut">推荐的歌 / 作品 / 话题：'+esc(p.recommend)+"</div>":"")+
+      (p.nextTalk?'<div class="mut">下次想聊：'+esc(p.nextTalk)+"</div>":"")+
+      (p.note?'<div class="mut">'+esc(p.note)+"</div>":"")+
+      '<div class="mut">关联回忆 '+linked.length+" 条"+
+      (linked.length?"："+linked.slice(0,3).map(function(m){return esc(m.text)}).join("；"):"")+"</div>"+
+      '<div class="chips"><button class="btn sm" data-act="ppl-photos" data-id="'+p.id+'">看共同照片</button>'+
+      '<button class="btn sm" data-act="ppl-edit" data-id="'+p.id+'">编辑</button>'+
+      '<button class="btn sm warn" data-act="ppl-del" data-id="'+p.id+'">删除</button></div></div>'}).join("")
+      :empty("还没有记录任何人","不强迫。想记的时候，记一个昵称就好。"))+"</div>";
+  return h;
+}
+function monthlyHTML(ym,forExport){
+  var d=collectMonthly(S,ym),saved=S.monthly[ym]||{};
+  var title=saved.title||"这个月，我经历了什么";
+  var y=ym.slice(0,4),mo=+ym.slice(5,7);
+  var h='<div class="kicker">MONTHLY · '+y+"."+pad(mo)+"</div>"+
+    '<div style="font-size:26px;font-weight:700;margin:6px 0">'+esc(title)+"</div>"+
+    (saved.note?'<div class="mut" style="margin-bottom:10px">'+esc(saved.note)+"</div>":"");
+  if(!d.actions.length&&!d.mems.length)
+    return h+empty("这个月还没有记录","月刊只整理真实保存的内容，从今天的一件小事开始。");
+  h+='<div class="stat"><span>真实行动</span><b>'+d.actions.length+' 次</b></div>'+
+     '<div class="stat"><span>生活记录</span><b>'+d.mems.length+' 条</b></div>'+
+     '<div class="stat"><span>照片</span><b>'+d.photos.length+' 张</b></div>'+
+     '<div class="stat"><span>本月花费</span><b>¥'+d.spend+'</b></div>'+
+     '<div class="stat"><span>戒🦌守住</span><b>'+d.okDays+' 天</b></div>';
+  if(d.photos.length)h+='<label class="fl">这个月的照片</label>'+
+    d.photos.slice(0,12).map(function(m){return '<img class="photo" src="'+m.photo+'">'}).join("");
+  if(d.special.length)h+='<label class="fl">特别经历</label>'+d.special.map(function(a){
+    return '<div class="item">'+fmtDate(a.date)+" · "+esc(a.name)+(a.note?"<div class=\"mut\">"+esc(a.note)+"</div>":"")+"</div>"}).join("");
+  if(d.actions.length)h+='<label class="fl">完成的行动</label>'+d.actions.map(function(a){
+    return '<div class="item">'+fmtDate(a.date)+" · "+DIRS[a.dir].n+" · "+esc(a.name)+"</div>"}).join("");
+  if(d.places.length)h+='<label class="fl">去过的地方</label><div>'+d.places.map(esc).join("、")+"</div>";
+  if(d.people.length)h+='<label class="fl">相关的人</label><div>'+d.people.map(esc).join("、")+"</div>";
+  if(d.songs.length)h+='<label class="fl">这个月的歌</label><div>'+d.songs.map(esc).join("、")+"</div>";
+  if(d.films.length)h+='<label class="fl">影视与动漫</label><div>'+d.films.map(esc).join("、")+"</div>";
+  if(d.thoughts.length)h+='<label class="fl">我的感想</label>'+d.thoughts.map(function(m){
+    return '<div class="item"><div class="mut">'+fmtDate(m.date)+'</div><div style="white-space:pre-wrap">'+esc(m.text)+"</div></div>"}).join("");
+  if(d.mems.length)h+='<label class="fl">生活碎片</label>'+d.mems.filter(function(m){return m.type!=="thought"}).map(function(m){
+    return '<div class="item"><span class="mut">'+fmtDate(m.date)+" · "+lifeName(m.type)+"</span> "+esc(m.text)+"</div>"}).join("");
+  return h;
+}
+function pageMonthly(){
+  if(!monthCursor)monthCursor=today().slice(0,7);
+  var ym=monthCursor,saved=S.monthly[ym]||{};
+  var h=subHead("月度生活月刊","只整理你真实保存的记录，不虚构任何经历。");
+  h+='<div class="card"><div class="row"><button class="btn sm" data-act="mon-prev">‹ 上月</button>'+
+    '<div class="grow" style="text-align:center;font-weight:600">'+ym+'</div>'+
+    '<button class="btn sm" data-act="mon-next">下月 ›</button></div>'+
+    '<label class="fl">月刊标题</label><input type="text" id="monTitle" value="'+esc(saved.title||"这个月，我经历了什么")+'">'+
+    '<label class="fl">给这个月的一句话（寄语）</label><input type="text" id="monNote" value="'+esc(saved.note||"")+'" placeholder="可选">'+
+    '<div class="chips" style="margin-top:10px"><button class="btn sm pri" data-act="mon-save">保存月刊</button>'+
+    '<button class="btn sm" data-act="mon-regen">重新生成</button>'+
+    '<button class="btn sm" data-act="mon-export">导出月刊 HTML</button></div>'+
+    '<div class="mut">导出为独立 HTML 文件，可用浏览器打开、打印或另存为 PDF；App 内不直接生成图片/PDF。</div>'+
+    (saved.savedAt?'<div class="mut">已保存于 '+dstr(new Date(saved.savedAt))+"</div>":"")+"</div>";
+  h+=coverArt(ym,"MONTHLY · "+ym,saved.title||"这个月，我经历了什么",saved.note||"只整理真实保存的记录，不虚构。","tall")+coverTplChips();
+  h+='<div class="card">'+monthlyHTML(ym,false)+"</div>";
+  return h;
+}
+function downloadText(txt,name,type){
+  try{var blob=new Blob([txt],{type:type||"text/html"});var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},2000);toast("已导出 "+name)}
+  catch(e){openSheet('<h3>复制这份内容</h3><textarea style="min-height:200px">'+esc(txt)+'</textarea><button class="btn pri block" data-act="sheet-close">关闭</button>')}
+}
+
+/* ===== 第三阶段：照片墙 / 足迹 / 时光声音 / 胶囊 / 年度册 ===== */
+var PHCATS=["日常","朋友","风景","食物","自己","其他"];
+function personName(id){var p=S.people.filter(function(x){return x.id===id})[0];return p?p.name:""}
+function pagePhotos(){
+  var list=filterPhotos(PH.photos,phFilter);
+  var bytes=photoBytes(PH.photos),lvl=capacityLevel(bytes);
+  var months={};PH.photos.forEach(function(ph){months[ph.date.slice(0,7)]=1});
+  var places={};PH.photos.forEach(function(ph){if(ph.place)places[ph.place]=1});
+  var h=subHead("照片墙","照片压缩后存在手机本地（独立存储键），不上传。当前 "+PH.photos.length+" 张，占用约 "+(bytes/1048576).toFixed(2)+"MB。"+
+    (lvl==="ok"?"":"接近本地上限，记得导出含照片备份并清理。"));
+  h+='<div class="card"><button class="btn pri block" data-act="ph-add">+ 上传照片</button>'+
+    '<div class="chips"><button class="chip'+(!phFilter.month?" sel":"")+'" data-act="phf-month" data-c="">全部月份</button>'+
+    Object.keys(months).sort().reverse().map(function(m){
+      return '<button class="chip'+(phFilter.month===m?" sel":"")+'" data-act="phf-month" data-c="'+m+'">'+m+"</button>"}).join("")+"</div>"+
+    '<div class="chips">'+[["all","全部分类"]].concat(PHCATS.map(function(c){return[c,c]})).map(function(c){
+      return '<button class="chip'+(phFilter.cat===c[0]?" sel":"")+'" data-act="phf-cat" data-c="'+c[0]+'">'+c[1]+"</button>"}).join("")+"</div>"+
+    (S.people.length?'<div class="chips"><button class="chip'+(!phFilter.personId?" sel":"")+'" data-act="phf-person" data-c="">全部人物</button>'+
+      S.people.map(function(p){return '<button class="chip'+(phFilter.personId===p.id?" sel":"")+'" data-act="phf-person" data-c="'+p.id+'">'+esc(p.name)+"</button>"}).join("")+"</div>":"")+
+    (Object.keys(places).length?'<div class="chips"><button class="chip'+(!phFilter.place?" sel":"")+'" data-act="phf-place" data-c="">全部地点</button>'+
+      Object.keys(places).map(function(pl){return '<button class="chip'+(phFilter.place===pl?" sel":"")+'" data-act="phf-place" data-c="'+esc(pl)+'">'+esc(pl)+"</button>"}).join("")+"</div>":"")+
+    "</div>";
+  h+='<div class="card"><h3>照片<span class="tag">'+list.length+' 张 · 按时间倒序</span></h3>'+
+    (list.length?list.map(function(ph){
+      return '<div class="item"><img class="photo" src="'+ph.data+'" data-act="ph-view" data-id="'+ph.id+'">'+
+      '<div class="mut">'+fmtDate(ph.date)+" · "+esc(ph.cat||"日常")+
+      (ph.place?" · "+esc(ph.place):"")+(ph.personId?" · "+esc(personName(ph.personId)):"")+"</div>"+
+      (ph.note?'<div>'+esc(ph.note)+"</div>":"")+
+      '<div class="chips"><button class="btn sm" data-act="ph-view" data-id="'+ph.id+'">预览 / 编辑</button>'+
+      '<button class="btn sm warn" data-act="ph-del" data-id="'+ph.id+'">删除</button></div></div>'}).join("")
+      :empty("照片墙还空着","上传第一张照片，它会成为以后回看的入口。"))+"</div>";
+  return h;
+}
+function photoSheet(id){
+  var ph=PH.photos.filter(function(x){return x.id===id})[0];if(!ph)return;
+  sheetState={kind:"photo",id:id};
+  var linked=ph.lifeId?S.life.filter(function(e){return e.id===ph.lifeId})[0]:null;
+  openSheet('<h3>照片</h3><img class="photo" src="'+ph.data+'">'+
+  '<label class="fl">日期</label><input type="date" id="phDate" value="'+ph.date+'">'+
+  '<label class="fl">分类</label><select id="phCat">'+PHCATS.map(function(c){
+    return '<option'+(ph.cat===c?" selected":"")+">"+c+"</option>"}).join("")+"</select>"+
+  '<label class="fl">备注</label><textarea id="phNote" placeholder="这张照片背后的事…">'+esc(ph.note||"")+"</textarea>"+
+  '<label class="fl">地点（可选）</label><input type="text" id="phPlace" value="'+esc(ph.place||"")+'">'+
+  (S.people.length?'<label class="fl">关联人物（可选）</label><select id="phPerson"><option value="">不关联</option>'+
+    S.people.map(function(p){return '<option value="'+p.id+'"'+(ph.personId===p.id?" selected":"")+">"+esc(p.name)+"</option>"}).join("")+"</select>":"")+
+  '<label class="fl">关联生活记录（可选）</label><select id="phLife"><option value="">不关联</option>'+
+    S.life.slice(-30).reverse().map(function(e){
+      return '<option value="'+e.id+'"'+(ph.lifeId===e.id?" selected":"")+">"+fmtDate(e.date)+" "+esc(e.text.slice(0,20))+"</option>"}).join("")+"</select>"+
+  (linked?'<div class="mut">已关联：'+esc(linked.text)+"</div>":"")+
+  (ph.personId?'<button class="btn block" data-act="ph-jump-person" data-id="'+ph.personId+'">看这个人物的共同经历</button>':"")+
+  sheetBtns("ph-save"));
+}
+function pagePlaces(){
+  var mapOn=!!S.prefs.mapLink;
+  var h=subHead("我的足迹","手动记录去过的地方。默认不定位、不上传位置；地图外链需手动开启。");
+  h+='<div class="card"><div class="row"><div class="grow">地图外链（点地点名时用浏览器打开地图搜索）</div>'+
+    '<button class="btn sm'+(mapOn?" pri":"")+'" data-act="map-toggle">'+(mapOn?"已开启":"已关闭")+"</button></div>"+
+    '<div class="mut">关闭时只有列表视图；开启也只是你主动点击时打开外部地图搜索，本 App 不读取定位。</div>'+
+    '<button class="btn pri block" data-act="pl-add" style="margin-top:10px">+ 添加地点</button></div>';
+  h+='<div class="card"><h3>去过的地方<span class="tag">'+S.places.length+' 处</span></h3>'+
+    (S.places.length?S.places.slice().sort(function(a,b){return b.date<a.date?-1:1}).map(function(pl){
+      var phs=PH.photos.filter(function(ph){return ph.place===pl.name});
+      return '<div class="item"><div style="font-weight:600">'+esc(pl.name)+"</div>"+
+      '<div class="mut">'+fmtDate(pl.date)+(pl.note?" · "+esc(pl.note):"")+"</div>"+
+      (phs.length?phs.slice(0,4).map(function(ph){return '<img class="photo" src="'+ph.data+'">'}).join(""):"")+
+      '<div class="chips">'+(mapOn?'<a class="btn sm" href="https://uri.amap.com/search?keyword='+encodeURIComponent(pl.name)+'" target="_blank" rel="noopener">在地图中打开</a>':"")+
+      '<button class="btn sm" data-act="pl-photos" data-c="'+esc(pl.name)+'">看这里的照片</button>'+
+      '<button class="btn sm" data-act="pl-edit" data-id="'+pl.id+'">编辑</button>'+
+      '<button class="btn sm warn" data-act="pl-del" data-id="'+pl.id+'">删除</button></div></div>'}).join("")
+      :empty("还没有足迹","去过一个地方，就在这里留个记号。"))+"</div>";
+  return h;
+}
+function placeSheet(id){
+  var pl=id?S.places.filter(function(x){return x.id===id})[0]:null;
+  sheetState={kind:"place",id:id||null};
+  openSheet('<h3>'+(pl?"编辑地点":"添加地点")+"</h3>"+
+  '<label class="fl">地点名称</label><input type="text" id="plName" value="'+esc(pl?pl.name:"")+'" placeholder="比如：老街 / 某公园">'+
+  '<label class="fl">日期</label><input type="date" id="plDate" value="'+(pl?pl.date:today())+'">'+
+  '<label class="fl">备注（可选）</label><textarea id="plNote">'+esc(pl?pl.note||"":"")+"</textarea>"+
+  '<div class="mut">关联照片：在照片墙里给照片填同样的地点名即可自动关联。</div>'+
+  sheetBtns("pl-save"));
+}
+var SOUND_KINDS=["歌曲","电影","动漫","电视剧"];
+function pageSounds(){
+  var h=subHead("时光声音","那段时间在听的歌、看的作品，和当时的感受。只记名字和感受，不存音视频文件。");
+  h+='<div class="card"><div class="mut">和兴趣收藏夹的区别：收藏夹是「想尝试 / 正在体验」的清单；时光声音是「当时感受」的记忆条目。两者可以互链，不重复造轮子。</div>'+
+    '<button class="btn pri block" data-act="sd-add" style="margin-top:10px">+ 记录一条时光声音</button></div>';
+  h+='<div class="card"><h3>时光声音<span class="tag">'+S.sounds.length+' 条</span></h3>'+
+    (S.sounds.length?S.sounds.slice().sort(function(a,b){return b.date<a.date?-1:1}).map(function(sd){
+      var it=sd.interestId?S.interests.filter(function(x){return x.id===sd.interestId})[0]:null;
+      return '<div class="item"><div>'+esc(sd.title)+' <span class="mut">'+sd.kind+"</span></div>"+
+      '<div class="mut">'+fmtDate(sd.date)+(sd.creator?" · "+esc(sd.creator):"")+(sd.album?" · 《"+esc(sd.album)+"》":"")+"</div>"+
+      (sd.feeling?'<div style="white-space:pre-wrap">'+esc(sd.feeling)+"</div>":"")+
+      (it?'<div class="mut">已关联收藏：'+esc(it.title)+"（"+it.status+"）</div>":"")+
+      '<div class="chips"><button class="btn sm" data-act="sd-edit" data-id="'+sd.id+'">编辑</button>'+
+      (it?"":'<button class="btn sm" data-act="sd-to-interest" data-id="'+sd.id+'">加入兴趣收藏</button>')+
+      '<button class="btn sm warn" data-act="sd-del" data-id="'+sd.id+'">删除</button></div></div>'}).join("")
+      :empty("还没有时光声音","记下最近单曲循环的那首歌，和为什么。"))+"</div>";
+  return h;
+}
+function soundSheet(id){
+  var sd=id?S.sounds.filter(function(x){return x.id===id})[0]:null;
+  sheetState={kind:"sound",id:id||null};
+  openSheet('<h3>'+(sd?"编辑时光声音":"记录时光声音")+"</h3>"+
+  '<label class="fl">类型</label><select id="sdKind">'+SOUND_KINDS.map(function(k){
+    return '<option'+(sd&&sd.kind===k?" selected":"")+">"+k+"</option>"}).join("")+"</select>"+
+  '<label class="fl">名称</label><input type="text" id="sdTitle" value="'+esc(sd?sd.title:"")+'">'+
+  '<label class="fl">歌手 / 导演 / 作者（可选）</label><input type="text" id="sdCreator" value="'+esc(sd?sd.creator||"":"")+'">'+
+  '<label class="fl">专辑 / 出处（可选）</label><input type="text" id="sdAlbum" value="'+esc(sd?sd.album||"":"")+'">'+
+  '<label class="fl">日期</label><input type="date" id="sdDate" value="'+(sd?sd.date:today())+'">'+
+  '<label class="fl">当时感受</label><textarea id="sdFeeling" placeholder="那段时间为什么总听它…">'+esc(sd?sd.feeling||"":"")+"</textarea>"+
+  (S.interests.length?'<label class="fl">关联兴趣收藏（可选）</label><select id="sdInterest"><option value="">不关联</option>'+
+    S.interests.map(function(it){return '<option value="'+it.id+'"'+(sd&&sd.interestId===it.id?" selected":"")+">"+esc(it.title)+"</option>"}).join("")+"</select>":"")+
+  sheetBtns("sd-save"));
+}
+function pageCapsules(){
+  var t=today();
+  var h=subHead("时间胶囊","写给未来的自己。未到期看不到内容；提醒只在 App 内出现，没有后台推送。");
+  h+='<div class="card"><button class="btn pri block" data-act="cap-add">+ 写一个时间胶囊</button></div>';
+  h+='<div class="card"><h3>我的胶囊<span class="tag">'+S.capsules.length+' 个</span></h3>'+
+    (S.capsules.length?S.capsules.slice().sort(function(a,b){return a.openDate<b.openDate?-1:1}).map(function(c){
+      var st=capsuleState(c,t);
+      if(st==="locked")return '<div class="item"><div style="font-weight:600">'+esc(c.title)+"</div>"+
+        '<div class="mut">'+fmtDate(c.createdDate)+' 封存 · '+c.openDate+' 开启 · 还有 '+capsuleDaysLeft(c,t)+' 天</div>'+
+        '<div class="mut">内容已封存，到期前不可见。</div>'+
+        '<div class="chips"><button class="btn sm warn" data-act="cap-del" data-id="'+c.id+'">提前删除</button></div></div>';
+      return '<div class="item"><div style="font-weight:600">'+esc(c.title)+
+        ' <span style="color:var(--gold);font-size:12px">'+(c.readAt?"已开启":"到期可开启")+"</span></div>"+
+        '<div class="mut">'+fmtDate(c.createdDate)+' 写给 '+c.openDate+' 的自己</div>'+
+        (c.readAt?'<div style="white-space:pre-wrap;margin:6px 0">'+esc(c.content)+"</div>":"")+
+        '<div class="chips">'+(c.readAt?"":'<button class="btn sm pri" data-act="cap-open" data-id="'+c.id+'">打开胶囊</button>')+
+        '<button class="btn sm warn" data-act="cap-del" data-id="'+c.id+'">删除</button></div></div>'}).join("")
+      :empty("还没有时间胶囊","给三个月后、半年后的自己写几句话吧。"))+"</div>";
+  return h;
+}
+function capsuleSheet(){
+  sheetState={kind:"capsule"};
+  openSheet('<h3>写时间胶囊</h3><div class="mut">封存后到期前看不到内容，不自动公开。</div>'+
+  '<label class="fl">标题</label><input type="text" id="capTitle" placeholder="给未来的自己">'+
+  '<label class="fl">内容</label><textarea id="capContent" style="min-height:120px" placeholder="现在的状态、期待、想说的话…"></textarea>'+
+  '<label class="fl">开启日期</label><input type="date" id="capDate" min="'+addDays(today(),1)+'" value="'+addDays(today(),90)+'">'+
+  sheetBtns("cap-save","封存胶囊"));
+}
+function yearlyHTML(year){
+  var d=collectYearly(S,PH.photos,year),saved=S.yearly[year]||{};
+  var h='<div class="kicker">YEARBOOK · '+year+"</div>"+
+    '<div style="font-size:26px;font-weight:700;margin:6px 0">'+year+'，我经历了什么</div>';
+  if(!d.actions.length&&!d.mems.length&&!d.photos.length)
+    return h+empty("这一年还没有记录","年度册只整理真实保存的内容。");
+  h+='<div class="stat"><span>真实行动</span><b>'+d.actions.length+' 次</b></div>'+
+     '<div class="stat"><span>生活记录</span><b>'+d.mems.length+' 条</b></div>'+
+     '<div class="stat"><span>照片</span><b>'+d.photos.length+' 张</b></div>'+
+     '<div class="stat"><span>戒🦌守住</span><b>'+d.okDays+' 天</b></div>'+
+     Object.keys(DIRS).map(function(k){return '<div class="stat"><span>'+DIRS[k].n+'</span><b>'+d.byDir[k]+' 次</b></div>'}).join("");
+  if(saved.note)h+='<label class="fl">年度感受</label><div style="white-space:pre-wrap">'+esc(saved.note)+"</div>";
+  if(d.annualMoments.length)h+='<label class="fl">年度瞬间</label>'+d.annualMoments.map(function(m){
+    return '<div class="item"><div class="mut">'+fmtDate(m.date)+'</div><div style="white-space:pre-wrap">'+esc(m.text)+"</div></div>"}).join("");
+  if(d.special.length)h+='<label class="fl">重要经历</label>'+d.special.map(function(a){
+    return '<div class="item">'+fmtDate(a.date)+" · "+esc(a.name)+"</div>"}).join("");
+  h+='<label class="fl">逐月翻阅</label>'+d.months.filter(function(m){return m.mems||m.actions||m.photos}).map(function(m){
+    return '<div class="item"><b>'+(+m.ym.slice(5,7))+' 月</b> <span class="mut">记录 '+m.mems+" · 行动 "+m.actions+" · 照片 "+m.photos+"</span>"+
+    (m.rep?'<div class="mut">代表记录：'+esc(m.rep.text||m.rep.name||"")+"</div>":"")+"</div>"}).join("");
+  if(d.photos.length)h+='<label class="fl">这一年的照片</label>'+
+    d.photos.slice(0,24).map(function(ph){return '<img class="photo" src="'+ph.data+'">'}).join("");
+  if(d.people.length)h+='<label class="fl">这一年的人</label><div>'+d.people.map(esc).join("、")+"</div>";
+  if(d.places.length)h+='<label class="fl">去过的地方</label><div>'+d.places.map(esc).join("、")+"</div>";
+  if(d.songs.length)h+='<label class="fl">这一年的歌</label><div>'+d.songs.map(esc).join("、")+"</div>";
+  if(d.films.length)h+='<label class="fl">影视与动漫</label><div>'+d.films.map(esc).join("、")+"</div>";
+  return h;
+}
+function pageYearly(){
+  if(!yearCursor)yearCursor=today().slice(0,4);
+  var saved=S.yearly[yearCursor]||{};
+  var h=subHead("年度生活册","按年翻阅真实记录，不虚构。给记录标「年度瞬间」会出现在这里。");
+  h+='<div class="card"><div class="row"><button class="btn sm" data-act="yr-prev">‹ 上一年</button>'+
+    '<div class="grow" style="text-align:center;font-weight:600">'+yearCursor+' 年</div>'+
+    '<button class="btn sm" data-act="yr-next">下一年 ›</button></div>'+
+    '<label class="fl">年度感受（手填）</label><textarea id="yrNote" placeholder="这一年，我想记住的是…">'+esc(saved.note||"")+"</textarea>"+
+    '<div class="chips" style="margin-top:10px"><button class="btn sm pri" data-act="yr-save">保存年度感受</button>'+
+    '<button class="btn sm" data-act="yr-export">导出年度册 HTML</button></div></div>';
+  h+=coverArt(yearCursor,"ANNUAL · "+yearCursor,yearCursor+" · 我的生活册",saved.note||"这一年真实走过的路。","tall")+coverTplChips();
+  h+='<div class="card">'+yearlyHTML(yearCursor)+"</div>";
+  return h;
+}
+
+/* ===== 第四阶段：每周瞬间 ===== */
+var momentSel=null;
+function pageMoments(){
+  var t=today(),week=mondayOf(t);
+  var cands=weekMomentCandidates(S,t);
+  var saved=S.weeklyMoments[week]||{};
+  if(momentSel===null)momentSel=(saved.ids&&saved.ids.length)?saved.ids.slice()
+    :cands.slice(0,3).map(function(c){return c.id});
+  var h=subHead("每周瞬间","从本周真实记录里选几个瞬间。可以跳过，不统计失败，没有负面评价。");
+  h+='<div class="card"><h3>本周候选<span class="tag">'+weekLabel(t)+'</span></h3>'+
+    (cands.length?cands.map(function(c){
+      var sel=momentSel.indexOf(c.id)>=0;
+      return '<div class="item row"><input type="checkbox" '+(sel?"checked":"")+
+      ' data-act-change="moment-toggle" data-id="'+c.id+'" style="width:19px;height:19px">'+
+      '<div class="grow"><div>'+esc(c.text)+'</div><div class="mut">'+fmtDate(c.date)+"</div>"+
+      (c.photo?'<img class="photo" src="'+c.photo+'">':"")+"</div></div>"}).join("")
+      :empty("本周还没有记录","记下一件小事，它就可能成为本周瞬间。"))+
+    '<label class="fl">给本周的一句总结（可选）</label><input type="text" id="momentSummary" value="'+esc(saved.summary||"")+'" placeholder="这一周，我想记住的是…">'+
+    '<button class="btn pri block" data-act="moment-save">保存本周瞬间</button>'+
+    '<div class="mut">自动候选优先特别经历、年度瞬间和带照片的记录，你可以手动改选。</div></div>';
+  var past=Object.keys(S.weeklyMoments).filter(function(w){return w!==week}).sort().reverse();
+  if(past.length)h+='<div class="card"><h3>过去的每周瞬间</h3>'+past.map(function(w){
+    var wm=S.weeklyMoments[w];
+    return '<div class="item"><div class="mut">'+weekLabel(w)+"</div>"+
+    (wm.summary?'<div>'+esc(wm.summary)+"</div>":"")+
+    (wm.texts||[]).map(function(x){return '<div class="mut">· '+esc(x)+"</div>"}).join("")+"</div>"}).join("")+"</div>";
+  return h;
+}
+
+/* ===== 第五阶段：生活洞察与数据控制 ===== */
+function pageInsights(){
+  var pz=S.prefs.personalize;
+  var h=subHead("生活洞察","只基于你主动保存的数据，全部本地统计，不接外部 AI，不做人格分类、不贴标签。频率不等于喜好。");
+  h+='<div class="card"><div class="row"><div class="grow">个性化洞察</div>'+
+    '<button class="btn sm'+(pz.enabled?" pri":"")+'" data-act="pz-toggle">'+(pz.enabled?"已开启":"已关闭")+"</button></div>"+
+    '<div class="row" style="margin-top:10px"><div class="grow">轻松模式（隐藏挑战/成长进度/行动目标）</div>'+
+    '<button class="btn sm'+(pz.relaxed?" pri":"")+'" data-act="pz-relaxed">'+(pz.relaxed?"已开启":"已关闭")+"</button></div>"+
+    '<label class="fl">旧时光提醒频率</label><div class="chips">'+
+    [["off","关闭"],["low","低频（默认）"],["weekly","每周"]].map(function(o){
+      return '<button class="chip'+(pz.reminder===o[0]?" sel":"")+'" data-act="pz-reminder" data-c="'+o[0]+'">'+o[1]+"</button>"}).join("")+"</div></div>";
+  if(!pz.enabled){
+    h+='<div class="card">'+empty("个性化已关闭","不会做任何分析，也不会出现洞察和旧时光提醒。记录功能不受影响。")+"</div>";
+    return h;
+  }
+  var insights=buildInsights(S);
+  h+='<div class="card"><h3>温和回顾<span class="tag">无评价 · 无命令</span></h3>'+
+    (insights.length?insights.map(function(x){
+      return '<div class="item"><div>'+esc(x.text)+'</div><div class="mut">'+esc(x.basis)+"</div>"+
+      '<div class="chips"><button class="btn sm" data-act="pz-hide" data-id="'+esc(x.id)+'">隐藏这个主题</button>'+
+      '<button class="btn sm warn" data-act="pz-dismiss" data-id="'+esc(x.id)+'">删除这条洞察</button></div></div>'}).join("")
+      :empty("暂时没有洞察","多记几件真实小事，这里会慢慢有内容。"))+"</div>";
+  var olds=oldTimeCandidates(S,today());
+  h+='<div class="card"><h3>旧时光</h3>'+
+    (olds.length?olds.map(function(o){
+      return '<div class="item"><span class="mut">'+o.label+" · "+fmtDate(o.date)+"</span> "+esc(o.text)+"</div>"}).join("")
+      :empty("暂时没有旧时光","过去某天的记录、收藏已久的想尝试、到期的胶囊会出现在这里。"))+"</div>";
+  h+='<div class="card"><h3>数据控制<span class="tag">画像用了哪些数据</span></h3>'+
+    '<div class="mut">洞察只读取下面你开启的类别，全部在本机计算，不上传。关闭某类后该类立即停止参与分析。</div>'+
+    [["interests","兴趣收藏"],["explore","生活探索"],["topics","记录主题与行动方向"],["people","人物关联"],["places","地点"]].map(function(c){
+      return '<div class="row" style="margin-top:10px"><div class="grow">'+c[1]+'</div>'+
+      '<button class="btn sm'+(pz.cats[c[0]]?" pri":"")+'" data-act="pz-cat" data-c="'+c[0]+'">'+(pz.cats[c[0]]?"参与分析":"已关闭")+"</button></div>"}).join("")+
+    (pz.hiddenTopics.length?'<div class="mut" style="margin-top:10px">已隐藏主题 '+pz.hiddenTopics.length+' 个</div>'+
+      '<button class="btn block" data-act="pz-unhide">恢复全部隐藏主题</button>':"")+
+    (pz.dismissed.length?'<button class="btn block" data-act="pz-undismiss">恢复已删除洞察</button>':"")+
+    "</div>";
+  return h;
+}
+/* ===== 今日 ===== */
+
+var COVERCLS=["c1","c2","c3","c4","c5","c6"];
+function coverArt(seed,kick,title,sub,cls){
+  var n=0;seed=String(seed||"");for(var i=0;i<seed.length;i++)n+=seed.charCodeAt(i);
+  var tpl=(S&&S.prefs&&S.prefs.coverTpl)||1;
+  return '<div class="cover '+COVERCLS[n%6]+(cls?" "+cls:"")+(tpl>1?" tpl"+tpl:"")+'"><span class="big">'+esc((title||"K").slice(0,1))+'</span>'+
+  '<span class="ring" style="width:190px;height:190px;right:-70px;bottom:-95px"></span>'+
+  '<span class="ring" style="width:110px;height:110px;right:-30px;bottom:-55px"></span>'+
+  '<div class="ck">'+esc(kick||"KEI'S LIFE")+'</div><div class="ct">'+esc(title||"")+'</div>'+
+  (sub?'<div class="cs">'+esc(sub)+'</div>':"")+'</div>';
+}
+function coverTplChips(){
+  var tpl=(S.prefs&&S.prefs.coverTpl)||1;
+  return '<div class="mut" style="margin-top:12px">封面版式</div><div class="chips">'+
+  [[1,"左下编辑式"],[2,"右上杂志式"],[3,"居中纪念式"]].map(function(x){
+    return '<button class="chip'+(tpl===x[0]?" sel":"")+'" data-act="cover-tpl" data-t="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>';
+}
+function pageToday(){
+  var t=today(),d=new Date(),wk=["日","一","二","三","四","五","六"][d.getDay()];
+  var greet=GREETS[Math.floor(Date.now()/864e5)%GREETS.length];
+  var wc=weekActions(S,t).length,goal=weekGoalTotal(S),pts=growthPoints(S);
+  var plans=plansToday();
+  var todayActs=S.actions.filter(function(a){return a.date===t});
+  var tl=S.life.filter(function(e){return e.date===t}).sort(function(a,b){return a.ts-b.ts});
+  var meta=S.dayMeta[t]||{},rv=meta.review||{};
+  var h='<div class="mast"><div class="kicker">Live a little more · 私人生活杂志</div>'+
+  '<div class="mast-row"><div class="brand">Kei\'s <em>Life</em></div>'+
+  '<div class="datenum">'+d.getDate()+'<small>'+(d.getMonth()+1)+' 月 · 星期'+wk+'</small></div></div></div>'+
+  '<div class="hero-greet">'+greet+'</div>'+
+  '<div class="sub">'+fmtDate(t)+' · 认真生活，慢慢成为自己喜欢的人。</div>';
+  h+='<div class="sec"><div class="sec-head"><h3>今天想做</h3><span class="en">ONE SMALL THING</span></div>'+
+  (plans.length?plans.map(function(p){return '<div class="item row"><input type="checkbox" '+(p.done?"checked":"")+' data-act-change="plan-toggle" data-id="'+p.id+'" style="width:19px;height:19px"><div class="grow '+(p.done?"done-txt":"")+'">'+esc(p.text)+'</div><button class="del" data-act="plan-del" data-id="'+p.id+'">×</button></div>'}).join("")
+    :empty("今天还没有计划","写一件小事就好，完不成也没关系。"))+
+  '<div class="row" style="margin-top:10px"><input type="text" id="planTxt" class="grow" placeholder="比如：晚上去操场走两圈"><button class="btn pri" data-act="plan-add">添加</button></div></div>';
+  h+='<div class="sec"><div class="sec-head"><h3>快速记录</h3><span class="en">QUICK NOTE</span><span class="tag">几秒记下</span></div>'+
+  '<div class="chips">'+QUICK.map(function(q){return '<button class="chip'+(selQuick===q[0]?" sel":"")+'" data-act="quick-sel" data-q="'+q[0]+'">'+q[1]+"</button>"}).join("")+"</div>"+
+  '<div class="row"><input type="text" id="quickTxt" class="grow" placeholder="发生了什么？"><button class="btn pri" data-act="quick-add">记下</button></div>'+
+  '<div class="mut" style="margin-top:6px">运动 / 学习 / 社交 / 新鲜体验会自动计入对应成长线 +1 点。</div>'+
+  '<label class="fl">今日心情</label><div class="chips">'+["开心","平静","有点累","低落","兴奋","说不清"].map(function(m){
+    return '<button class="chip'+(meta.mood===m?" sel":"")+'" data-act="mood" data-m="'+m+'">'+m+"</button>"}).join("")+"</div>"+
+  '<label class="fl">精力 '+(meta.energy!=null?meta.energy:"—")+'</label>'+
+  '<input type="range" min="1" max="10" value="'+(meta.energy||5)+'" data-act-change="energy" style="width:100%"></div>';
+  h+='<div class="sec"><div class="sec-head"><h3>今天的行动</h3><span class="en">TODAY</span></div>'+
+  (todayActs.length?todayActs.map(function(a){return actionItem(a,false)}).join(""):empty("今天还没有行动记录","休息也是生活的一部分，不用有压力。"))+"</div>";
+  h+='<div class="sec"><div class="sec-head"><h3>今日时间线</h3><span class="en">TIMELINE</span></div>'+
+  (tl.length?'<div class="tl">'+tl.map(function(e){var tm=e.ts?pad(new Date(e.ts).getHours())+":"+pad(new Date(e.ts).getMinutes()):"--:--";return '<div class="ti"><span class="tm">'+tm+'</span><div><span class="mut">'+lifeName(e.type)+'</span> '+esc(e.text)+(e.amount?' <span class="mut">¥'+e.amount+"</span>":"")(e.photo?'<img class="photo" src="'+e.photo+'">':"")+'</div><button class="del" data-act="life-del" data-id="'+e.id+'" style="position:absolute;right:0;top:6px">×</button></div>'}).join("")+'</div>'
+    :empty("今天的时间线还空着","随手记一件小事，它就开始了。"))+"</div>";
+  if(!S.prefs.personalize.relaxed)h+='<div class="card"><h3>本周行动<span class="tag">'+weekLabel(t)+'</span></h3>'+
+  '<div class="row"><div class="grow"><span style="font-size:24px;font-weight:700;color:var(--sea)">'+wc+'</span> <span class="mut">/ '+goal+' 次基础目标</span></div>'+
+  '<div class="mut">累计成长点 <b style="color:var(--gold);font-size:17px">'+pts+'</b></div></div>'+
+  '<div class="bar"><i style="width:'+Math.min(100,goal?wc/goal*100:0)+'%"></i></div>'+
+  '<div class="mut">'+(wc>=goal?"本周基础目标已达成，剩下的都是赚到的。":"不用赶，慢慢来，一次真实行动就是一点。")+'</div></div>';
+  if(randMem)h+='<div class="card" style="background:var(--goldbg)"><h3>今日回忆<span class="tag">'+fmtDate(randMem.date)+'</span></h3><div>'+esc(randMem.text)+'</div><button class="btn sm" data-act="rand-mem" style="margin-top:10px">再抽一条</button></div>';
+  else h+='<div class="card"><h3>今日回忆</h3>'+empty("抽一条过去的记录看看","")+'<button class="btn block" data-act="rand-mem">随机抽一条回忆</button></div>';
+  if(shouldRemind(S.prefs.personalize,t)){
+    var olds=oldTimeCandidates(S,t);
+    if(olds.length){h+='<div class="card" style="background:var(--mistbg)"><h3>旧时光</h3>'+
+      olds.slice(0,2).map(function(o){return '<div class="mut">'+o.label+" · "+fmtDate(o.date)+"："+esc(o.text)+"</div>"}).join("")+
+      '<div class="chips"><button class="btn sm" data-act="remind-seen">知道了</button>'+
+      '<button class="btn sm" data-act="go-insights">看看生活洞察</button></div></div>'}}
+  var dueCaps=S.capsules.filter(function(c){return capsuleState(c,t)==="due"&&!c.readAt});
+  if(dueCaps.length)h+='<div class="card" style="background:var(--goldbg)"><h3>时间胶囊到期了</h3><div class="mut">有 '+dueCaps.length+' 个胶囊可以打开了，看看过去的自己写了什么。</div><button class="btn pri block" data-act="go-capsules">去打开</button></div>';
+  h+=exploreCard();
+  h+='<details class="card"><summary>睡前回顾（可选）</summary>'+
+  '<label class="fl">今天做了什么让我开心？</label><input type="text" id="rvHappy" value="'+esc(rv.happy||"")+'">'+
+  '<label class="fl">今天有没有一件值得记住的事情？</label><input type="text" id="rvRemember" value="'+esc(rv.remember||"")+'">'+
+  '<label class="fl">明天我想做什么？</label><input type="text" id="rvTomorrow" value="'+esc(rv.tomorrow||"")+'">'+
+  '<button class="btn pri block" data-act="review-save">保存回顾</button><div class="mut">不强制填写，写一句也好。</div></details>';
+  return h;
+}
+/* ===== 行动 ===== */
+function pageAction(){
+  var t=today(),counts=weekCountByDir(S,t),goal=weekGoalTotal(S);
+  var wk=weekActions(S,t),pts=growthPoints(S);
+  var h='<div class="mast"><div class="kicker">Explore · 灵感与行动</div><div class="brand">行动</div>'+
+  '<div class="sub">真实行动优先于打卡 · '+weekLabel(t)+'</div></div>';
+  if(!S.prefs.personalize.relaxed)h+='<div class="card"><h3>本周成长进度<span class="tag">周一重置 · 累计永不清零</span></h3>'+
+  '<div class="row"><div class="grow"><span style="font-size:24px;font-weight:700;color:var(--sea)">'+wk.length+'</span> <span class="mut">/ '+goal+' 次</span></div>'+
+  '<div class="mut">累计成长点 <b style="color:var(--gold);font-size:17px">'+pts+'</b></div></div>'+
+  '<div class="bar"><i style="width:'+Math.min(100,goal?wk.length/goal*100:0)+'%"></i></div>'+
+  '<div class="mut">成长点规则（公开）：每次真实行动 +1 点；标记为「特别经历」的行动额外 +1 点；完成一个心愿 +1 点。点数由记录实时计算，同一条记录不会重复计分，没完成目标不扣分。</div></div>';
+  h+='<div class="grid2">'+Object.keys(DIRS).map(function(k){var D=DIRS[k],g=S.growth.goals[k];
+    var total=S.actions.filter(function(a){return a.dir===k}).length;
+    return '<div class="dir-card"><div class="en">'+D.en+'</div><div class="nm">'+D.n+'</div>'+
+    '<div><span class="num">'+counts[k]+'</span> <span class="mut">/ 本周最低 '+g+' 次</span></div>'+
+    '<div class="bar"><i style="width:'+Math.min(100,g?counts[k]/g*100:0)+'%"></i></div>'+
+    '<div class="mut">累计 '+total+' 次</div><div class="mut" style="margin:4px 0 10px">'+D.ex+'</div>'+
+    '<button class="btn sm pri" data-act="act-add" data-dir="'+k+'">+ 记录一次</button></div>'}).join("")+"</div>";
+  h+='<div class="card"><h3>技能项目<span class="tag">能力与未来</span></h3>'+
+  (S.projects.length?S.projects.map(function(p){
+    var mins=S.actions.filter(function(a){return a.projectId===p.id}).reduce(function(s,a){return s+(a.minutes||0)},0);
+    var times=S.actions.filter(function(a){return a.projectId===p.id}).length;
+    return '<div class="item"><div class="row"><div class="grow"><b>'+esc(p.name)+'</b><div class="mut">'+esc(p.goal||"")+'</div>'+
+    '<div class="mut">进度 '+esc(p.progress||"—")+' · 累计投入 '+mins+' 分钟 · '+times+' 次行动</div>'+
+    (p.milestone?'<div class="mut">阶段成果：'+esc(p.milestone)+"</div>":"")+'</div>'+
+    '<button class="btn sm" data-act="proj-edit" data-id="'+p.id+'">编辑</button>'+
+    '<button class="del" data-act="proj-del" data-id="'+p.id+'">×</button></div></div>'}).join("")
+    :empty("还没有技能项目","比如网络安全、AI 应用开发，建一个慢慢推进。"))+
+  '<button class="btn block" data-act="proj-add">+ 新建技能项目</button></div>';
+  h+='<div class="card"><h3>本周行动时间线</h3>'+
+  (wk.length?wk.slice().sort(function(a,b){return b.date<a.date?-1:1}).map(function(a){return actionItem(a,true)}).join("")
+    :empty("本周还没有行动","从一件小事开始就好。"))+"</div>";
+  var totalMins=S.actions.reduce(function(s,a){return s+(a.minutes||0)},0);
+  var special=S.actions.filter(function(a){return a.special}).length;
+  h+='<div class="card"><h3>历史成长统计</h3>'+
+  '<div class="stat"><span>累计行动</span><b>'+S.actions.length+' 次</b></div>'+
+  '<div class="stat"><span>累计成长点</span><b>'+pts+' 点</b></div>'+
+  '<div class="stat"><span>特别经历</span><b>'+special+' 次</b></div>'+
+  '<div class="stat"><span>累计投入时间</span><b>'+totalMins+' 分钟</b></div>'+
+  Object.keys(DIRS).map(function(k){return '<div class="stat"><span>'+DIRS[k].n+'</span><b>'+S.actions.filter(function(a){return a.dir===k}).length+' 次</b></div>'}).join("")+
+  '<button class="btn block" data-act="week-review" style="margin-top:12px">写本周回顾</button>'+
+  '<div class="mut">每周回顾可以跳过，不打分，只是回头看看。</div></div>';
+  if(!S.prefs.personalize.relaxed)h+='<div class="card"><h3>每周瞬间</h3><div class="mut">从本周真实记录里挑几个瞬间，配一句总结。可以跳过，没有失败统计。</div><button class="btn block" data-act="go-moments">挑选本周瞬间</button></div>';
+  if(!S.prefs.personalize.relaxed)h+=challengeCard();
+  h+='<div class="card"><h3>生活探索中心</h3><div class="mut">六类探索、本地推荐、筛选和收藏，帮你发现想做的事。</div><button class="btn pri block" data-act="go-explore">打开生活探索</button></div>';
+  return h;
+}
+</script>
+<script>
+/* ===== 回忆 ===== */
+var MEMCATS=[["all","全部"],["memory","生活碎片"],["thought","感想"],["person","人物"],["place","地点"],["song","歌曲"],["movie","电影动漫"],["special","特别经历"],["food","好吃的"],["fresh","新鲜体验"]];
+function allMemories(){
+  var arr=S.life.map(function(e){return{id:e.id,src:"life",date:e.date,ts:e.ts,type:e.type,text:e.text,photo:e.photo,place:e.place,pinned:!!e.pinned,amount:e.amount,category:e.category,personId:e.personId,annual:!!e.annual}});
+  S.posts.forEach(function(p){arr.push({id:p.id,src:"post",date:dstr(new Date(p.ts)),ts:p.ts,type:"thought",text:p.text,photo:p.photo,pinned:!!p.pinned,mood:p.mood,personId:p.personId,annual:!!p.annual})});
+  return arr.sort(function(a,b){return (b.pinned-a.pinned)||(b.ts-a.ts)});
+}
+function calHTML(cursor,marks,onDay){
+  var y=cursor.getFullYear(),m=cursor.getMonth(),first=new Date(y,m,1);
+  var start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),h='<div class="cal">';
+  ["一","二","三","四","五","六","日"].forEach(function(w){h+='<div class="hd">'+w+"</div>"});
+  for(var i=0;i<start;i++)h+="<div></div>";
+  for(var d=1;d<=days;d++){var s=y+"-"+pad(m+1)+"-"+pad(d),cls="d";
+    if(marks[s])cls+=" "+marks[s];if(s===today())cls+=" today";if(s>today())cls+=" fut";
+    h+='<div class="'+cls+'" data-act="'+onDay+'" data-d="'+s+'">'+d+"</div>"}
+  return h+"</div>";
+}
+function pageMemory(){
+  if(!lifeCalCursor)lifeCalCursor=new Date();
+  var mems=allMemories().filter(function(m){
+    if(memFilter!=="all"&&m.type!==memFilter)return false;
+    if(memQuery&&m.text.indexOf(memQuery)<0)return false;return true});
+  var marks={};allMemories().forEach(function(m){marks[m.date]="has"});
+  var spend=S.life.filter(function(e){return e.type==="spend"&&e.amount});
+  var monthSpend=spend.filter(function(e){return e.date.slice(0,7)===today().slice(0,7)}).reduce(function(s,e){return s+(+e.amount||0)},0);
+  var cats={};spend.forEach(function(e){cats[e.category||"其他"]=(cats[e.category||"其他"]||0)+(+e.amount||0)});
+  var h='<div class="mast"><div class="kicker">Memories · 私人档案</div><div class="brand">回忆</div>'+
+  '<div class="sub">半年后、一年后回来看，会发现自己真的经历了很多。</div></div>'+
+  (function(){var ph=allMemories().filter(function(m){return m.photo}).slice(0,6);
+    if(!ph.length)return coverArt("回忆","PHOTO ARCHIVE","把日子，过成一本杂志","拍下第一张照片后，这里会变成你的照片墙。","short");
+    return '<div class="hscroll">'+ph.map(function(m){return '<div class="hcard"><img src="'+m.photo+'" style="width:100%;height:150px;object-fit:cover;border-radius:4px 20px 4px 20px;display:block"><div class="ht">'+esc((m.text||"").slice(0,18)||fmtDate(m.date))+'</div><div class="mut">'+fmtDate(m.date)+'</div></div>'}).join("")+'</div>';})();
+  h+='<div class="card" style="background:var(--goldbg)"><h3>随机回忆</h3>'+
+  (randMem?'<div class="mut">'+fmtDate(randMem.date)+' · '+lifeName(randMem.type)+'</div><div style="margin:6px 0">'+esc(randMem.text)+"</div>":"")+
+  '<button class="btn block" data-act="rand-mem">'+(randMem?"再抽一条":"抽一条过去的记录")+"</button></div>";
+  h+='<div class="card"><h3>记录一件小事</h3><div class="row"><input type="text" id="memTxt" class="grow" placeholder="一句话也可以"><button class="btn pri" data-act="mem-add">记下</button></div>'+
+  '<div class="chips"><button class="btn sm" data-act="mem-add-full">详细记录（分类/地点/照片）</button>'+
+  '<button class="btn sm" data-act="mem-photo">加一张照片</button></div></div>';
+  h+='<div class="card"><h3>生活档案<span class="tag">共 '+allMemories().length+' 条</span></h3>'+
+  '<input type="text" id="memSearch" placeholder="搜索回忆…" value="'+esc(memQuery)+'">'+
+  '<div class="chips">'+MEMCATS.map(function(c){return '<button class="chip'+(memFilter===c[0]?" sel":"")+'" data-act="mem-filter" data-c="'+c[0]+'">'+c[1]+"</button>"}).join("")+"</div>"+
+  (mems.length?mems.slice(0,80).map(function(m){
+    return '<div class="item"><div class="mut">'+fmtDate(m.date)+' · '+lifeName(m.type)+(m.place?" · "+esc(m.place):"")+(m.mood?" · "+esc(m.mood):"")+(m.pinned?' · <span style="color:var(--gold)">置顶</span>':"")+'</div>'+
+    '<div style="white-space:pre-wrap">'+esc(m.text)+(m.amount?' <span class="mut">¥'+m.amount+"</span>":"")+"</div>"+
+    (m.photo?'<img class="photo" src="'+m.photo+'">':"")+
+    '<div class="chips"><button class="btn sm" data-act="mem-pin" data-id="'+m.id+'" data-src="'+m.src+'">'+(m.pinned?"取消置顶":"置顶")+'</button>'+
+    '<button class="btn sm" data-act="mem-annual" data-id="'+m.id+'" data-src="'+m.src+'">'+(m.annual?"取消年度瞬间":"标为年度瞬间")+'</button>'+
+    '<button class="btn sm" data-act="mem-edit" data-id="'+m.id+'" data-src="'+m.src+'">编辑</button>'+
+    '<button class="btn sm warn" data-act="mem-del" data-id="'+m.id+'" data-src="'+m.src+'">删除</button></div></div>'}).join("")
+    :empty("这里还空着","记录第一件小事，未来的你会感谢现在的你。"))+"</div>";
+  h+='<div class="card"><h3>心愿清单<span class="tag">完成心愿 +1 成长点</span></h3>'+
+  (S.wishes.length?S.wishes.map(function(w){
+    return '<div class="item row"><input type="checkbox" '+(w.done?"checked":"")+' data-act-change="wish-toggle" data-id="'+w.id+'" style="width:19px;height:19px">'+
+    '<div class="grow '+(w.done?"done-txt":"")+'">'+esc(w.text)+(w.price?' <span class="mut">¥'+w.price+"</span>":"")+
+    '<div class="mut">'+(w.kind==="buy"?"想要的东西":"想做的事")+(w.done&&w.doneAt?" · "+fmtDate(w.doneAt)+" 完成":"")+'</div></div>'+
+    '<button class="del" data-act="wish-del" data-id="'+w.id+'">×</button></div>'}).join("")
+    :empty("还没有心愿","写下想做的事、想要的东西，慢慢实现。"))+
+  '<div class="row" style="margin-top:10px"><input type="text" id="wishTxt" class="grow" placeholder="想做 / 想要…"><button class="btn pri" data-act="wish-add">添加</button></div></div>';
+  h+='<div class="card"><h3>生活日历<span class="tag"><button class="btn sm" data-act="lifecal-prev">‹</button> '+lifeCalCursor.getFullYear()+"年"+(lifeCalCursor.getMonth()+1)+'月 <button class="btn sm" data-act="lifecal-next">›</button></span></h3>'+
+  calHTML(lifeCalCursor,marks,"lifecal-day")+'<div id="lifeDayView" class="mut" style="margin-top:8px">点一天，看那天的记录。</div></div>';
+  h+='<details class="card"><summary>花费统计（次级）</summary>'+
+  '<div class="stat"><span>本月花费</span><b>¥'+monthSpend+'</b></div>'+
+  '<div class="stat"><span>月预算</span><b>¥'+S.budget+'</b></div>'+
+  Object.keys(cats).map(function(c){return '<div class="stat"><span>'+esc(c)+'</span><b>¥'+cats[c]+"</b></div>"}).join("")+
+  '<label class="fl">修改月预算</label><div class="row"><input type="number" id="budgetInput" class="grow" value="'+S.budget+'"><button class="btn" data-act="budget-save">保存</button></div>'+
+  '<label class="fl">记一笔花费</label><div class="row"><input type="text" id="spendTxt" class="grow" placeholder="花在哪了"><input type="number" id="spendAmt" style="width:90px" placeholder="金额"><button class="btn pri" data-act="spend-add">记</button></div></details>';
+  h+='<div class="card"><h3>更多生活档案</h3>'+
+  '<button class="btn block" data-act="go-interests">兴趣收藏夹（电影 / 音乐 / 地点 / 技能…）</button>'+
+  '<button class="btn block" data-act="go-people">人际关系记忆（可选）</button>'+
+  '<button class="btn block" data-act="go-monthly">月度生活月刊 · 这个月，我经历了什么</button>'+
+  '<button class="btn block" data-act="go-photos">照片墙</button>'+
+  '<button class="btn block" data-act="go-places">我的足迹</button>'+
+  '<button class="btn block" data-act="go-sounds">时光声音</button>'+
+  '<button class="btn block" data-act="go-capsules">时间胶囊</button>'+
+  '<button class="btn block" data-act="go-yearly">年度生活册</button>'+
+  '<div class="mut">只汇总真实记录，不编造。</div></div>';
+  return h;
+}
+/* ===== 戒🦌 ===== */
+var METHODS=[["冷水降温","立刻去洗手间，用冷水洗脸、冲手腕 30 秒。温度一降，冲动直接掉一半。"],
+["运动","现在就做 30 个深蹲或俯卧撑，做到微微出汗。把劲儿用在肌肉上。"],
+["换场景","站起来离开这个房间，去阳台、楼下或人多的地方待 5 分钟。"],
+["手机隔离","把手机放到另一个房间充电，至少隔离 15 分钟，眼不见为净。"],
+["找人说话","给朋友发条消息，或者出声读一段文字，让大脑切换频道。"],
+["冲澡","去冲个温水澡，洗完换身干净衣服，重新开始。"]];
+var TRIGGERS=[["睡前","睡前是最危险的时段。手机放远充电，别带上床，困了就直接睡。"],
+["独处无聊","无聊是大敌。立刻给自己派个活：运动、整理桌面、出门走一圈。"],
+["刷到刺激内容","马上划走并点「不感兴趣」，把触发源从源头掐掉，别考验意志力。"],
+["压力大","压力需要出口，但不是这个。运动、洗澡、写下来，都比破戒解压。"],
+["刚洗完澡","洗完澡立刻穿好衣服离开浴室，去有人的地方待一会儿。"],
+["早上醒来","醒来立刻下床洗脸，别赖床刷手机，晨间冲动 5 分钟就散。"]];
+var QUEST_POOL=["做 30 个俯卧撑或深蹲","出门散步 15 分钟","整理一下桌面","给朋友发条消息","读 10 页书","洗个澡换身干净衣服","写下今天的一件小事","提前准备好明天的衣服"];
+function questsToday(){var t=today(),doy=Math.floor((new Date()-new Date(new Date().getFullYear(),0,0))/864e5);
+  var done=S.quests[t]||{};
+  return[{id:"checkin",n:"完成今日打卡",done:!!S.checkins[t]},
+  {id:"q1",n:QUEST_POOL[doy%QUEST_POOL.length],done:!!done.q1},
+  {id:"q2",n:QUEST_POOL[(doy+3)%QUEST_POOL.length],done:!!done.q2}]}
+function pageDeer(){
+  if(!calCursor)calCursor=new Date();
+  var t=today(),st=streak(),target=(S.settings&&S.settings.target)||30;
+  var todayCk=S.checkins[t],marks={};
+  for(var k in S.checkins)marks[k]=S.checkins[k].status==="ok"?"ok":"fail";
+  var pct=Math.min(100,Math.round(st/target*100));
+  var circ=2*Math.PI*52,off=circ*(1-Math.min(1,st/target));
+  var trigCount={};S.urges.forEach(function(u){if(u.trigger)trigCount[u.trigger]=(trigCount[u.trigger]||0)+1});
+  var topTrig=Object.keys(trigCount).sort(function(a,b){return trigCount[b]-trigCount[a]})[0];
+  var miles=[[3,"三天起步"],[7,"一周"],[14,"两周"],[30,"一个月"],[60,"两个月"],[90,"三个月"],[180,"半年"],[365,"一年"]];
+  var h='<div class="mast" style="border-color:var(--green)"><div class="kicker" style="color:var(--sage)">Stay steady · 专注当下</div><div class="brand" style="color:var(--green)">戒🦌</div></div>'+
+  '<div class="sub">'+esc((S.settings&&S.settings.motto)||"")+' · 这一页独立记录，不影响其他成长进度。</div>';
+  h+='<div class="card" style="text-align:center"><svg width="140" height="140" viewBox="0 0 140 140">'+
+  '<circle cx="70" cy="70" r="52" fill="none" stroke="var(--greenbg)" stroke-width="11"/>'+
+  '<circle cx="70" cy="70" r="52" fill="none" stroke="var(--green)" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+circ+'" stroke-dashoffset="'+off+'" transform="rotate(-90 70 70)"/>'+
+  '<text x="70" y="68" text-anchor="middle" font-size="34" font-weight="700" fill="var(--green)">'+st+'</text>'+
+  '<text x="70" y="90" text-anchor="middle" font-size="12" fill="var(--sub)">连续守住（天）</text></svg>'+
+  '<div class="mut">目标 '+target+' 天 · 已达 '+pct+'% · 累计守住 '+totalOk()+' 天</div>'+
+  (todayCk?'<div style="margin-top:10px;color:var(--green);font-weight:600">今天已打卡：'+(todayCk.status==="ok"?"守住了":"破戒了，没关系，明天重新开始")+'</div><button class="btn sm" data-act="deer-undo" style="margin-top:8px">撤销今日打卡</button>'
+    :'<label class="fl" style="text-align:left">今日冲动强度 <span id="urgeVal">5</span></label>'+
+     '<input type="range" id="urgeRange" min="0" max="10" value="5" style="width:100%" oninput="document.getElementById(\'urgeVal\').textContent=this.value">'+
+     '<input type="text" id="todayNote" placeholder="给今天留一句话（可选）">'+
+     '<div class="row" style="margin-top:10px"><button class="btn grn grow" data-act="deer-ok">守住了</button>'+
+     '<button class="btn grow" data-act="deer-fail">破戒了</button></div>'+
+     '<div class="mut" style="margin-top:6px">破戒不扣成长点，也不影响其他页面。记录本身就是进步。</div>')+"</div>";
+  h+='<div class="card"><h3>冲动自救<span class="tag">先撑过这几分钟</span></h3>'+
+  '<button class="btn block" data-act="urge-toggle">'+(urgeOpen?"收起自救面板":"冲动来了，打开自救面板")+"</button>";
+  if(urgeOpen){
+    h+='<div class="breath" id="breathCircle">60</div>'+
+    '<button class="btn grn block" data-act="breath">开始 60 秒呼吸（吸 4 秒 · 呼 4 秒）</button>'+
+    '<label class="fl">迅速降欲，选一个立刻做</label><div class="chips">'+
+    METHODS.map(function(m){return '<button class="chip grn'+(selMethod===m[0]?" sel":"")+'" data-act="method" data-m="'+m[0]+'">'+m[0]+"</button>"}).join("")+"</div>"+
+    (selMethod?'<div class="mut">'+esc((METHODS.filter(function(m){return m[0]===selMethod})[0]||[])[1]||"")+"</div>":"")+
+    '<label class="fl">这次是什么触发的？</label><div class="chips">'+
+    TRIGGERS.map(function(m){return '<button class="chip grn'+(selTrigger===m[0]?" sel":"")+'" data-act="trigger" data-m="'+m[0]+'">'+m[0]+"</button>"}).join("")+"</div>"+
+    (selTrigger?'<div class="mut">'+esc((TRIGGERS.filter(function(m){return m[0]===selTrigger})[0]||[])[1]||"")+"</div>":"")+
+    '<label class="fl">现在冲动强度 <span id="urgeNowVal">7</span></label>'+
+    '<input type="range" id="urgeNow" min="0" max="10" value="7" style="width:100%" oninput="document.getElementById(\'urgeNowVal\').textContent=this.value">'+
+    '<button class="btn grn block" data-act="urge-done">我扛过去了，记录这次</button>';
+  }
+  h+="</div>";
+  h+='<div class="card"><h3>今日小任务</h3>'+questsToday().map(function(q){
+    return '<div class="item row"><input type="checkbox" '+(q.done?"checked":"")+' data-act-change="quest" data-id="'+q.id+'" style="width:19px;height:19px"><div class="grow '+(q.done?"done-txt":"")+'">'+q.n+"</div></div>"}).join("")+"</div>";
+  h+='<div class="card"><h3>打卡日历<span class="tag"><button class="btn sm" data-act="cal-prev">‹</button> '+calCursor.getFullYear()+"年"+(calCursor.getMonth()+1)+'月 <button class="btn sm" data-act="cal-next">›</button></span></h3>'+
+  calHTML(calCursor,marks,"cal-day")+'<div class="mut" style="margin-top:8px">点过去的某一天可以补记或修改。</div></div>';
+  h+='<div class="card"><h3>里程碑与统计</h3>'+
+  miles.map(function(m){var got=totalOk()>=m[0]||st>=m[0];
+    return '<span class="ach'+(got?" got":"")+'">'+m[1]+"（"+m[0]+" 天）"+(got?" ✓":"")+"</span>"}).join("")+
+  '<div class="stat" style="margin-top:10px"><span>累计守住</span><b>'+totalOk()+' 天</b></div>'+
+  '<div class="stat"><span>记录到的冲动</span><b>'+S.urges.length+' 次</b></div>'+
+  '<div class="stat"><span>最常见触发</span><b>'+(topTrig?esc(topTrig):"暂无")+"</b></div></div>";
+  return h;
+}
+/* ===== 我的 ===== */
+function pageMe(){
+  var pts=growthPoints(S),lv=levelOf(pts),st=S.settings||{};
+  var memCount=allMemories().length;
+  var ach=[[1,"第一次行动"],[6,"完成一周基础目标"],[20,"20 点成长"],[50,"50 点成长"],[100,"100 点成长"],[10,"10 次行动"],[30,"30 次行动"],[100,"100 条回忆"]];
+  var achGot=function(a){return a[1].indexOf("回忆")>=0?memCount>=a[0]:a[1].indexOf("行动")>=0?S.actions.length>=a[0]:pts>=a[0]};
+  var h='<div class="mast"><div class="kicker">My Life · 个人空间</div><div class="brand">'+esc(st.name||"Kei")+'</div>'+
+  '<div class="sub">从 '+(st.startDate||today())+' 开始，认真记录自己的生活。</div></div>';
+  h+='<div class="card"><h3>长期积累</h3>'+
+  '<div class="stat"><span>累计成长点</span><b>'+pts+' 点</b></div>'+
+  '<div class="stat"><span>累计行动</span><b>'+S.actions.length+' 次</b></div>'+
+  '<div class="stat"><span>累计生活记录</span><b>'+memCount+' 条</b></div>'+
+  Object.keys(DIRS).map(function(k){return '<div class="stat"><span>'+DIRS[k].n+'</span><b>'+S.actions.filter(function(a){return a.dir===k}).length+' 次</b></div>'}).join("")+
+  '<div class="mut" style="margin-top:8px">Lv.'+lv.lv+' · 距下一级还差 '+(lv.need-lv.cur)+' 点（等级只是轻量反馈）</div>'+
+  '<div class="bar"><i style="width:'+Math.round(lv.cur/lv.need*100)+'%"></i></div>'+
+  '<div>'+ach.map(function(a){return '<span class="ach'+(achGot(a)?" got":"")+'">'+a[1]+(achGot(a)?" ✓":"")+"</span>"}).join("")+"</div>"+
+  '<button class="btn block" data-act="go-monthly" style="margin-top:12px">月度生活月刊</button>'+
+  '<button class="btn block" data-act="go-interests">兴趣收藏夹</button>'+
+  '<button class="btn block" data-act="go-people">人际关系记忆</button>'+
+  '<button class="btn block" data-act="go-moments">每周瞬间</button>'+
+  '<button class="btn block" data-act="go-insights">生活洞察与轻松模式</button>'+
+  '<button class="btn block" data-act="week-review">本周回顾</button></div>';
+  h+='<div class="card"><h3>设置</h3>'+
+  '<label class="fl">昵称</label><input type="text" id="setName" value="'+esc(st.name||"Kei")+'">'+
+  '<label class="fl">开始使用日期</label><input type="date" id="setStart" value="'+(st.startDate||today())+'">'+
+  '<label class="fl">戒🦌目标天数</label><input type="number" id="setTarget" value="'+(st.target||30)+'">'+
+  '<label class="fl">给自己一句话</label><input type="text" id="setMotto" value="'+esc(st.motto||"")+'">'+
+  '<label class="fl">外观</label><div class="chips">'+[["light","浅色"],["dark","深色"],["system","跟随系统"]].map(function(o){
+    return '<button class="chip'+(S.prefs.theme===o[0]?" sel":"")+'" data-act="theme" data-t="'+o[0]+'">'+o[1]+"</button>"}).join("")+"</div>"+
+  '<label class="fl">每周最低目标（次）</label>'+
+  Object.keys(DIRS).map(function(k){return '<div class="row"><span class="grow">'+DIRS[k].n+'</span><input type="number" id="goal-'+k+'" value="'+S.growth.goals[k]+'" style="width:80px"></div>'}).join("")+
+  '<button class="btn pri block" data-act="settings-save">保存设置</button></div>';
+  h+='<div class="card"><h3>隐私说明</h3><div class="mut">全部数据只存在这台手机本地（主数据与照片分开存储），不上传、不联网、无账号、无追踪。唯一的外部链接是足迹页可选开启的地图搜索，点击时才打开。旧云同步与凭证已在 9.0 彻底删除。卸载 App 会清除本地数据，请先导出备份。</div></div>';
+  h+='<div class="card"><h3>数据备份与恢复</h3>'+
+  '<div class="mut">全部数据只存在这台手机本地。旧版云同步已停用（旧凭证已作废处理，不再使用），请定期导出 JSON 备份。导入前会自动备份当前数据。</div>'+
+  '<button class="btn pri block" data-act="export">导出完整 JSON 备份（含照片）</button>'+
+  '<button class="btn block" data-act="export-nophoto">导出 JSON 备份（不含照片，文件小）</button>'+
+  '<div class="mut">照片单独存在本地键 jieDeerPhotos（压缩后 base64），当前 '+PH.photos.length+' 张，占用约 '+(photoBytes(PH.photos)/1048576).toFixed(2)+'MB。含照片导出文件会较大；不含照片的备份恢复后照片墙为空。</div>'+
+  '<button class="btn block" data-act="import-file">从文件导入</button>'+
+  '<button class="btn block" data-act="import-paste">粘贴 JSON 导入</button>'+
+  '<button class="btn block" data-act="backup-export">导出迁移前旧数据备份</button>'+
+  '<button class="btn block warn" data-act="backup-restore">恢复到迁移前旧数据</button>'+
+  '<div class="mut">恢复旧数据会覆盖当前数据（恢复前会自动再备份一份当前数据）。</div></div>';
+  return h;
+}
+</script>
+<script>
+/* ===== 弹层表单 ===== */
+var sheetState={};
+function openSheet(html){$("sheet").innerHTML=html;$("sheetWrap").style.display="block"}
+function closeSheet(){$("sheetWrap").style.display="none";sheetState={}}
+$("sheetWrap").addEventListener("click",function(e){if(e.target===this)closeSheet()});
+function sheetBtns(saveAct,label){return '<div class="row" style="margin-top:14px"><button class="btn grow" data-act="sheet-close">取消</button><button class="btn pri grow" data-act="'+saveAct+'">'+(label||"保存")+"</button></div>"}
+function actionSheet(dir,id){
+  var a=id?S.actions.filter(function(x){return x.id===id})[0]:null;
+  sheetState={kind:"action",id:id||null,photo:a?a.photo:null};
+  openSheet('<h3>'+(a?"编辑行动":"记录一次行动")+'</h3><div class="mut">真实完成再记，一次 +1 点，特别经历额外 +1。</div>'+
+  '<label class="fl">方向</label><select id="fDir">'+Object.keys(DIRS).map(function(k){
+    return '<option value="'+k+'"'+(((a?a.dir:dir)===k)?" selected":"")+">"+DIRS[k].n+"</option>"}).join("")+"</select>"+
+  '<label class="fl">行动名称</label><input type="text" id="fName" value="'+esc(a?a.name:"")+'" placeholder="比如：健身房练背 / 约朋友吃饭">'+
+  '<label class="fl">日期（可补记）</label><input type="date" id="fDate" value="'+(a?a.date:today())+'" max="'+today()+'">'+
+  '<label class="fl">投入分钟（可选）</label><input type="number" id="fMinutes" value="'+(a&&a.minutes?a.minutes:"")+'" placeholder="45">'+
+  '<label class="fl">备注（可选）</label><textarea id="fNote" placeholder="感受、细节…">'+esc(a?a.note||"":"")+"</textarea>"+
+  (S.projects.length?'<label class="fl">关联技能项目（可选）</label><select id="fProject"><option value="">不关联</option>'+
+    S.projects.map(function(p){return '<option value="'+p.id+'"'+(a&&a.projectId===p.id?" selected":"")+">"+esc(p.name)+"</option>"}).join("")+"</select>":"")+
+  '<label class="fl"><input type="checkbox" id="fSpecial" '+(a&&a.special?"checked":"")+' style="width:17px;height:17px;vertical-align:-3px"> 这是一次特别经历（额外 +1 点）</label>'+
+  '<button class="btn block" data-act="sheet-photo">'+(sheetState.photo?"已选照片，点击更换":"添加照片（可选）")+"</button>"+
+  (sheetState.photo?'<img class="photo" src="'+sheetState.photo+'">':"")+sheetBtns("act-save"));
+}
+function projectSheet(id){
+  var p=id?S.projects.filter(function(x){return x.id===id})[0]:null;sheetState={kind:"project",id:id||null};
+  openSheet('<h3>'+(p?"编辑技能项目":"新建技能项目")+"</h3>"+
+  '<label class="fl">项目名称</label><input type="text" id="pName" value="'+esc(p?p.name:"")+'" placeholder="比如：网络安全 / AI 应用开发">'+
+  '<label class="fl">目标</label><input type="text" id="pGoal" value="'+esc(p?p.goal||"":"")+'" placeholder="想达到什么程度">'+
+  '<label class="fl">当前进度</label><input type="text" id="pProgress" value="'+esc(p?p.progress||"":"")+'" placeholder="比如：学完基础篇">'+
+  '<label class="fl">阶段成果</label><input type="text" id="pMilestone" value="'+esc(p?p.milestone||"":"")+'" placeholder="做出了什么">'+sheetBtns("proj-save"));
+}
+function memorySheet(id,src){
+  var m=null;
+  if(id){m=src==="post"?S.posts.filter(function(x){return x.id===id})[0]:S.life.filter(function(x){return x.id===id})[0]}
+  sheetState={kind:"memory",id:id||null,src:src||"life",photo:m?m.photo:null};
+  openSheet('<h3>'+(m?"编辑记录":"详细记录")+"</h3>"+
+  '<label class="fl">分类</label><select id="mType">'+MEMCATS.slice(1).map(function(c){
+    return '<option value="'+c[0]+'"'+(m&&(m.type===c[0]||(src==="post"&&c[0]==="thought"))?" selected":"")+">"+c[1]+"</option>"}).join("")+"</select>"+
+  '<label class="fl">内容</label><textarea id="mText" placeholder="写下来，慢慢写">'+esc(m?m.text:"")+"</textarea>"+
+  '<label class="fl">日期</label><input type="date" id="mDate" value="'+(m?(m.date||dstr(new Date(m.ts))):today())+'">'+
+  '<label class="fl">地点（可选）</label><input type="text" id="mPlace" value="'+esc(m?m.place||"":"")+'">'+
+  (S.people.length?'<label class="fl">关联人物（可选）</label><select id="mPerson"><option value="">不关联</option>'+
+    S.people.map(function(p){return '<option value="'+p.id+'"'+(m&&m.personId===p.id?" selected":"")+">"+esc(p.name)+"</option>"}).join("")+"</select>":"")+
+  '<button class="btn block" data-act="sheet-photo">'+(sheetState.photo?"已选照片，点击更换":"添加照片（可选）")+"</button>"+
+  (sheetState.photo?'<img class="photo" src="'+sheetState.photo+'">':"")+sheetBtns("mem-save"));
+}
+
+function interestSheet(id){
+  var it=id?S.interests.filter(function(x){return x.id===id})[0]:null;
+  sheetState={kind:"interest",id:id||null};
+  openSheet('<h3>'+(it?"编辑收藏":"添加兴趣收藏")+"</h3>"+
+  '<label class="fl">类型</label><select id="iType">'+INTEREST_TYPES.map(function(x){
+    return '<option'+(it&&it.type===x?" selected":"")+">"+x+"</option>"}).join("")+"</select>"+
+  '<label class="fl">名称</label><input type="text" id="iTitle" value="'+esc(it?it.title:"")+'" placeholder="电影 / 歌 / 地点 / 技能…">'+
+  '<label class="fl">状态</label><select id="iStatus">'+INTEREST_STATUS.map(function(x){
+    return '<option'+(it&&it.status===x?" selected":"")+">"+x+"</option>"}).join("")+"</select>"+
+  '<label class="fl">备注（可选）</label><textarea id="iNote" placeholder="为什么想尝试、在哪看到的…">'+esc(it?it.note||"":"")+"</textarea>"+
+  '<label class="fl"><input type="checkbox" id="iFav" '+(it&&it.fav?"checked":"")+' style="width:17px;height:17px;vertical-align:-3px"> 收藏（星标）</label>'+
+  sheetBtns("int-save"));
+}
+function personSheet(id){
+  var p=id?S.people.filter(function(x){return x.id===id})[0]:null;
+  sheetState={kind:"person",id:id||null};
+  openSheet('<h3>'+(p?"编辑人物":"记录一个人")+'</h3><div class="mut">只记你想记的，昵称也可以。</div>'+
+  '<label class="fl">名字 / 昵称</label><input type="text" id="ppName" value="'+esc(p?p.name:"")+'">'+
+  '<label class="fl">共同经历（可选）</label><textarea id="ppShared">'+esc(p?p.shared||"":"")+"</textarea>"+
+  '<label class="fl">推荐的歌曲 / 作品 / 话题（可选）</label><input type="text" id="ppRecommend" value="'+esc(p?p.recommend||"":"")+'">'+
+  '<label class="fl">下次见面想聊（可选）</label><input type="text" id="ppNext" value="'+esc(p?p.nextTalk||"":"")+'">'+
+  '<label class="fl">备注（可选）</label><textarea id="ppNote">'+esc(p?p.note||"":"")+"</textarea>"+
+  sheetBtns("ppl-save"));
+}
+function exploreSheet(){
+  sheetState={kind:"explore-custom"};
+  openSheet('<h3>添加探索项目</h3>'+
+  '<label class="fl">分类</label><select id="xCat">'+EXCATS.map(function(c){
+    return '<option value="'+c[0]+'">'+c[1]+"</option>"}).join("")+"</select>"+
+  '<label class="fl">标题</label><input type="text" id="xName" placeholder="想尝试的一件事">'+
+  '<label class="fl">简短介绍</label><textarea id="xDesc"></textarea>'+
+  '<label class="fl">预计耗时</label><input type="text" id="xTime" placeholder="比如：1 小时">'+
+  '<label class="fl">预算区间（可空）</label><input type="text" id="xBudget" placeholder="比如：¥0-30">'+
+  '<label class="fl">独处还是多人</label><select id="xWho"><option>独处</option><option>多人</option><option>独处或多人</option></select>'+
+  '<label class="fl">所需准备</label><input type="text" id="xPrep" placeholder="无特别准备">'+
+  '<label class="fl">难度</label><select id="xDiff"><option>容易</option><option>中等</option><option>有点挑战</option></select>'+
+  '<label class="fl">计入成长线</label><select id="xDir">'+Object.keys(DIRS).map(function(k){
+    return '<option value="'+k+'">'+DIRS[k].n+"</option>"}).join("")+"</select>"+
+  '<label class="fl"><input type="checkbox" id="xCampus" style="width:17px;height:17px;vertical-align:-3px"> 在校园内就能做</label>'+
+  sheetBtns("ex2-add-save"));
+}
+function weekReviewSheet(){
+  var t=today(),m=mondayOf(t),counts=weekCountByDir(S,t);
+  var mems=allMemories().filter(function(x){return x.date>=m&&x.date<addDays(m,7)});
+  var rv=S.weeklyReviews[m]||{};sheetState={kind:"weekreview",week:m};
+  openSheet('<h3>本周回顾</h3><div class="mut">'+weekLabel(t)+' · 可以跳过，不打分。</div>'+
+  Object.keys(DIRS).map(function(k){return '<div class="stat"><span>'+DIRS[k].n+'</span><b>'+counts[k]+" 次</b></div>"}).join("")+
+  '<div class="stat"><span>本周新增回忆</span><b>'+mems.length+" 条</b></div>"+
+  '<label class="fl">本周最喜欢的一次经历</label><input type="text" id="wrFav" value="'+esc(rv.fav||"")+'">'+
+  '<label class="fl">本周最值得肯定的一件事</label><input type="text" id="wrPraise" value="'+esc(rv.praise||"")+'">'+
+  '<label class="fl">下周想尝试的事情</label><input type="text" id="wrNext" value="'+esc(rv.next||"")+'">'+sheetBtns("week-review-save"));
+}
+function monthReviewSheet(){
+  var ym=today().slice(0,7);
+  var acts=S.actions.filter(function(a){return a.date.slice(0,7)===ym});
+  var mems=allMemories().filter(function(m){return m.date.slice(0,7)===ym});
+  var photos=mems.filter(function(m){return m.photo}).length+acts.filter(function(a){return a.photo}).length;
+  var spend=S.life.filter(function(e){return e.type==="spend"&&e.amount&&e.date.slice(0,7)===ym}).reduce(function(s,e){return s+(+e.amount||0)},0);
+  var okDays=Object.keys(S.checkins).filter(function(k){return k.slice(0,7)===ym&&S.checkins[k].status==="ok"}).length;
+  var special=acts.filter(function(a){return a.special});
+  openSheet('<h3>这个月，我经历了什么</h3><div class="mut">'+ym+' · 只汇总真实记录。</div>'+
+  '<div class="stat"><span>真实行动</span><b>'+acts.length+" 次</b></div>"+
+  Object.keys(DIRS).map(function(k){return '<div class="stat"><span>'+DIRS[k].n+'</span><b>'+acts.filter(function(a){return a.dir===k}).length+" 次</b></div>"}).join("")+
+  '<div class="stat"><span>生活记录</span><b>'+mems.length+" 条</b></div>"+
+  '<div class="stat"><span>照片</span><b>'+photos+" 张</b></div>"+
+  '<div class="stat"><span>本月花费</span><b>¥'+spend+"</b></div>"+
+  '<div class="stat"><span>戒🦌守住</span><b>'+okDays+" 天</b></div>"+
+  (special.length?'<label class="fl">特别经历</label>'+special.map(function(a){return '<div class="item">'+fmtDate(a.date)+" · "+esc(a.name)+"</div>"}).join(""):"")+
+  (acts.length||mems.length?"":empty("这个月还没有记录","从今天的一件小事开始就好。"))+
+  '<button class="btn pri block" data-act="sheet-close" style="margin-top:14px">关闭</button>');
+}
+function confirmSheet(msg,act,data){
+  sheetState={kind:"confirm",act:act,data:data||{}};
+  openSheet('<h3>确认一下</h3><div>'+esc(msg)+'</div><div class="row" style="margin-top:14px">'+
+  '<button class="btn grow" data-act="sheet-close">再想想</button>'+
+  '<button class="btn warn grow" data-act="confirm-yes">确认</button></div>');
+}
+/* ===== 特效（保留原有庆祝与白色液体效果） ===== */
+function fx(type,title,sub){
+  var c=$("fx"),ctx=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;c.style.display="block";
+  $("fxTitle").textContent=title;$("fxSub").textContent=sub;$("fxtxt").style.display="block";
+  var ps=[],i;
+  if(type==="ok"){var cols=["#718ca8","#2e7d5b","#b98a2f","#a8c3dd"];
+    for(i=0;i<130;i++)ps.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*0.4,
+      vx:(Math.random()-0.5)*2,vy:2+Math.random()*3,r:3+Math.random()*5,col:cols[i%4]});
+  }else{for(i=0;i<220;i++)ps.push({x:c.width/2+(Math.random()-0.5)*36,y:c.height+10,
+      vx:(Math.random()-0.5)*3.2,vy:-(11+Math.random()*9),r:2.5+Math.random()*6,col:"rgba(250,250,248,0.92)"});}
+  var start=Date.now();
+  (function frame(){var el=Date.now()-start;ctx.clearRect(0,0,c.width,c.height);
+    ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(type!=="ok")p.vy+=0.32;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle=p.col;ctx.fill()});
+    if(el<2600)requestAnimationFrame(frame);
+    else{c.style.display="none";$("fxtxt").style.display="none"}})();
+}
+/* ===== 导出导入 ===== */
+function downloadJSON(obj,name){
+  var txt=JSON.stringify(obj,null,2);
+  try{var blob=new Blob([txt],{type:"application/json"});var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},2000);toast("已导出 "+name)}
+  catch(e){openSheet('<h3>复制这份备份</h3><textarea style="min-height:200px">'+esc(txt)+'</textarea><button class="btn pri block" data-act="sheet-close">关闭</button>')}
+}
+function validateImport(obj){
+  if(!obj||typeof obj!=="object"||Array.isArray(obj))return"不是有效的数据对象";
+  var known=["settings","checkins","urges","posts","life","wishes","plans","dayMeta","actions","projects","interests","people","challenges","monthly","explore","places","sounds","capsules","yearly"];
+  if(!known.some(function(k){return k in obj}))return"没有找到 Kei's Life 数据字段";
+  ["checkins","urges","posts","life","wishes","actions","interests","people","challenges","monthly","explore","places","sounds","capsules","yearly"].forEach(function(k){
+    if(k in obj&&obj[k]!=null&&typeof obj[k]!=="object")throw new Error(k+" 字段格式不对")});
+  return null;
+}
+function doImport(obj){
+  var importPhotos=null;
+  if(obj&&obj.__keis===2&&obj.data){importPhotos=obj.photos;obj=obj.data}
+  var err;try{err=validateImport(obj)}catch(e){err=e.message}
+  if(err){toast("导入失败："+err);return}
+  try{localStorage.setItem(IKEY,JSON.stringify(S))}catch(e){}
+  var r=migrateData(obj);S=r.S;
+  if(importPhotos&&Array.isArray(importPhotos.photos)){PH=importPhotos;savePhotos()}
+  if(!S.settings)S.settings={name:"Kei",startDate:today(),target:30,motto:"认真生活，慢慢成为自己喜欢的人。"};
+  save();closeSheet();render();toast("导入成功，导入前的数据已自动备份");
+}
+</script>
+<script>
+/* ===== 事件 ===== */
+var breathTimer=null;
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-act]");if(!el)return;
+  var act=el.getAttribute("data-act"),id=el.getAttribute("data-id");
+  function done(msg){save();render();if(msg)toast(msg)}
+  switch(act){
+  case "nav":go(el.getAttribute("data-p"));break;
+  case "sheet-close":closeSheet();break;
+  case "confirm-yes":{var ca=sheetState.act,cd=sheetState.data;closeSheet();handleConfirm(ca,cd);break}
+  case "plan-add":{var v=$("planTxt").value.trim();if(!v)return toast("先写一件小事");
+    plansToday().push({id:uid("pl"),text:v,done:false});done("记下了，慢慢来");break}
+  case "plan-del":{var t=today();S.plans[t]=plansToday().filter(function(p){return p.id!==id});done();break}
+  case "quick-sel":selQuick=el.getAttribute("data-q");render();break;
+  case "quick-add":{var txt=$("quickTxt").value.trim();if(!txt)return toast("先写一句话");
+    var q=QUICK.filter(function(x){return x[0]===selQuick})[0];
+    S.life.push({id:uid("e"),ts:Date.now(),date:today(),type:selQuick,text:txt});
+    if(q[2])S.actions.push({id:uid("a"),date:today(),ts:Date.now(),dir:q[2],name:txt,note:"",minutes:null,special:false});
+    if(selQuick==="thought")S.posts.push({id:uid("p"),ts:Date.now(),text:txt,mood:"",pinned:false});
+    done(q[2]?"已记下，"+DIRS[q[2]].n+" +1 点":"已记下");break}
+  case "mood":{var t2=today();S.dayMeta[t2]=S.dayMeta[t2]||{};S.dayMeta[t2].mood=el.getAttribute("data-m");done();break}
+  case "review-save":{var t3=today();S.dayMeta[t3]=S.dayMeta[t3]||{};
+    S.dayMeta[t3].review={happy:$("rvHappy").value.trim(),remember:$("rvRemember").value.trim(),tomorrow:$("rvTomorrow").value.trim()};
+    done("回顾已保存，今天辛苦了");break}
+  case "rand-mem":{var all=allMemories();if(!all.length)return toast("还没有旧记录，先记一件小事吧");
+    randMem=all[Math.floor(Math.random()*all.length)];render();break}
+  case "life-del":confirmSheet("删除这条记录？","life-del",{id:id});break;
+  case "act-add":actionSheet(el.getAttribute("data-dir"));break;
+  case "act-edit":actionSheet(null,id);break;
+  case "act-del":confirmSheet("删除这次行动？成长点会随记录同步减少。","act-del",{id:id});break;
+  case "sheet-photo":photoInput(function(data){sheetState.photo=data;
+    var img=document.createElement("img");img.className="photo";img.src=data;$("sheet").appendChild(img);
+    toast("照片已添加，保存后生效")});break;
+  case "act-save":{var name=$("fName").value.trim();if(!name)return toast("给这次行动起个名字");
+    var rec={id:sheetState.id||uid("a"),date:$("fDate").value||today(),ts:Date.now(),
+      dir:$("fDir").value,name:name,note:$("fNote").value.trim(),
+      minutes:+$("fMinutes").value||null,special:$("fSpecial").checked,photo:sheetState.photo||null,
+      projectId:$("fProject")?$("fProject").value||null:null};
+    if(sheetState.id){var ix=S.actions.findIndex(function(a){return a.id===sheetState.id});
+      if(ix>=0){rec.ts=S.actions[ix].ts;S.actions[ix]=rec}}
+    else S.actions.push(rec);
+    closeSheet();done("行动已记录，+"+(rec.special?2:1)+" 点");break}
+  case "proj-add":projectSheet();break;
+  case "proj-edit":projectSheet(id);break;
+  case "proj-del":confirmSheet("删除这个技能项目？关联的行动记录会保留。","proj-del",{id:id});break;
+  case "proj-save":{var pn=$("pName").value.trim();if(!pn)return toast("项目名称不能为空");
+    var pr={id:sheetState.id||uid("pr"),name:pn,goal:$("pGoal").value.trim(),
+      progress:$("pProgress").value.trim(),milestone:$("pMilestone").value.trim()};
+    if(sheetState.id){var pi=S.projects.findIndex(function(p){return p.id===sheetState.id});if(pi>=0)S.projects[pi]=pr}
+    else S.projects.push(pr);
+    closeSheet();done("项目已保存");break}
+  case "ex-cat":exploreIdx.cat=el.getAttribute("data-c");render();break;
+  case "ex-next":{var c=el.getAttribute("data-c");exploreIdx[c]=(exploreIdx[c]||0)+1;render();break}
+  case "ex-fav":{var i=+el.getAttribute("data-i"),fi=S.explore.fav.indexOf(i);
+    if(fi>=0)S.explore.fav.splice(fi,1);else S.explore.fav.push(i);done(fi>=0?"已取消收藏":"已收藏");break}
+  case "ex-plan":{var e1=EXPLORE[+el.getAttribute("data-i")];
+    plansToday().push({id:uid("pl"),text:e1[1],done:false});done("已加入今日想做");break}
+  case "ex-done":{var ei=+el.getAttribute("data-i"),ev=EXPLORE[ei];sheetState={kind:"explore",i:ei};
+    openSheet('<h3>体验完成</h3><div>'+esc(ev[1])+'</div><label class="fl">写一句感受（可选）</label>'+
+    '<textarea id="exFeel" placeholder="感觉怎么样？"></textarea>'+sheetBtns("ex-done-save","完成并记录 +1 点"));break}
+  case "ex-done-save":{var ev2=EXPLORE[sheetState.i];
+    S.explore.done[sheetState.i]=today();
+    S.actions.push({id:uid("a"),date:today(),ts:Date.now(),dir:ev2[6],name:ev2[1],note:$("exFeel").value.trim(),minutes:null,special:false});
+    closeSheet();done("已记录，"+DIRS[ev2[6]].n+" +1 点");break}
+  case "week-review":weekReviewSheet();break;
+  case "week-review-save":S.weeklyReviews[sheetState.week]={fav:$("wrFav").value.trim(),praise:$("wrPraise").value.trim(),next:$("wrNext").value.trim()};
+    closeSheet();done("本周回顾已保存");break;
+  case "month-review":monthReviewSheet();break;
+  case "mem-add":{var mv=$("memTxt").value.trim();if(!mv)return toast("先写一句话");
+    S.life.push({id:uid("e"),ts:Date.now(),date:today(),type:"memory",text:mv});done("已记进回忆");break}
+  case "mem-add-full":memorySheet();break;
+  case "mem-photo":photoInput(function(data){
+    S.life.push({id:uid("e"),ts:Date.now(),date:today(),type:"memory",text:"一张照片",photo:data});
+    save();render();toast("照片已存进回忆")});break;
+  case "mem-filter":memFilter=el.getAttribute("data-c");render();break;
+  case "mem-pin":{var src=el.getAttribute("data-src");
+    var arr=src==="post"?S.posts:S.life;var it=arr.filter(function(x){return x.id===id})[0];
+    if(it)it.pinned=!it.pinned;done();break}
+  case "mem-edit":memorySheet(id,el.getAttribute("data-src"));break;
+  case "mem-del":confirmSheet("删除这条回忆？","mem-del",{id:id,src:el.getAttribute("data-src")});break;
+  case "mem-save":{var mt=$("mText").value.trim();if(!mt)return toast("内容不能为空");
+    if(sheetState.id&&sheetState.src==="post"){
+      var pp=S.posts.filter(function(x){return x.id===sheetState.id})[0];
+      if(pp){pp.text=mt;pp.photo=sheetState.photo||pp.photo;pp.personId=$("mPerson")?$("mPerson").value||null:pp.personId}}
+    else if(sheetState.id){
+      var ll=S.life.filter(function(x){return x.id===sheetState.id})[0];
+      if(ll){ll.text=mt;ll.type=$("mType").value;ll.date=$("mDate").value||ll.date;ll.place=$("mPlace").value.trim();ll.photo=sheetState.photo||ll.photo;ll.personId=$("mPerson")?$("mPerson").value||null:ll.personId}}
+    else S.life.push({id:uid("e"),ts:Date.now(),date:$("mDate").value||today(),type:$("mType").value,text:mt,place:$("mPlace").value.trim(),photo:sheetState.photo||null,personId:$("mPerson")?$("mPerson").value||null:null});
+    closeSheet();done("已保存");break}
+  case "wish-add":{var wv=$("wishTxt").value.trim();if(!wv)return toast("先写下心愿");
+    S.wishes.push({id:uid("w"),ts:Date.now(),text:wv,kind:"do",price:null,done:false});done("心愿已记下，慢慢实现");break}
+  case "wish-del":confirmSheet("删除这个心愿？","wish-del",{id:id});break;
+  case "budget-save":S.budget=Math.max(0,+$("budgetInput").value||0);done("预算已更新");break;
+  case "spend-add":{var sv=$("spendTxt").value.trim(),sa=+$("spendAmt").value;
+    if(!sv||!(sa>0))return toast("写清花在哪和金额");
+    S.life.push({id:uid("e"),ts:Date.now(),date:today(),type:"spend",text:sv,amount:sa,category:"其他"});done("已记下花费");break}
+  case "lifecal-prev":lifeCalCursor.setMonth(lifeCalCursor.getMonth()-1);render();break;
+  case "lifecal-next":lifeCalCursor.setMonth(lifeCalCursor.getMonth()+1);render();break;
+  case "lifecal-day":{var dd=el.getAttribute("data-d");
+    var items=allMemories().filter(function(m){return m.date===dd});
+    $("lifeDayView").innerHTML=fmtDate(dd)+"："+(items.length?items.map(function(m){return esc(m.text)}).join("；"):"没有记录，普通的一天。");break}
+  case "deer-ok":case "deer-fail":{var st2=act==="deer-ok"?"ok":"fail";
+    S.checkins[today()]={status:st2,urge:+($("urgeRange")?$("urgeRange").value:5),note:$("todayNote")?$("todayNote").value.trim():""};
+    save();render();
+    if(st2==="ok")fx("ok","守住了","又一天，你做到了。连续 "+streak()+" 天");
+    else fx("fail","没关系","记录下来就是重新开始，明天见。");
+    break}
+  case "deer-undo":delete S.checkins[today()];done("已撤销今日打卡");break;
+  case "urge-toggle":urgeOpen=!urgeOpen;render();break;
+  case "method":selMethod=el.getAttribute("data-m");render();break;
+  case "trigger":selTrigger=el.getAttribute("data-m");render();break;
+  case "urge-done":S.urges.push({ts:Date.now(),intensity:+($("urgeNow")?$("urgeNow").value:7),trigger:selTrigger,method:selMethod});
+    urgeOpen=false;save();render();fx("ok","扛过去了","冲动退潮了，你赢了这一局。");break;
+  case "breath":{if(breathTimer){clearInterval(breathTimer);breathTimer=null;render();break}
+    var left=60,cir=$("breathCircle");el.textContent="停止呼吸练习";
+    cir.classList.add("in");
+    breathTimer=setInterval(function(){left--;var c2=$("breathCircle");if(!c2){clearInterval(breathTimer);breathTimer=null;return}
+      c2.textContent=left;if(left%4===0)c2.classList.toggle("in");
+      if(left<=0){clearInterval(breathTimer);breathTimer=null;toast("呼吸完成，冲动应该退了一些");render()}},1000);
+    break}
+  case "cal-prev":calCursor.setMonth(calCursor.getMonth()-1);render();break;
+  case "cal-next":calCursor.setMonth(calCursor.getMonth()+1);render();break;
+  case "cal-day":{var cd=el.getAttribute("data-d");if(cd>today())return toast("未来的日子还没到");
+    sheetState={kind:"calday",date:cd};
+    var cur=S.checkins[cd];
+    openSheet('<h3>'+fmtDate(cd)+' 打卡</h3><div class="mut">当前：'+(cur?(cur.status==="ok"?"守住了":"破戒了"):"未记录")+"</div>"+
+    '<button class="btn grn block" data-act="cal-set" data-s="ok">标记守住</button>'+
+    '<button class="btn block" data-act="cal-set" data-s="fail">标记破戒</button>'+
+    (cur?'<button class="btn block warn" data-act="cal-set" data-s="">清除记录</button>':"")+
+    '<button class="btn block" data-act="sheet-close">取消</button>');break}
+  case "cal-set":{var cs=el.getAttribute("data-s");
+    if(cs)S.checkins[sheetState.date]={status:cs,urge:0,note:"补记"};
+    else delete S.checkins[sheetState.date];
+    closeSheet();done("已更新");break}
+  case "theme":S.prefs.theme=el.getAttribute("data-t");done("外观已切换");break;
+  case "settings-save":S.settings={name:$("setName").value.trim()||"Kei",startDate:$("setStart").value||today(),
+      target:Math.max(1,+$("setTarget").value||30),motto:$("setMotto").value.trim()};
+    Object.keys(DIRS).forEach(function(k){S.growth.goals[k]=Math.max(1,+$("goal-"+k).value||DIRS[k].goal)});
+    done("设置已保存");break;
+  case "export":downloadJSON({__keis:2,exportedAt:Date.now(),data:S,photos:PH},"keis-life-backup-"+today()+".json");break;
+  case "export-nophoto":downloadJSON(S,"keis-life-backup-nophoto-"+today()+".json");break;
+  case "backup-export":{var b=null;try{b=localStorage.getItem(BKEY)}catch(e){}
+    if(!b)return toast("没有迁移前备份（可能本机从未有旧数据）");
+    downloadJSON(JSON.parse(b),"keis-life-pre9-backup.json");break}
+  case "backup-restore":confirmSheet("恢复到迁移前旧数据？当前数据会先自动备份一份。","backup-restore",{});break;
+  case "import-file":{var inp=document.createElement("input");inp.type="file";inp.accept=".json,application/json";
+    inp.onchange=function(){var f=inp.files[0];if(!f)return;var r=new FileReader();
+      r.onload=function(){try{doImport(JSON.parse(r.result))}catch(e){toast("导入失败：文件不是有效 JSON")}};
+      r.readAsText(f)};inp.click();break}
+  case "import-paste":openSheet('<h3>粘贴 JSON 导入</h3><div class="mut">导入前会自动备份当前数据，并做格式验证。</div>'+
+    '<textarea id="impTxt" style="min-height:160px" placeholder="粘贴备份 JSON"></textarea>'+sheetBtns("import-paste-save","验证并导入"));break;
+  case "import-paste-save":try{doImport(JSON.parse($("impTxt").value))}catch(e){toast("导入失败：不是有效 JSON")}break;
+  case "go-insights":goSub("insights");break;
+  case "pz-toggle":S.prefs.personalize.enabled=!S.prefs.personalize.enabled;
+    done(S.prefs.personalize.enabled?"个性化已开启":"个性化已完全关闭，不再分析");break;
+  case "pz-relaxed":S.prefs.personalize.relaxed=!S.prefs.personalize.relaxed;
+    done(S.prefs.personalize.relaxed?"轻松模式已开启，只留记录与回忆":"轻松模式已关闭");break;
+  case "pz-reminder":S.prefs.personalize.reminder=el.getAttribute("data-c");done("提醒频率已更新");break;
+  case "pz-cat":{var pc=el.getAttribute("data-c");
+    S.prefs.personalize.cats[pc]=!S.prefs.personalize.cats[pc];done();break}
+  case "pz-hide":S.prefs.personalize.hiddenTopics.push(id);done("已隐藏这个主题");break;
+  case "pz-dismiss":S.prefs.personalize.dismissed.push(id);done("这条洞察已删除");break;
+  case "pz-unhide":S.prefs.personalize.hiddenTopics=[];done("已恢复全部主题");break;
+  case "pz-undismiss":S.prefs.personalize.dismissed=[];done("已恢复洞察");break;
+  case "remind-seen":S.prefs.personalize.lastRemind=today();done();break;
+
+  case "go-moments":momentSel=null;goSub("moments");break;
+  case "moment-save":{var wk3=mondayOf(today());
+    var cands2=weekMomentCandidates(S,today());
+    var texts=cands2.filter(function(c){return momentSel.indexOf(c.id)>=0})
+      .map(function(c){return c.text});
+    S.weeklyMoments[wk3]={ids:momentSel.slice(),texts:texts,
+      summary:$("momentSummary").value.trim(),savedAt:Date.now()};
+    done("本周瞬间已保存");break}
+  case "undo-del":{if(lastDeleted){lastDeleted();lastDeleted=null;
+    $("undoBar").style.display="none";save();render();toast("已恢复")}break}
+
+  case "go-photos":goSub("photos");break;
+  case "go-places":goSub("places");break;
+  case "go-sounds":goSub("sounds");break;
+  case "go-capsules":goSub("capsules");break;
+  case "go-yearly":yearCursor=today().slice(0,4);goSub("yearly");break;
+  case "ph-add":photoInput(function(data){
+    PH.photos.push({id:uid("ph"),ts:Date.now(),date:today(),cat:"日常",note:"",place:"",personId:null,lifeId:null,data:data});
+    if(savePhotos()){render();toast("照片已存进照片墙，可点开补备注")}});break;
+  case "phf-month":phFilter.month=el.getAttribute("data-c");render();break;
+  case "phf-cat":phFilter.cat=el.getAttribute("data-c");render();break;
+  case "phf-person":phFilter.personId=el.getAttribute("data-c");render();break;
+  case "phf-place":phFilter.place=el.getAttribute("data-c");render();break;
+  case "ph-view":photoSheet(id);break;
+  case "ph-del":confirmSheet("删除这张照片？删除后无法恢复（除非有含照片备份）。","ph-del",{id:id});break;
+  case "ph-save":{var ph2=PH.photos.filter(function(x){return x.id===sheetState.id})[0];
+    if(ph2){ph2.date=$("phDate").value||ph2.date;ph2.cat=$("phCat").value;ph2.note=$("phNote").value.trim();
+      ph2.place=$("phPlace").value.trim();ph2.personId=$("phPerson")?$("phPerson").value||null:ph2.personId;
+      ph2.lifeId=$("phLife").value||null;savePhotos()}
+    closeSheet();render();toast("照片已保存");break}
+  case "ph-jump-person":phFilter={month:"",cat:"all",personId:id,place:""};closeSheet();goSub("people");break;
+  case "ppl-photos":phFilter={month:"",cat:"all",personId:id,place:""};goSub("photos");break;
+  case "pl-photos":phFilter={month:"",cat:"all",personId:"",place:el.getAttribute("data-c")};goSub("photos");break;
+  case "map-toggle":S.prefs.mapLink=!S.prefs.mapLink;done(S.prefs.mapLink?"地图外链已开启（仅点击时打开）":"地图外链已关闭");break;
+  case "pl-add":placeSheet();break;
+  case "pl-edit":placeSheet(id);break;
+  case "pl-del":confirmSheet("删除这个地点？照片不会被删除。","pl-del",{id:id});break;
+  case "pl-save":{var pln=$("plName").value.trim();if(!pln)return toast("地点名称不能为空");
+    if(sheetState.id){var pl2=S.places.filter(function(x){return x.id===sheetState.id})[0];
+      if(pl2){pl2.name=pln;pl2.date=$("plDate").value||pl2.date;pl2.note=$("plNote").value.trim()}}
+    else S.places.push({id:uid("pl"),name:pln,date:$("plDate").value||today(),note:$("plNote").value.trim()});
+    closeSheet();done("地点已保存");break}
+  case "sd-add":soundSheet();break;
+  case "sd-edit":soundSheet(id);break;
+  case "sd-del":confirmSheet("删除这条时光声音？","sd-del",{id:id});break;
+  case "sd-save":{var sdn=$("sdTitle").value.trim();if(!sdn)return toast("名称不能为空");
+    var srec={kind:$("sdKind").value,title:sdn,creator:$("sdCreator").value.trim(),
+      album:$("sdAlbum").value.trim(),date:$("sdDate").value||today(),
+      feeling:$("sdFeeling").value.trim(),interestId:$("sdInterest")?$("sdInterest").value||null:null};
+    if(sheetState.id){var sd2=S.sounds.filter(function(x){return x.id===sheetState.id})[0];
+      if(sd2)for(var sk in srec)sd2[sk]=srec[sk]}
+    else{srec.id=uid("sd");S.sounds.push(srec)}
+    closeSheet();done("时光声音已保存");break}
+  case "sd-to-interest":{var sd3=S.sounds.filter(function(x){return x.id===id})[0];if(!sd3)break;
+    var itype=sd3.kind==="歌曲"?"音乐":sd3.kind;
+    var nit2={id:uid("in"),type:itype,title:sd3.title,note:"来自时光声音",fav:false,
+      status:"已体验",createdAt:Date.now(),updatedAt:Date.now(),doneAt:Date.now()};
+    S.interests.push(nit2);sd3.interestId=nit2.id;done("已加入兴趣收藏并互链");break}
+  case "cap-add":capsuleSheet();break;
+  case "cap-save":{var capT=$("capTitle").value.trim(),capC=$("capContent").value.trim(),capD=$("capDate").value;
+    if(!capT||!capC)return toast("标题和内容都要写");
+    if(!capD||capD<=today())return toast("开启日期要选未来");
+    S.capsules.push({id:uid("cap"),title:capT,content:capC,createdDate:today(),openDate:capD,readAt:null});
+    closeSheet();done("胶囊已封存，"+capD+" 见");break}
+  case "cap-open":{var cap2=S.capsules.filter(function(x){return x.id===id})[0];
+    if(cap2&&capsuleState(cap2,today())==="due"){cap2.readAt=Date.now();done("胶囊打开了，慢慢看")}
+    else toast("还没到开启日期");break}
+  case "cap-del":confirmSheet("删除这个时间胶囊？内容将一并删除。","cap-del",{id:id});break;
+  case "mem-annual":{var asrc=el.getAttribute("data-src");
+    var aarr=asrc==="post"?S.posts:S.life;
+    var ait=aarr.filter(function(x){return x.id===id})[0];
+    if(ait)ait.annual=!ait.annual;done(ait&&ait.annual?"已标为年度瞬间":"已取消年度瞬间");break}
+  case "yr-prev":yearCursor=String(+yearCursor-1);render();break;
+  case "yr-next":yearCursor=String(+yearCursor+1);render();break;
+  case "yr-save":S.yearly[yearCursor]={note:$("yrNote").value.trim(),savedAt:Date.now()};done("年度感受已保存");break;
+  case "yr-export":{var ydoc="<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\">"+
+    "<title>Kei's Life "+yearCursor+" 年度生活册</title><style>body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;"+
+    "background:#F7F7F4;color:#253447;max-width:640px;margin:0 auto;padding:28px 20px;line-height:1.7}"+
+    ".kicker{letter-spacing:2px;color:#718CA8;font-size:12px}.mut{color:#7a8aa0}.stat{display:flex;justify-content:space-between;"+
+    "border-bottom:1px solid #e8e8e2;padding:6px 0}.item{border-bottom:1px solid #eee;padding:8px 0}"+
+    "label.fl{display:block;margin:18px 0 6px;font-weight:600;color:#718CA8}img.photo{max-width:100%;border-radius:10px;margin:6px 0}"+
+    ".empty{color:#7a8aa0;padding:20px 0}@media print{body{background:#fff}}</style></head><body>"+
+    yearlyHTML(yearCursor)+"<p class=\"mut\">Kei's Life · Live a little more. 只整理真实记录。</p></body></html>";
+    downloadText(ydoc,"keis-life-yearbook-"+yearCursor+".html");break}
+
+  case "sub-back":curSub=null;render();window.scrollTo(0,0);break;
+  case "go-explore":goSub("explore");break;
+  case "go-interests":goSub("interests");break;
+  case "go-people":goSub("people");break;
+  case "go-monthly":monthCursor=today().slice(0,7);goSub("monthly");break;
+  case "exf-cat":exFilter.cat=el.getAttribute("data-c");exSkip=0;render();break;
+  case "exf-time":exFilter.time=el.getAttribute("data-c");exSkip=0;render();break;
+  case "exf-tag":exFilter.tag=el.getAttribute("data-c");exSkip=0;render();break;
+  case "ex2-next":{var items2=exItems();
+    var st2={fav:S.explore.fav,liked:S.explore.liked,done:S.explore.done,seen:S.explore.seen};
+    var cur2=recommendExplore(items2,st2,exFilter,Date.now(),exSkip);
+    if(cur2)S.explore.seen[cur2.id]=Date.now();
+    exSkip++;done();break}
+  case "ex2-fav":{var eid=el.getAttribute("data-id");var key=isNaN(+eid)?eid:+eid;
+    var fi2=S.explore.fav.indexOf(key);
+    if(fi2>=0)S.explore.fav.splice(fi2,1);
+    else{S.explore.fav.push(key);if(S.explore.liked.indexOf(key)<0)S.explore.liked.push(key)}
+    done(fi2>=0?"已取消收藏":"已收藏，之后会优先推荐");break}
+  case "ex2-plan":{var e2=exById(el.getAttribute("data-id"));if(!e2)break;
+    plansToday().push({id:uid("pl"),text:e2.name,done:false});
+    S.explore.seen[e2.id]=Date.now();done("已加入今日想做");break}
+  case "ex2-start":{var e3=exById(el.getAttribute("data-id"));if(!e3)break;
+    plansToday().push({id:uid("pl"),text:e3.name,done:false});
+    S.explore.seen[e3.id]=Date.now();
+    if(S.explore.liked.indexOf(e3.id)<0)S.explore.liked.push(e3.id);
+    done("已开始：加入今日想做，做完回来标记完成");break}
+  case "ex2-done":{var e4=exById(el.getAttribute("data-id"));if(!e4)break;
+    if(S.explore.done[e4.id]===today())return toast("今天已经记录过这次体验了");
+    sheetState={kind:"explore2",id:e4.id};
+    openSheet('<h3>体验完成</h3><div>'+esc(e4.name)+'</div><label class="fl">写一句感受（可选）</label>'+
+    '<textarea id="exFeel2" placeholder="感觉怎么样？"></textarea>'+sheetBtns("ex2-done-save","完成并记录 +1 点"));break}
+  case "ex2-done-save":{var e5=exById(sheetState.id);if(!e5){closeSheet();break}
+    if(S.explore.done[e5.id]===today()){closeSheet();return toast("今天已经记录过了")}
+    var feel=$("exFeel2").value.trim();
+    S.explore.done[e5.id]=today();S.explore.seen[e5.id]=Date.now();
+    if(S.explore.liked.indexOf(e5.id)<0)S.explore.liked.push(e5.id);
+    S.actions.push({id:uid("a"),date:today(),ts:Date.now(),dir:e5.dir,name:e5.name,note:feel,minutes:null,special:false});
+    S.life.push({id:uid("e"),ts:Date.now(),date:today(),type:"fresh",text:e5.name+(feel?"："+feel:"")});
+    closeSheet();done("已记录，"+DIRS[e5.dir].n+" +1 点");break}
+  case "ex2-add":exploreSheet();break;
+  case "ex2-add-save":{var xn=$("xName").value.trim();if(!xn)return toast("给探索项目起个标题");
+    S.explore.custom.push({id:uid("xc"),cat:$("xCat").value,name:xn,desc:$("xDesc").value.trim(),
+      time:$("xTime").value.trim()||"不限",budget:$("xBudget").value.trim(),who:$("xWho").value,
+      prep:$("xPrep").value.trim()||"无特别准备",diff:$("xDiff").value,dir:$("xDir").value,
+      campus:$("xCampus").checked,mins:60});
+    closeSheet();done("探索项目已添加");break}
+  case "ex2-del":confirmSheet("删除这个自加探索项目？","ex-custom-del",{id:id});break;
+  case "ch-done":{var wk2=mondayOf(today());
+    var act2=completeChallenge(S,wk2,+el.getAttribute("data-i"),today(),Date.now());
+    if(act2){save();render();fx("ok","挑战完成","生活记录已生成，"+DIRS[act2.dir].n+" +1 点")}
+    else toast("这个挑战已经完成过了");break}
+  case "ch-swap":replaceChallenge(S,mondayOf(today()),+el.getAttribute("data-i"));done("已换一个挑战");break;
+  case "ch-skip":replaceChallenge(S,mondayOf(today()),+el.getAttribute("data-i"));done("已跳过，换了一个新的，不用有负担");break;
+  case "intf-type":intFilter.type=el.getAttribute("data-c");render();break;
+  case "intf-status":intFilter.status=el.getAttribute("data-c");render();break;
+  case "int-add":interestSheet();break;
+  case "int-edit":interestSheet(id);break;
+  case "int-del":confirmSheet("删除这条收藏？","int-del",{id:id});break;
+  case "int-fav":{var it2=S.interests.filter(function(x){return x.id===id})[0];
+    if(it2)it2.fav=!it2.fav;done();break}
+  case "int-status":{var it3=S.interests.filter(function(x){return x.id===id})[0];
+    if(it3&&setInterestStatus(it3,el.getAttribute("data-s"),Date.now()))done("状态已更新");break}
+  case "int-save":{var itn=$("iTitle").value.trim();if(!itn)return toast("名称不能为空");
+    if(sheetState.id){var it4=S.interests.filter(function(x){return x.id===sheetState.id})[0];
+      if(it4){it4.type=$("iType").value;it4.title=itn;it4.note=$("iNote").value.trim();it4.fav=$("iFav").checked;
+        setInterestStatus(it4,$("iStatus").value,Date.now())}}
+    else{var nit={id:uid("in"),type:$("iType").value,title:itn,note:$("iNote").value.trim(),
+      fav:$("iFav").checked,status:"想尝试",createdAt:Date.now(),updatedAt:Date.now()};
+      setInterestStatus(nit,$("iStatus").value,Date.now());S.interests.push(nit)}
+    closeSheet();done("收藏已保存");break}
+  case "ppl-add":personSheet();break;
+  case "ppl-edit":personSheet(id);break;
+  case "ppl-del":confirmSheet("删除这个人物记录？关联回忆会保留，只是取消关联。","ppl-del",{id:id});break;
+  case "ppl-save":{var ppn=$("ppName").value.trim();if(!ppn)return toast("名字不能为空");
+    var prec={name:ppn,shared:$("ppShared").value.trim(),recommend:$("ppRecommend").value.trim(),
+      nextTalk:$("ppNext").value.trim(),note:$("ppNote").value.trim()};
+    if(sheetState.id){var pp2=S.people.filter(function(x){return x.id===sheetState.id})[0];
+      if(pp2)for(var kk in prec)pp2[kk]=prec[kk]}
+    else{prec.id=uid("pp");prec.createdAt=Date.now();S.people.push(prec)}
+    closeSheet();done("人物已保存");break}
+  case "mon-prev":case "mon-next":{var mp=monthCursor.split("-"),md=new Date(+mp[0],+mp[1]-1+(act==="mon-next"?1:-1),1);
+    monthCursor=md.getFullYear()+"-"+pad(md.getMonth()+1);render();break}
+  case "cover-tpl":S.prefs.coverTpl=+el.dataset.t;save();render();break;
+  case "mon-save":S.monthly[monthCursor]={title:$("monTitle").value.trim()||"这个月，我经历了什么",
+    note:$("monNote").value.trim(),savedAt:Date.now()};done("月刊已保存");break;
+  case "mon-regen":render();toast("已按最新真实记录重新生成");break;
+  case "mon-export":{var ym2=monthCursor;
+    var body=monthlyHTML(ym2,true);
+    var doc="<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\">"+
+    "<title>Kei's Life 月刊 "+ym2+"</title><style>body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;"+
+    "background:#F7F7F4;color:#253447;max-width:640px;margin:0 auto;padding:28px 20px;line-height:1.7}"+
+    ".kicker{letter-spacing:2px;color:#718CA8;font-size:12px}.mut{color:#7a8aa0}.stat{display:flex;justify-content:space-between;"+
+    "border-bottom:1px solid #e8e8e2;padding:6px 0}.item{border-bottom:1px solid #eee;padding:8px 0}"+
+    "label.fl{display:block;margin:18px 0 6px;font-weight:600;color:#718CA8}img.photo{max-width:100%;border-radius:10px;margin:6px 0}"+
+    "@media print{body{background:#fff}}</style></head><body>"+body+
+    "<p class=\"mut\">Kei's Life · Live a little more. 只整理真实记录。</p></body></html>";
+    downloadText(doc,"keis-life-monthly-"+ym2+".html");break}
+
+  }
+});
+var lastDeleted=null,undoTimer=null;
+function showUndo(label,restore){
+  lastDeleted=restore;$("undoTxt").textContent=label;
+  var bar=$("undoBar");bar.style.display="flex";
+  clearTimeout(undoTimer);undoTimer=setTimeout(function(){bar.style.display="none";lastDeleted=null},6000);
+}
+function handleConfirm(act,d){
+  var snap=null;
+  function grab(arr,id){var i=arr.findIndex(function(x){return x.id===id});
+    if(i>=0)snap={arr:arr,item:arr[i],index:i}}
+  if(act==="act-del")grab(S.actions,d.id);
+  else if(act==="life-del"||act==="mem-del")grab(d.src==="post"?S.posts:S.life,d.id);
+  else if(act==="wish-del")grab(S.wishes,d.id);
+  else if(act==="int-del")grab(S.interests,d.id);
+  else if(act==="pl-del")grab(S.places,d.id);
+  else if(act==="sd-del")grab(S.sounds,d.id);
+  else if(act==="ex-custom-del")grab(S.explore.custom,d.id);
+  else if(act==="ph-del")grab(PH.photos,d.id);
+  if(act==="act-del")S.actions=S.actions.filter(function(a){return a.id!==d.id});
+  else if(act==="proj-del")S.projects=S.projects.filter(function(p){return p.id!==d.id});
+  else if(act==="life-del")S.life=S.life.filter(function(e){return e.id!==d.id});
+  else if(act==="wish-del")S.wishes=S.wishes.filter(function(w){return w.id!==d.id});
+  else if(act==="mem-del"){if(d.src==="post")S.posts=S.posts.filter(function(p){return p.id!==d.id});
+    else S.life=S.life.filter(function(e){return e.id!==d.id})}
+  else if(act==="ex-custom-del")S.explore.custom=S.explore.custom.filter(function(c){return c.id!==d.id});
+  else if(act==="int-del")S.interests=S.interests.filter(function(x){return x.id!==d.id});
+  else if(act==="ppl-del"){S.people=S.people.filter(function(x){return x.id!==d.id});
+    S.life.forEach(function(e){if(e.personId===d.id)e.personId=null});
+    S.posts.forEach(function(p){if(p.personId===d.id)p.personId=null})}
+  else if(act==="ph-del"){PH.photos=PH.photos.filter(function(x){return x.id!==d.id});savePhotos()}
+  else if(act==="pl-del")S.places=S.places.filter(function(x){return x.id!==d.id});
+  else if(act==="sd-del")S.sounds=S.sounds.filter(function(x){return x.id!==d.id});
+  else if(act==="cap-del")S.capsules=S.capsules.filter(function(x){return x.id!==d.id});
+  else if(act==="backup-restore"){var b=null;try{b=localStorage.getItem(BKEY)}catch(e){}
+    if(!b)return toast("没有迁移前备份");
+    try{localStorage.setItem(IKEY,JSON.stringify(S))}catch(e){}
+    S=migrateData(JSON.parse(b)).S;save();render();toast("已恢复旧数据，恢复前的数据也已备份");return}
+  save();render();
+  if(snap)showUndo("已删除",function(){snap.arr.splice(Math.min(snap.index,snap.arr.length),0,snap.item);
+    if(snap.arr===PH.photos)savePhotos()});
+  else toast("已删除");
+}
+document.addEventListener("change",function(e){
+  var el=e.target.closest("[data-act-change]");if(!el)return;
+  var act=el.getAttribute("data-act-change"),id=el.getAttribute("data-id");
+  if(act==="plan-toggle"){var p=plansToday().filter(function(x){return x.id===id})[0];if(p)p.done=el.checked}
+  else if(act==="wish-toggle"){var w=S.wishes.filter(function(x){return x.id===id})[0];
+    if(w){w.done=el.checked;w.doneAt=el.checked?today():null;
+      if(el.checked)fx("ok","心愿完成","又实现了一个，+1 成长点")}}
+  else if(act==="energy"){var t=today();S.dayMeta[t]=S.dayMeta[t]||{};S.dayMeta[t].energy=+el.value}
+  else if(act==="moment-toggle"){if(momentSel===null)momentSel=[];
+    var mi=momentSel.indexOf(id);
+    if(el.checked&&mi<0)momentSel.push(id);
+    if(!el.checked&&mi>=0)momentSel.splice(mi,1);return}
+  else if(act==="quest"){if(id!=="checkin"){var t2=today();S.quests[t2]=S.quests[t2]||{};S.quests[t2][id]=el.checked}}
+  save();render();
+});
+document.addEventListener("focusin",function(e){
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))document.body.classList.add("kb")});
+document.addEventListener("focusout",function(){document.body.classList.remove("kb")});
+document.addEventListener("input",function(e){
+  var sid=e.target.id;
+  if(sid==="memSearch"||sid==="intSearch"||sid==="pplSearch"){
+    if(sid==="memSearch")memQuery=e.target.value;
+    if(sid==="intSearch")intFilter.q=e.target.value;
+    if(sid==="pplSearch")pplQ=e.target.value;
+    var pos=e.target.selectionStart;render();
+    var s=$(sid);if(s){s.focus();s.setSelectionRange(pos,pos)}}
+});
+render();
+</script>
+</body></html>
