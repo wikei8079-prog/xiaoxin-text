@@ -39,8 +39,8 @@ D=$(adb shell wm density | grep -o '[0-9]*' | tail -1); D=${D:-420}
 X=$((W - 76*D/160)); Y=$((140*D/160))
 echo "screen ${W}x${H} density $D longpress $X $Y"
 adb shell input swipe $X $Y $X $Y 1000
-if wait_text "小新的房间"; then shot 05-room; say room_open PASS
- dump; if tap "清晨卧室" || tap "校园黄昏" || tap "篮球场"; then sleep 2; shot 06-outfit-swap; say outfit_swap PASS; else say outfit_swap FAIL; fi
+if wait_text "保存装扮"; then shot 05-room; say room_open PASS
+ adb shell input swipe $((W/2)) $((H*88/100)) $((W/2)) $((H*70/100)) 300; sleep 1; dump; if tap "清晨卧室" || tap "校园黄昏" || tap "篮球场"; then sleep 2; shot 06-outfit-swap; say outfit_swap PASS; else say outfit_swap FAIL; fi
  dump; if tap "保存装扮"; then sleep 2; shot 07-outfit-save; say outfit_save PASS; else say outfit_save FAIL; fi
  adb shell input keyevent 4; sleep 2
 else shot 05-room; say room_open FAIL; say outfit_swap FAIL; say outfit_save FAIL; fi
