@@ -26,7 +26,7 @@ jobs:
               html=open(f"shots/{ver}.html").read()
               for name,sub in pages:
                   if ver=="before" and name not in ("today","action","memory"): continue
-                  inject=f"<script>localStorage.setItem('jieDeerV1',JSON.stringify({json.dumps(seed,ensure_ascii=False)}));setTimeout(function(){{curPage='{name if name in ('today','action','memory','deer','me') else 'memory'}';{sub}render();}},400);</script>"
+                  inject=f"<style>*{{animation:none!important;transition:none!important}}</style><script>localStorage.setItem('jieDeerV1',JSON.stringify({json.dumps(seed,ensure_ascii=False)}));setTimeout(function(){{curPage='{name if name in ('today','action','memory','deer','me') else 'memory'}';{sub}render();}},400);</script>"
                   open(f"shots/{ver}-{name}.html","w").write(html.replace("</body>",inject+"</body>"))
           PY
           mkdir -p out
