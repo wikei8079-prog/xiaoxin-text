@@ -154,21 +154,22 @@ tap "喜欢"
 if wait_text "未分类(1200)"; then say large_inbox PASS; else say large_inbox FAIL; fi
 tap "开始快速整理"
 if wait_text "1 / 1200"; then say sort_start PASS; else say sort_start FAIL; fi
-for i in 1 2 3; do
-  tap "极品"; tap "保存，下一部" || { scroll_down; tap "保存，下一部"; }
-  sleep 1
+for i in 2 3 4; do
+  tap "极品"; scroll_down; tap "保存，下一部"
+  wait_text "$i / 1200" || true
 done
 dump; grep -q "4 / 1200" ui.xml && say sort_progress PASS || say sort_progress FAIL
 adb shell am force-stop $PKG; sleep 1
 adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1; sleep 5
 tap "喜欢"; dump
 grep -q "未分类(1197)" ui.xml && say sort_inbox_updated PASS || say sort_inbox_updated FAIL
-grep -q "极品(4)" ui.xml && say sort_group_updated PASS || say sort_group_updated FAIL
+for i in 1 2 3 4 5 6; do dump; grep -q "极品(4)" ui.xml && break; scroll_down; done
+dump; grep -q "极品(4)" ui.xml && say sort_group_updated PASS || say sort_group_updated FAIL
 tap "开始快速整理"
 if wait_text "4 / 1200"; then say sort_resume PASS; else say sort_resume FAIL; fi
-tap "撤销上一步" || { scroll_down; tap "撤销上一步"; }
+scroll_down; tap "撤销上一步"
 if wait_text "3 / 1200"; then say sort_undo PASS; else say sort_undo FAIL; fi
-tap "极品"; tap "保存，下一部" || { scroll_down; tap "保存，下一部"; }
+tap "极品"; scroll_down; tap "保存，下一部"
 if wait_text "4 / 1200"; then say sort_redo_save PASS; else say sort_redo_save FAIL; fi
 
 # player still opens with large library
