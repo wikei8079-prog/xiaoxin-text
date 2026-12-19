@@ -38,7 +38,7 @@ adb shell dumpsys activity activities | grep -m3 -i "khyingku\|topResumed"
 adb logcat -d | grep -i "khyingku" | tail -20
 if wait_text "添加视频文件夹"; then say launch_empty PASS; else say launch_empty FAIL; adb logcat -d | grep -A5 "FATAL\|AndroidRuntime" | tail -30; exit 1; fi
 
-adb shell am start -n $PKG/.MainActivity --es add_path /sdcard/khtest >/dev/null
+adb shell am force-stop $PKG; sleep 1; adb shell am start -n $PKG/.MainActivity --es add_path /sdcard/khtest >/dev/null
 if wait_text "共 3 部"; then say scan_grid PASS; else say scan_grid FAIL; adb logcat -d | grep -i "KHSCAN\|FATAL" | tail -20; adb shell ls -la /sdcard/khtest; exit 1; fi
 sleep 6; shot 02-grid
 dump; grep -q "神作\|体育生" ui.xml && say autoclassify_chip PASS || say autoclassify_chip FAIL
@@ -89,7 +89,7 @@ grep -q "导入 Telegram 影库" ui.xml && say telegram_import_entry PASS || say
 # telegram library import + dedupe + source filter
 adb shell mkdir -p /sdcard/Android/data/$PKG/files
 adb push library.json /sdcard/Android/data/$PKG/files/library.json >/dev/null
-adb shell am start -n $PKG/.MainActivity --es import_library /sdcard/Android/data/$PKG/files/library.json >/dev/null
+adb shell am force-stop $PKG; sleep 1; adb shell am start -n $PKG/.MainActivity --es import_library /sdcard/Android/data/$PKG/files/library.json >/dev/null
 if wait_text "共 4 部"; then say tg_import_dedupe PASS; else say tg_import_dedupe FAIL; adb logcat -d | grep KHIMPORT | tail -2; adb shell ls -la /sdcard/Android/data/$PKG/files/; fi
 shot 09-tg-wall
 tap "Telegram"; sleep 2; dump
@@ -122,7 +122,7 @@ arr=[{"title":f"BigSort{i:04d}","tags":[],"link":f"https://t.me/c/999/{i}"} for 
 open("big-library.json","w").write(json.dumps(arr))
 PYEOF
 adb push big-library.json /sdcard/Android/data/$PKG/files/big-library.json >/dev/null
-adb shell am start -n $PKG/.MainActivity --es import_library /sdcard/Android/data/$PKG/files/big-library.json >/dev/null
+adb shell am force-stop $PKG; sleep 1; adb shell am start -n $PKG/.MainActivity --es import_library /sdcard/Android/data/$PKG/files/big-library.json >/dev/null
 if wait_text "共 1204 部"; then say large_import PASS; else say large_import FAIL; fi
 dump
 python3 -c "import sys; x=open('ui.xml',encoding='utf-8',errors='ignore').read(); n=x.count('BigSort'); print('first_page_cards~',n); sys.exit(0 if n<=60 and '加载更多' in x else 1)" && say large_first_page PASS || say large_first_page FAIL
