@@ -20,7 +20,7 @@ grep -q "小屋" ui.xml && say launch PASS || say launch FAIL
 tap_exact "换装"; shot 02-dress; dump; grep -q "恢复初始泳裤" ui.xml && say dress_open PASS || say dress_open FAIL
 adb shell input swipe 540 1700 540 800 300; sleep 2; dump; tap "居家白T黑短裤"; dump; tap_exact "穿上"; sleep 1
 adb shell input swipe 540 800 540 1700 300; sleep 2; dump; grep -q "居家白T黑短裤" ui.xml && say dress_swap PASS || say dress_swap FAIL
-adb shell input swipe 540 1700 540 800 300; sleep 2; dump; tap "篮球服"; dump; tap_exact "去商城购买"; shot 03-shop; dump
+tap_exact "运动袜子"; dump; tap "篮球服"; dump; tap_exact "去商城购买"; shot 03-shop; dump
 grep -q "返回换装" ui.xml && say shop_from_dress PASS || say shop_from_dress FAIL
 tap "返回换装"; shot 04-back-dress; dump; grep -q "恢复初始泳裤" ui.xml && say shop_back PASS || say shop_back FAIL
 tap_exact "商城"; dump; tap "篮球服"; sleep 2; dump; grep -q "购买并穿上" ui.xml && say detail PASS || say detail FAIL
