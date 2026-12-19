@@ -110,6 +110,72 @@ adb shell mv /sdcard/khtest_off /sdcard/khtest
 tap "分类"; shot 11-cat; dump
 grep -q "全部标签" ui.xml && say categories PASS || say categories FAIL
 
+
+# ---- large library: 1200 entries, pagination/search/tabs/sort-resume ----
+tap "首页"; sleep 1
+python3 - <<'PYEOF'
+import json
+arr=[{"title":f"BigSort{i:04d}","tags":[],"link":f"https://t.me/c/999/{i}"} for i in range(1,1201)]
+open("big-library.json","w").write(json.dumps(arr))
+PYEOF
+adb push big-library.json /sdcard/Android/data/$PKG/files/big-library.json >/dev/null
+adb shell am start -n $PKG/.MainActivity --es import_library /sdcard/Android/data/$PKG/files/big-library.json >/dev/null
+if wait_text "共 1204 部"; then say large_import PASS; else say large_import FAIL; fi
+dump
+python3 -c "import sys; x=open('ui.xml',encoding='utf-8',errors='ignore').read(); n=x.count('BigSort'); print('first_page_cards~',n); sys.exit(0 if n<=60 and '加载更多' in x else 1)" && say large_first_page PASS || say large_first_page FAIL
+tap "加载更多"; scroll_down; dump
+grep -q "BigSort" ui.xml && say large_paginate PASS || say large_paginate FAIL
+adb shell am force-stop $PKG; sleep 1
+adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 5
+tap "搜索标题、模特、标签"; sleep 1
+adb shell input text BigSort1199; sleep 2; dump
+grep -q "共 1 部" ui.xml && say large_search PASS || say large_search FAIL
+adb shell input keyevent 4; sleep 1
+adb shell am force-stop $PKG; sleep 1
+adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 5
+
+# tab switching x3 with 1204 entries
+TABOK=1; T0=$(date +%s)
+for i in 1 2 3; do
+  tap "喜欢" || TABOK=0; dump; grep -q "我的喜欢" ui.xml || TABOK=0
+  tap "分类" || TABOK=0; dump; grep -q "全部标签" ui.xml || TABOK=0
+  tap "我的" || TABOK=0; dump; grep -q "添加视频文件夹" ui.xml || TABOK=0
+  tap "首页" || TABOK=0; dump; grep -q "为你推荐" ui.xml || TABOK=0
+done
+echo "TAB_SWITCH_12_TAPS_SECONDS $(( $(date +%s) - T0 ))"
+[ $TABOK = 1 ] && say tab_switch_large PASS || say tab_switch_large FAIL
+
+# quick-sort progress persistence (group-only choice must leave inbox)
+tap "喜欢"
+if wait_text "未分类(1200)"; then say large_inbox PASS; else say large_inbox FAIL; fi
+tap "开始快速整理"
+if wait_text "1 / 1200"; then say sort_start PASS; else say sort_start FAIL; fi
+for i in 1 2 3; do
+  tap "极品"; tap "保存，下一部" || { scroll_down; tap "保存，下一部"; }
+  sleep 1
+done
+dump; grep -q "4 / 1200" ui.xml && say sort_progress PASS || say sort_progress FAIL
+adb shell am force-stop $PKG; sleep 1
+adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 5
+tap "喜欢"; dump
+grep -q "未分类(1197)" ui.xml && say sort_inbox_updated PASS || say sort_inbox_updated FAIL
+grep -q "极品(4)" ui.xml && say sort_group_updated PASS || say sort_group_updated FAIL
+tap "开始快速整理"
+if wait_text "4 / 1200"; then say sort_resume PASS; else say sort_resume FAIL; fi
+tap "撤销上一步" || { scroll_down; tap "撤销上一步"; }
+if wait_text "3 / 1200"; then say sort_undo PASS; else say sort_undo FAIL; fi
+tap "极品"; tap "保存，下一部" || { scroll_down; tap "保存，下一部"; }
+if wait_text "4 / 1200"; then say sort_redo_save PASS; else say sort_redo_save FAIL; fi
+
+# player still opens with large library
+tap "首页"; sleep 1
+tap "搜索标题、模特、标签"; sleep 1
+adb shell input text SATOSHI; sleep 2
+if tap "SATOSHI白袜"; then
+  if wait_text "全屏"; then say player_large PASS; else say player_large FAIL; fi
+  adb shell input keyevent 4; sleep 2
+else say player_large FAIL; fi
+
 adb logcat -d > logcat.txt
 grep -q "FATAL EXCEPTION" logcat.txt && say no_crash FAIL || say no_crash PASS
 echo "OVERALL $([ $FAIL = 0 ] && echo PASS || echo FAIL)"
