@@ -43,8 +43,8 @@ dump; grep -q "神作\|体育生" ui.xml && say autoclassify_chip PASS || say au
 # play + seek
 if tap "うみ体育生泳池"; then
   if wait_text "全屏"; then say player_open PASS; else say player_open FAIL; fi
-  sleep 3; tap "+10"; sleep 1; tap "❚❚"; sleep 1; shot 03-player-seek; dump
-  grep -Eq 'text="0:(0[5-9]|1[0-9]|2[0-9]) / 0:[0-9][0-9]"' ui.xml && say seek PASS || say seek FAIL
+  sleep 3; tap "+10"; sleep 1; shot 03-player-seek; dump
+  python3 -c "import re,sys; m=re.search(r'text=\"0:(\d\d) /',open('ui.xml',encoding='utf-8',errors='ignore').read()); sys.exit(0 if m and int(m.group(1))>=10 else 1)" && say seek PASS || say seek FAIL
   tap "1.0x"; dump; grep -q "1.25x" ui.xml && say speed PASS || say speed FAIL
   adb shell input keyevent 4; sleep 2
 else say player_open FAIL; say seek FAIL; say speed FAIL; fi
@@ -87,7 +87,7 @@ grep -q "导入 Telegram 影库" ui.xml && say telegram_import_entry PASS || say
 adb shell mkdir -p /sdcard/Android/data/$PKG/files
 adb push library.json /sdcard/Android/data/$PKG/files/library.json >/dev/null
 adb shell am start -n $PKG/.MainActivity --es import_library /sdcard/Android/data/$PKG/files/library.json >/dev/null
-if wait_text "共 4 部"; then say tg_import_dedupe PASS; else say tg_import_dedupe FAIL; fi
+if wait_text "共 4 部"; then say tg_import_dedupe PASS; else say tg_import_dedupe FAIL; adb logcat -d | grep KHIMPORT | tail -2; adb shell ls -la /sdcard/Android/data/$PKG/files/; fi
 shot 09-tg-wall
 tap "Telegram"; sleep 2; dump
 grep -q "TG独有样本" ui.xml && ! grep -q "random001" ui.xml && say tg_filter PASS || say tg_filter FAIL
