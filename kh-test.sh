@@ -7,7 +7,11 @@ dump(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdc
 tap_text(){ python3 - "$1" <<'PY'
 import re,sys
 x=open('ui.xml',encoding='utf-8',errors='ignore').read()
-for m in re.finditer(r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x):
+ms=list(re.finditer(r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x))
+for m in ms:
+ if m.group(1)==sys.argv[1]:
+  print((int(m.group(2))+int(m.group(4)))//2,(int(m.group(3))+int(m.group(5)))//2); sys.exit()
+for m in ms:
  if sys.argv[1] in m.group(1):
   print((int(m.group(2))+int(m.group(4)))//2,(int(m.group(3))+int(m.group(5)))//2); break
 PY
@@ -49,7 +53,7 @@ wait_text "为你推荐" && say back_home PASS || say back_home FAIL
 # search
 read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' ')
 D=$(adb shell wm density | grep -o '[0-9]*' | tail -1); D=${D:-420}
-adb shell input tap $((W/2)) $((118*D/160)); sleep 1
+tap "搜索标题、模特、标签"; sleep 1
 adb shell input text SATOSHI; sleep 2; shot 04-search; dump
 grep -q "SATOSHI白袜" ui.xml && ! grep -q "random001" ui.xml && say search PASS || say search FAIL
 adb shell input keyevent 4; sleep 1
