@@ -40,7 +40,7 @@ X=$((W - 76*D/160)); Y=$((140*D/160))
 echo "screen ${W}x${H} density $D longpress $X $Y"
 adb shell input swipe $X $Y $X $Y 1000
 if wait_text "保存装扮"; then shot 05-room; say room_open PASS
- adb shell input swipe $((W/2)) $((H*88/100)) $((W/2)) $((H*70/100)) 300; sleep 1; dump; if tap "清晨卧室" || tap "校园黄昏" || tap "篮球场"; then sleep 2; shot 06-outfit-swap; say outfit_swap PASS; else say outfit_swap FAIL; fi
+ dump; tap "清晨卧室" || adb shell input tap $((W*42/100)) $((H*84/100)); sleep 2; shot 06-outfit-swap; dump; grep -Eq "换好啦|这套喜欢吗|新造型" ui.xml && say outfit_swap PASS || say outfit_swap FAIL
  dump; if tap "保存装扮"; then sleep 2; shot 07-outfit-save; say outfit_save PASS; else say outfit_save FAIL; fi
  adb shell input keyevent 4; sleep 2
 else shot 05-room; say room_open FAIL; say outfit_swap FAIL; say outfit_save FAIL; fi
