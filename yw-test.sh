@@ -18,14 +18,14 @@ adb shell pm clear $PKG; adb shell monkey -p $PKG -c android.intent.category.LAU
 has "小新的房间" && say launch PASS || say launch FAIL
 tap "换装"; shot 02-dress; has "逐件穿脱" && say dress_open PASS || say dress_open FAIL
 # socks category then black socks (unowned -> try dialog -> buy)
-tap "袜子"; tap "黑袜"; shot 03-blacksocks-try
+tap "袜子"; adb shell input swipe 500 1900 500 900 400; sleep 1; tap "黑袜"; shot 03-blacksocks-try
 has "试穿中" && say try_black_socks PASS || say try_black_socks FAIL
 tap "购买并保留试穿"; sleep 2; has "穿戴中" && say buy_black_socks PASS || say buy_black_socks FAIL
 # swim category red swim, keep black socks
-tap "泳裤"; tap "红色三角泳裤"; tap "购买并保留试穿"; sleep 2; shot 04-swim
+adb shell input swipe 500 900 500 1900 400; sleep 1; tap "泳裤"; adb shell input swipe 500 1900 500 900 400; sleep 1; tap "红色三角泳裤"; tap "购买并保留试穿"; sleep 2; shot 04-swim
 has "袜子:黑袜" && has "泳裤:红色三角泳裤" && say keep_socks_change_swim PASS || say keep_socks_change_swim FAIL
 # top white tee keep swim+socks
-tap "上衣"; tap "白T恤"; sleep 2; shot 05-top
+adb shell input swipe 500 900 500 1900 400; sleep 1; tap "上衣"; adb shell input swipe 500 1900 500 900 400; sleep 1; tap "白T恤"; sleep 2; shot 05-top
 has "上衣:白T恤" && has "泳裤:红色三角泳裤" && has "袜子:黑袜" && say combo_top PASS || say combo_top FAIL
 # save, go home, check bubble/home then back dress cancel restores saved(entry snapshot)
 tap "保存穿搭"; tap "小屋"; shot 06-home-saved; has "小新的房间" && say home_saved PASS || say home_saved FAIL
