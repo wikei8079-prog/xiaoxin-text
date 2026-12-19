@@ -23,7 +23,7 @@ adb shell input swipe 540 800 540 1700 300; sleep 2; dump; grep -q "居家白T�
 tap_exact "运动袜子"; dump; tap "篮球服"; dump; tap_exact "去商城购买"; shot 03-shop; dump
 grep -q "返回换装" ui.xml && say shop_from_dress PASS || say shop_from_dress FAIL
 tap "返回换装"; shot 04-back-dress; dump; grep -q "恢复初始泳裤" ui.xml && say shop_back PASS || say shop_back FAIL
-tap_exact "商城"; adb shell input swipe 540 1700 540 700 300; sleep 2; dump; tap "篮球服"; sleep 2; dump; grep -q "购买并穿上" ui.xml && say detail PASS || say detail FAIL
+tap_exact "商城"; adb shell input swipe 540 1700 540 500 300; sleep 1; adb shell input swipe 540 1700 540 900 300; sleep 2; dump; tap "篮球服"; sleep 2; dump; grep -q "购买并穿上" ui.xml && say detail PASS || say detail FAIL
 tap_exact "购买并穿上"; sleep 2; dump; grep -q "买下" ui.xml && say buy_dialog PASS || say buy_dialog FAIL
 tap_exact "买"; shot 05-bought; dump; grep -q "穿戴中" ui.xml && say buy_wear PASS || say buy_wear FAIL
 adb shell input keyevent 4; sleep 2; dump; grep -q "恢复初始泳裤" ui.xml && say system_back PASS || say system_back FAIL
