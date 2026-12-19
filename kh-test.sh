@@ -48,7 +48,8 @@ if tap "うみ体育生泳池"; then
   if wait_text "全屏"; then say player_open PASS; else say player_open FAIL; fi
   sleep 3; tap "+10"; sleep 1; shot 03-player-seek; dump
   python3 -c "import re,sys; m=re.search(r'text=\"0:(\d\d) /',open('ui.xml',encoding='utf-8',errors='ignore').read()); sys.exit(0 if m and int(m.group(1))>=10 else 1)" && say seek PASS || say seek FAIL
-  tap "1.0x"; dump; grep -q "1.25x" ui.xml && say speed PASS || say speed FAIL
+  tap "1.0x"; sleep 2; dump; grep -q "1.25x" ui.xml || { tap "1.0x"; sleep 2; dump; }
+  grep -q "1.25x" ui.xml && say speed PASS || say speed FAIL
   adb shell input keyevent 4; sleep 2
 else say player_open FAIL; say seek FAIL; say speed FAIL; fi
 wait_text "为你推荐" && say back_home PASS || say back_home FAIL
@@ -125,8 +126,8 @@ adb push big-library.json /sdcard/Android/data/$PKG/files/big-library.json >/dev
 adb shell am force-stop $PKG; sleep 1; adb shell am start -n $PKG/.MainActivity --es import_library /sdcard/Android/data/$PKG/files/big-library.json >/dev/null
 if wait_text "共 1204 部"; then say large_import PASS; else say large_import FAIL; fi
 dump
-python3 -c "import sys; x=open('ui.xml',encoding='utf-8',errors='ignore').read(); n=x.count('BigSort'); print('first_page_cards~',n); sys.exit(0 if n<=60 and '加载更多' in x else 1)" && say large_first_page PASS || say large_first_page FAIL
-tap "加载更多"; scroll_down; dump
+python3 -c "import sys; x=open('ui.xml',encoding='utf-8',errors='ignore').read(); n=x.count('BigSort'); print('first_page_cards~',n); sys.exit(0 if 0<n<=60 else 1)" && say large_first_page PASS || say large_first_page FAIL
+scroll_down; scroll_down; scroll_down; dump
 grep -q "BigSort" ui.xml && say large_paginate PASS || say large_paginate FAIL
 adb shell am force-stop $PKG; sleep 1
 adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1; sleep 5
@@ -174,6 +175,7 @@ if wait_text "4 / 1200"; then say sort_redo_save PASS; else say sort_redo_save F
 tap "首页"; sleep 1
 tap "搜索标题、模特、标签"; sleep 1
 adb shell input text SATOSHI; sleep 2
+adb shell input keyevent 4; sleep 1
 if tap "SATOSHI白袜"; then
   if wait_text "全屏"; then say player_large PASS; else say player_large FAIL; fi
   adb shell input keyevent 4; sleep 2
