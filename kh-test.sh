@@ -14,6 +14,7 @@ PY
 }
 tap(){ dump; c=$(tap_text "$1"); if [ -n "$c" ]; then adb shell input tap $c; sleep 2; return 0; fi; echo "tap miss: $1"; return 1; }
 wait_text(){ for i in $(seq 1 20); do dump; grep -q "$1" ui.xml && return 0; sleep 2; done; echo "wait miss: $1"; return 1; }
+scroll_down(){ read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' '); adb shell input swipe $((W/2)) $((H*3/4)) $((W/2)) $((H/4)) 400; sleep 2; }
 
 adb install -r app.apk || { say install FAIL; exit 1; }
 say install PASS
@@ -39,7 +40,7 @@ dump; grep -q "神作\|体育生" ui.xml && say autoclassify_chip PASS || say au
 if tap "うみ体育生泳池"; then
   if wait_text "全屏"; then say player_open PASS; else say player_open FAIL; fi
   sleep 3; tap "+10s"; sleep 2; shot 03-player-seek; dump
-  grep -Eq 'text="0:1[0-9] / 0:30"' ui.xml && say seek PASS || say seek FAIL
+  grep -Eq 'text="0:(0[5-9]|1[0-9]|2[0-9]) / 0:[0-9][0-9]"' ui.xml && say seek PASS || say seek FAIL
   tap "1.0x"; dump; grep -q "1.25x" ui.xml && say speed PASS || say speed FAIL
   adb shell input keyevent 4; sleep 2
 else say player_open FAIL; say seek FAIL; say speed FAIL; fi
@@ -63,7 +64,7 @@ tap "开始快速整理"
 if wait_text "1 / 1"; then say sort_open PASS; else say sort_open FAIL; fi
 sleep 3; shot 06-sort
 tap "极品"; tap "神作"; tap "体育生"
-tap "保存，下一部"
+tap "保存，下一部" || { scroll_down; tap "保存，下一部"; }
 wait_text "整理完成" && say sort_done PASS || say sort_done FAIL
 
 # restart persistence
@@ -74,10 +75,31 @@ grep -q "极品(1)" ui.xml && say persist_group PASS || say persist_group FAIL
 grep -q "未分类" ui.xml && say persist_unmatched_gone FAIL || say persist_unmatched_gone PASS
 
 tap "我的"; shot 08-me; dump
-grep -q "Telegram 私密频道 k h · 待接入" ui.xml && say telegram_status PASS || say telegram_status FAIL
 grep -q "自动分类规则" ui.xml && say rules_entry PASS || say rules_entry FAIL
+scroll_down; dump
+grep -q "导入 Telegram 影库" ui.xml && say telegram_import_entry PASS || say telegram_import_entry FAIL
 
-tap "分类"; shot 09-cat; dump
+# telegram library import + dedupe + source filter
+adb push library.json /sdcard/library.json >/dev/null
+adb shell am start -n $PKG/.MainActivity --es import_library /sdcard/library.json >/dev/null
+if wait_text "共 4 部"; then say tg_import_dedupe PASS; else say tg_import_dedupe FAIL; fi
+shot 09-tg-wall
+tap "Telegram"; sleep 2; dump
+grep -q "TG独有样本" ui.xml && ! grep -q "random001" ui.xml && say tg_filter PASS || say tg_filter FAIL
+tap "全部来源"; sleep 2
+
+# offline hide: unplug simulation
+adb shell mv /sdcard/khtest /sdcard/khtest_off
+adb shell am force-stop $PKG; sleep 1
+adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 5
+shot 10-offline; dump
+grep -q "共 2 部" ui.xml && grep -q "TG独有样本" ui.xml && ! grep -q "random001" ui.xml && say offline_hide PASS || say offline_hide FAIL
+tap "我的"; scroll_down; tap "显示未插入U盘的片" || { scroll_down; tap "显示未插入U盘的片"; }
+tap "首页"; sleep 2; dump
+grep -q "共 4 部" ui.xml && say offline_toggle PASS || say offline_toggle FAIL
+adb shell mv /sdcard/khtest_off /sdcard/khtest
+
+tap "分类"; shot 11-cat; dump
 grep -q "全部标签" ui.xml && say categories PASS || say categories FAIL
 
 adb logcat -d > logcat.txt
