@@ -16,8 +16,8 @@ for m in ms:
   print((int(m.group(2))+int(m.group(4)))//2,(int(m.group(3))+int(m.group(5)))//2); break
 PY
 }
-tap(){ dump; c=$(tap_text "$1"); if [ -n "$c" ]; then adb shell input tap $c; sleep 2; return 0; fi; echo "tap miss: $1"; return 1; }
-wait_text(){ for i in $(seq 1 20); do dump; grep -q "$1" ui.xml && return 0; sleep 2; done; echo "wait miss: $1"; return 1; }
+tap(){ dump; c=$(tap_text "$1"); if [ -n "$c" ]; then adb shell input tap $c; sleep 1; return 0; fi; echo "tap miss: $1"; return 1; }
+wait_text(){ for i in $(seq 1 30); do dump; grep -q "$1" ui.xml && return 0; sleep 1; done; echo "wait miss: $1"; return 1; }
 scroll_down(){ read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' '); adb shell input swipe $((W/2)) $((H*3/4)) $((W/2)) $((H/4)) 400; sleep 2; }
 
 adb install -r app.apk || { say install FAIL; exit 1; }
@@ -31,9 +31,9 @@ adb push sample3.mp4 "/sdcard/khtest/random001.mp4" >/dev/null
 adb shell mv "/sdcard/khtest/umi-pool.mp4" "/sdcard/khtest/うみ体育生泳池.mp4"
 adb shell mv "/sdcard/khtest/SATOSHI-socks.mp4" "/sdcard/khtest/SATOSHI白袜.mp4"
 
-adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1
 sleep 5; shot 01-launch
-wait_text "添加视频文件夹" && say launch_empty PASS || say launch_empty FAIL
+if wait_text "添加视频文件夹"; then say launch_empty PASS; else say launch_empty FAIL; adb logcat -d | grep -A5 "FATAL\|AndroidRuntime" | tail -30; exit 1; fi
 
 adb shell am start -n $PKG/.MainActivity --es add_path /sdcard/khtest >/dev/null
 if wait_text "共 3 部"; then say scan_grid PASS; else say scan_grid FAIL; fi
@@ -58,7 +58,7 @@ adb shell input text SATOSHI; sleep 2; shot 04-search; dump
 grep -q "共 1 部" ui.xml && say search PASS || say search FAIL
 adb shell input keyevent 4; sleep 1
 adb shell am force-stop $PKG; sleep 1
-adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 5
+adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1; sleep 5
 
 # fast sort unmatched
 tap "喜欢"
@@ -73,7 +73,7 @@ wait_text "整理完成" && say sort_done PASS || say sort_done FAIL
 
 # restart persistence
 adb shell am force-stop $PKG; sleep 1
-adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 5
+adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1; sleep 5
 tap "喜欢"; shot 07-persist; dump
 grep -q "极品(1)" ui.xml && say persist_group PASS || say persist_group FAIL
 grep -q "未分类" ui.xml && say persist_unmatched_gone FAIL || say persist_unmatched_gone PASS
@@ -96,7 +96,7 @@ tap "全部来源"; sleep 2
 # offline hide: unplug simulation
 adb shell mv /sdcard/khtest /sdcard/khtest_off
 adb shell am force-stop $PKG; sleep 1
-adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 5
+adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1; sleep 5
 shot 10-offline; dump
 grep -q "共 2 部" ui.xml && grep -q "TG独有样本" ui.xml && ! grep -q "random001" ui.xml && say offline_hide PASS || say offline_hide FAIL
 tap "我的"
@@ -126,13 +126,13 @@ python3 -c "import sys; x=open('ui.xml',encoding='utf-8',errors='ignore').read()
 tap "加载更多"; scroll_down; dump
 grep -q "BigSort" ui.xml && say large_paginate PASS || say large_paginate FAIL
 adb shell am force-stop $PKG; sleep 1
-adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 5
+adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1; sleep 5
 tap "搜索标题、模特、标签"; sleep 1
 adb shell input text BigSort1199; sleep 2; dump
 grep -q "共 1 部" ui.xml && say large_search PASS || say large_search FAIL
 adb shell input keyevent 4; sleep 1
 adb shell am force-stop $PKG; sleep 1
-adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 5
+adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1; sleep 5
 
 # tab switching x3 with 1204 entries
 TABOK=1; T0=$(date +%s)
@@ -156,7 +156,7 @@ for i in 1 2 3; do
 done
 dump; grep -q "4 / 1200" ui.xml && say sort_progress PASS || say sort_progress FAIL
 adb shell am force-stop $PKG; sleep 1
-adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 5
+adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1; sleep 5
 tap "喜欢"; dump
 grep -q "未分类(1197)" ui.xml && say sort_inbox_updated PASS || say sort_inbox_updated FAIL
 grep -q "极品(4)" ui.xml && say sort_group_updated PASS || say sort_group_updated FAIL
