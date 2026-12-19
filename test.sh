@@ -9,7 +9,7 @@ tap_text(){ python3 - "$1" <<'PY'
 import re,sys
 x=open('ui.xml',encoding='utf-8',errors='ignore').read()
 for m in re.finditer(r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x):
- if m.group(1)==sys.argv[1] or sys.argv[1] in m.group(1):
+ if m.group(1)==sys.argv[1]:
   print((int(m.group(2))+int(m.group(4)))//2,(int(m.group(3))+int(m.group(5)))//2); break
 PY
 }
@@ -40,7 +40,7 @@ X=$((W - 76*D/160)); Y=$((140*D/160))
 echo "screen ${W}x${H} density $D longpress $X $Y"
 adb shell input swipe $X $Y $X $Y 1000
 if wait_text "小新的房间"; then shot 05-room; say room_open PASS
- dump; if tap "清晨卧室" || tap "校园黄昏"; then sleep 2; shot 06-outfit-swap; say outfit_swap PASS; else say outfit_swap FAIL; fi
+ dump; if tap "清晨卧室" || tap "校园黄昏" || tap "篮球场"; then sleep 2; shot 06-outfit-swap; say outfit_swap PASS; else say outfit_swap FAIL; fi
  dump; if tap "保存装扮"; then sleep 2; shot 07-outfit-save; say outfit_save PASS; else say outfit_save FAIL; fi
  adb shell input keyevent 4; sleep 2
 else shot 05-room; say room_open FAIL; say outfit_swap FAIL; say outfit_save FAIL; fi
