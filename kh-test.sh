@@ -43,7 +43,7 @@ dump; grep -q "神作\|体育生" ui.xml && say autoclassify_chip PASS || say au
 # play + seek
 if tap "うみ体育生泳池"; then
   if wait_text "全屏"; then say player_open PASS; else say player_open FAIL; fi
-  sleep 3; tap "+10s"; sleep 2; shot 03-player-seek; dump
+  sleep 3; tap "+10"; sleep 2; shot 03-player-seek; dump
   grep -Eq 'text="0:(0[5-9]|1[0-9]|2[0-9]) / 0:[0-9][0-9]"' ui.xml && say seek PASS || say seek FAIL
   tap "1.0x"; dump; grep -q "1.25x" ui.xml && say speed PASS || say speed FAIL
   adb shell input keyevent 4; sleep 2
@@ -55,7 +55,7 @@ read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' ')
 D=$(adb shell wm density | grep -o '[0-9]*' | tail -1); D=${D:-420}
 tap "搜索标题、模特、标签"; sleep 1
 adb shell input text SATOSHI; sleep 2; shot 04-search; dump
-grep -q "SATOSHI白袜" ui.xml && ! grep -q "random001" ui.xml && say search PASS || say search FAIL
+grep -q "共 1 部" ui.xml && say search PASS || say search FAIL
 adb shell input keyevent 4; sleep 1
 adb shell am force-stop $PKG; sleep 1
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 5
@@ -78,7 +78,7 @@ tap "喜欢"; shot 07-persist; dump
 grep -q "极品(1)" ui.xml && say persist_group PASS || say persist_group FAIL
 grep -q "未分类" ui.xml && say persist_unmatched_gone FAIL || say persist_unmatched_gone PASS
 
-tap "我的"; shot 08-me; dump
+tap "我的"; shot 08-me; scroll_down; dump
 grep -q "自动分类规则" ui.xml && say rules_entry PASS || say rules_entry FAIL
 scroll_down; dump
 grep -q "导入 Telegram 影库" ui.xml && say telegram_import_entry PASS || say telegram_import_entry FAIL
