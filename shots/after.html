@@ -530,13 +530,38 @@ function streak(){var n=0,d=today();if(!S.checkins[d])d=addDays(d,-1);
   while(S.checkins[d]&&S.checkins[d].status==="ok"){n++;d=addDays(d,-1)}return n}
 function totalOk(){var n=0;for(var k in S.checkins)if(S.checkins[k].status==="ok")n++;return n}
 function levelOf(pts){var lv=1,need=10,acc=0;while(pts>=acc+need){acc+=need;lv++;need+=5}return{lv:lv,cur:pts-acc,need:need}}
-function photoInput(cb){var inp=document.createElement("input");inp.type="file";inp.accept="image/*";
+var PH_PLACEHOLDER="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380"><rect width="600" height="380" fill="#E8EEF3"/><text x="300" y="185" text-anchor="middle" font-size="21" fill="#718CA8">相册原图已不存在</text><text x="300" y="218" text-anchor="middle" font-size="15" fill="#8494A7">引用失效，可删除或重新添加</text></svg>');
+var _phCache={};
+function isRefPhoto(v){return typeof v==="string"&&v.indexOf("ref:")===0}
+function photoSrc(v){
+  if(!v)return "";
+  if(isRefPhoto(v)){
+    var uri=v.slice(4);
+    if(_phCache[uri])return _phCache[uri];
+    var d="";
+    try{if(window.Android&&Android.readPhoto)d=Android.readPhoto(uri,900)||""}catch(e){}
+    _phCache[uri]=d||PH_PLACEHOLDER;return _phCache[uri];
+  }
+  return v;
+}
+function photoSrcPh(ph){
+  if(!ph)return "";
+  if(ph.type==="ref"&&ph.uri)return photoSrc("ref:"+ph.uri);
+  return ph.data||"";
+}
+function photoInput(cb){
+  if(window.Android&&Android.pickPhoto){
+    window.__photoPicked=function(uri){if(uri)cb("ref:"+uri);else toast("没有选择照片")};
+    try{Android.pickPhoto();return}catch(e){}
+  }
+  var inp=document.createElement("input");inp.type="file";inp.accept="image/*";
   inp.onchange=function(){var f=inp.files[0];if(!f)return;var img=new Image(),url=URL.createObjectURL(f);
     img.onload=function(){var max=900,sc=Math.min(1,max/Math.max(img.width,img.height));
       var c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
       c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
       cb(c.toDataURL("image/jpeg",0.72))};
     img.src=url};inp.click()}
+
 /* ===== 导航 ===== */
 var ICONS={
 today:'<svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 20a6 6 0 0 1 12 0"/><path d="M12 8V5M5.6 10.6 3.8 8.8M18.4 10.6l1.8-1.8"/></svg>',
@@ -544,7 +569,7 @@ action:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5
 memory:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14.5" rx="2.5"/><circle cx="8.6" cy="10" r="1.7"/><path d="M20.5 16.5 15.5 11.5 6 19.5"/></svg>',
 deer:'<svg viewBox="0 0 24 24"><path d="M12 20.5c-3.6 0-6.5-2.8-6.5-6.5 0-1.9 1-3.3 2.4-4.2C6.4 7.4 5.4 5 5.2 2.6c1.9.9 3.3 2.3 4.2 4.2.9-1.4 1.7-2.5 2.6-3.4.9.9 1.7 2 2.6 3.4.9-1.9 2.3-3.3 4.2-4.2-.2 2.4-1.2 4.8-2.7 7.2 1.4.9 2.4 2.3 2.4 4.2 0 3.7-2.9 6.5-6.5 6.5z"/></svg>',
 me:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c1.4-3.8 4.4-5.4 7.5-5.4s6.1 1.6 7.5 5.4"/></svg>'};
-var PAGES=[["today","今日"],["action","行动"],["memory","回忆"],["deer","戒🦌"],["me","我的"]];
+var PAGES=[["today","今日"],["action","行动"],["memory","回忆"],["deer","戒除"],["me","我的"]];
 function renderNav(){$("nav").innerHTML=PAGES.map(function(p){
   return '<button data-act="nav" data-p="'+p[0]+'" class="'+(curPage===p[0]?"on":"")+(p[0]==="deer"?" deer":"")+'">'+ICONS[p[0]]+p[1]+"</button>"}).join("")}
 function go(p){curPage=p;curSub=null;render();window.scrollTo(0,0)}
@@ -557,7 +582,7 @@ function empty(big,small){return '<div class="empty"><div class="big">'+big+'</d
 function actionItem(a,showDate){
   return '<div class="item row"><div class="grow"><div>'+esc(a.name)+(a.special?' <span style="color:var(--gold)">★ 特别经历</span>':"")+'</div>'+
   '<div class="mut">'+DIRS[a.dir].n+(showDate?" · "+fmtDate(a.date):"")+(a.minutes?" · "+a.minutes+" 分钟":"")+(a.note?" · "+esc(a.note):"")+'</div>'+
-  (a.photo?'<img class="photo" src="'+a.photo+'">':"")+'</div>'+
+  (a.photo?'<img class="photo" src="'+photoSrc(a.photo)+'"">':"")+'</div>'+
   '<button class="btn sm" data-act="act-edit" data-id="'+a.id+'">编辑</button>'+
   '<button class="del" data-act="act-del" data-id="'+a.id+'">×</button></div>'}
 </script>
@@ -779,7 +804,7 @@ function monthlyHTML(ym,forExport){
      '<div class="stat"><span>本月花费</span><b>¥'+d.spend+'</b></div>'+
      '<div class="stat"><span>戒🦌守住</span><b>'+d.okDays+' 天</b></div>';
   if(d.photos.length)h+='<label class="fl">这个月的照片</label>'+
-    d.photos.slice(0,12).map(function(m){return '<img class="photo" src="'+m.photo+'">'}).join("");
+    d.photos.slice(0,12).map(function(m){return '<img class="photo" src="'+photoSrc(m.photo)+'"">'}).join("");
   if(d.special.length)h+='<label class="fl">特别经历</label>'+d.special.map(function(a){
     return '<div class="item">'+fmtDate(a.date)+" · "+esc(a.name)+(a.note?"<div class=\"mut\">"+esc(a.note)+"</div>":"")+"</div>"}).join("");
   if(d.actions.length)h+='<label class="fl">完成的行动</label>'+d.actions.map(function(a){
@@ -827,7 +852,7 @@ function pagePhotos(){
   var bytes=photoBytes(PH.photos),lvl=capacityLevel(bytes);
   var months={};PH.photos.forEach(function(ph){months[ph.date.slice(0,7)]=1});
   var places={};PH.photos.forEach(function(ph){if(ph.place)places[ph.place]=1});
-  var h=subHead("照片墙","照片压缩后存在手机本地（独立存储键），不上传。当前 "+PH.photos.length+" 张，占用约 "+(bytes/1048576).toFixed(2)+"MB。"+
+  var h=subHead("照片墙","默认引用系统相册（只存引用、不占空间、不申请全相册权限）；重要照片可点开「存入 App」生成副本。删除相册原图会让引用失效。当前 "+PH.photos.length+" 张，占用约 "+(bytes/1048576).toFixed(2)+"MB。"+
     (lvl==="ok"?"":"接近本地上限，记得导出含照片备份并清理。"));
   h+='<div class="card"><button class="btn pri block" data-act="ph-add">+ 上传照片</button>'+
     '<div class="chips"><button class="chip'+(!phFilter.month?" sel":"")+'" data-act="phf-month" data-c="">全部月份</button>'+
@@ -842,7 +867,7 @@ function pagePhotos(){
     "</div>";
   h+='<div class="card"><h3>照片<span class="tag">'+list.length+' 张 · 按时间倒序</span></h3>'+
     (list.length?list.map(function(ph){
-      return '<div class="item"><img class="photo" src="'+ph.data+'" data-act="ph-view" data-id="'+ph.id+'">'+
+      return '<div class="item"><img class="photo" src="'+photoSrcPh(ph)+'" data-act="ph-view" data-id="'+ph.id+'">'+
       '<div class="mut">'+fmtDate(ph.date)+" · "+esc(ph.cat||"日常")+
       (ph.place?" · "+esc(ph.place):"")+(ph.personId?" · "+esc(personName(ph.personId)):"")+"</div>"+
       (ph.note?'<div>'+esc(ph.note)+"</div>":"")+
@@ -855,7 +880,7 @@ function photoSheet(id){
   var ph=PH.photos.filter(function(x){return x.id===id})[0];if(!ph)return;
   sheetState={kind:"photo",id:id};
   var linked=ph.lifeId?S.life.filter(function(e){return e.id===ph.lifeId})[0]:null;
-  openSheet('<h3>照片</h3><img class="photo" src="'+ph.data+'">'+
+  openSheet('<h3>照片</h3><img class="photo" src="'+photoSrcPh(ph)+'">'+
   '<label class="fl">日期</label><input type="date" id="phDate" value="'+ph.date+'">'+
   '<label class="fl">分类</label><select id="phCat">'+PHCATS.map(function(c){
     return '<option'+(ph.cat===c?" selected":"")+">"+c+"</option>"}).join("")+"</select>"+
@@ -867,6 +892,7 @@ function photoSheet(id){
     S.life.slice(-30).reverse().map(function(e){
       return '<option value="'+e.id+'"'+(ph.lifeId===e.id?" selected":"")+">"+fmtDate(e.date)+" "+esc(e.text.slice(0,20))+"</option>"}).join("")+"</select>"+
   (linked?'<div class="mut">已关联：'+esc(linked.text)+"</div>":"")+
+  (ph.type==="ref"?'<div class="mut">引用型照片：只存相册引用，不占 App 空间；删除相册原图后此处会失效。</div><button class="btn block" data-act="ph-copyin" data-id="'+ph.id+'">存入 App（重要照片建议，生成压缩副本）</button>':'<div class="mut">副本型照片：压缩副本存在 App 本地。</div>')+
   (ph.personId?'<button class="btn block" data-act="ph-jump-person" data-id="'+ph.personId+'">看这个人物的共同经历</button>':"")+
   sheetBtns("ph-save"));
 }
@@ -882,7 +908,7 @@ function pagePlaces(){
       var phs=PH.photos.filter(function(ph){return ph.place===pl.name});
       return '<div class="item"><div style="font-weight:600">'+esc(pl.name)+"</div>"+
       '<div class="mut">'+fmtDate(pl.date)+(pl.note?" · "+esc(pl.note):"")+"</div>"+
-      (phs.length?phs.slice(0,4).map(function(ph){return '<img class="photo" src="'+ph.data+'">'}).join(""):"")+
+      (phs.length?phs.slice(0,4).map(function(ph){return '<img class="photo" src="'+photoSrcPh(ph)+'">'}).join(""):"")+
       '<div class="chips">'+(mapOn?'<a class="btn sm" href="https://uri.amap.com/search?keyword='+encodeURIComponent(pl.name)+'" target="_blank" rel="noopener">在地图中打开</a>':"")+
       '<button class="btn sm" data-act="pl-photos" data-c="'+esc(pl.name)+'">看这里的照片</button>'+
       '<button class="btn sm" data-act="pl-edit" data-id="'+pl.id+'">编辑</button>'+
@@ -981,7 +1007,7 @@ function yearlyHTML(year){
     return '<div class="item"><b>'+(+m.ym.slice(5,7))+' 月</b> <span class="mut">记录 '+m.mems+" · 行动 "+m.actions+" · 照片 "+m.photos+"</span>"+
     (m.rep?'<div class="mut">代表记录：'+esc(m.rep.text||m.rep.name||"")+"</div>":"")+"</div>"}).join("");
   if(d.photos.length)h+='<label class="fl">这一年的照片</label>'+
-    d.photos.slice(0,24).map(function(ph){return '<img class="photo" src="'+ph.data+'">'}).join("");
+    d.photos.slice(0,24).map(function(ph){return '<img class="photo" src="'+photoSrcPh(ph)+'">'}).join("");
   if(d.people.length)h+='<label class="fl">这一年的人</label><div>'+d.people.map(esc).join("、")+"</div>";
   if(d.places.length)h+='<label class="fl">去过的地方</label><div>'+d.places.map(esc).join("、")+"</div>";
   if(d.songs.length)h+='<label class="fl">这一年的歌</label><div>'+d.songs.map(esc).join("、")+"</div>";
@@ -1018,7 +1044,7 @@ function pageMoments(){
       return '<div class="item row"><input type="checkbox" '+(sel?"checked":"")+
       ' data-act-change="moment-toggle" data-id="'+c.id+'" style="width:19px;height:19px">'+
       '<div class="grow"><div>'+esc(c.text)+'</div><div class="mut">'+fmtDate(c.date)+"</div>"+
-      (c.photo?'<img class="photo" src="'+c.photo+'">':"")+"</div></div>"}).join("")
+      (c.photo?'<img class="photo" src="'+photoSrc(c.photo)+'"">':"")+"</div></div>"}).join("")
       :empty("本周还没有记录","记下一件小事，它就可能成为本周瞬间。"))+
     '<label class="fl">给本周的一句总结（可选）</label><input type="text" id="momentSummary" value="'+esc(saved.summary||"")+'" placeholder="这一周，我想记住的是…">'+
     '<button class="btn pri block" data-act="moment-save">保存本周瞬间</button>'+
@@ -1116,7 +1142,7 @@ function pageToday(){
   h+='<div class="sec"><div class="sec-head"><h3>今天的行动</h3><span class="en">TODAY</span></div>'+
   (todayActs.length?todayActs.map(function(a){return actionItem(a,false)}).join(""):empty("今天还没有行动记录","休息也是生活的一部分，不用有压力。"))+"</div>";
   h+='<div class="sec"><div class="sec-head"><h3>今日时间线</h3><span class="en">TIMELINE</span></div>'+
-  (tl.length?'<div class="tl">'+tl.map(function(e){var tm=e.ts?pad(new Date(e.ts).getHours())+":"+pad(new Date(e.ts).getMinutes()):"--:--";return '<div class="ti"><span class="tm">'+tm+'</span><div><span class="mut">'+lifeName(e.type)+'</span> '+esc(e.text)+(e.amount?' <span class="mut">¥'+e.amount+"</span>":"")(e.photo?'<img class="photo" src="'+e.photo+'">':"")+'</div><button class="del" data-act="life-del" data-id="'+e.id+'" style="position:absolute;right:0;top:6px">×</button></div>'}).join("")+'</div>'
+  (tl.length?'<div class="tl">'+tl.map(function(e){var tm=e.ts?pad(new Date(e.ts).getHours())+":"+pad(new Date(e.ts).getMinutes()):"--:--";return '<div class="ti"><span class="tm">'+tm+'</span><div><span class="mut">'+lifeName(e.type)+'</span> '+esc(e.text)+(e.amount?' <span class="mut">¥'+e.amount+"</span>":"")(e.photo?'<img class="photo" src="'+photoSrc(e.photo)+'"">':"")+'</div><button class="del" data-act="life-del" data-id="'+e.id+'" style="position:absolute;right:0;top:6px">×</button></div>'}).join("")+'</div>'
     :empty("今天的时间线还空着","随手记一件小事，它就开始了。"))+"</div>";
   if(!S.prefs.personalize.relaxed)h+='<div class="card"><h3>本周行动<span class="tag">'+weekLabel(t)+'</span></h3>'+
   '<div class="row"><div class="grow"><span style="font-size:24px;font-weight:700;color:var(--sea)">'+wc+'</span> <span class="mut">/ '+goal+' 次基础目标</span></div>'+
@@ -1220,7 +1246,7 @@ function pageMemory(){
   '<div class="sub">半年后、一年后回来看，会发现自己真的经历了很多。</div></div>'+
   (function(){var ph=allMemories().filter(function(m){return m.photo}).slice(0,6);
     if(!ph.length)return coverArt("回忆","PHOTO ARCHIVE","把日子，过成一本杂志","拍下第一张照片后，这里会变成你的照片墙。","short");
-    return '<div class="hscroll">'+ph.map(function(m){return '<div class="hcard"><img src="'+m.photo+'" style="width:100%;height:150px;object-fit:cover;border-radius:4px 20px 4px 20px;display:block"><div class="ht">'+esc((m.text||"").slice(0,18)||fmtDate(m.date))+'</div><div class="mut">'+fmtDate(m.date)+'</div></div>'}).join("")+'</div>';})();
+    return '<div class="hscroll">'+ph.map(function(m){return '<div class="hcard"><img src="'+photoSrc(m.photo)+'"" style="width:100%;height:150px;object-fit:cover;border-radius:4px 20px 4px 20px;display:block"><div class="ht">'+esc((m.text||"").slice(0,18)||fmtDate(m.date))+'</div><div class="mut">'+fmtDate(m.date)+'</div></div>'}).join("")+'</div>';})();
   h+='<div class="card" style="background:var(--goldbg)"><h3>随机回忆</h3>'+
   (randMem?'<div class="mut">'+fmtDate(randMem.date)+' · '+lifeName(randMem.type)+'</div><div style="margin:6px 0">'+esc(randMem.text)+"</div>":"")+
   '<button class="btn block" data-act="rand-mem">'+(randMem?"再抽一条":"抽一条过去的记录")+"</button></div>";
@@ -1233,7 +1259,7 @@ function pageMemory(){
   (mems.length?mems.slice(0,80).map(function(m){
     return '<div class="item"><div class="mut">'+fmtDate(m.date)+' · '+lifeName(m.type)+(m.place?" · "+esc(m.place):"")+(m.mood?" · "+esc(m.mood):"")+(m.pinned?' · <span style="color:var(--gold)">置顶</span>':"")+'</div>'+
     '<div style="white-space:pre-wrap">'+esc(m.text)+(m.amount?' <span class="mut">¥'+m.amount+"</span>":"")+"</div>"+
-    (m.photo?'<img class="photo" src="'+m.photo+'">':"")+
+    (m.photo?'<img class="photo" src="'+photoSrc(m.photo)+'"">':"")+
     '<div class="chips"><button class="btn sm" data-act="mem-pin" data-id="'+m.id+'" data-src="'+m.src+'">'+(m.pinned?"取消置顶":"置顶")+'</button>'+
     '<button class="btn sm" data-act="mem-annual" data-id="'+m.id+'" data-src="'+m.src+'">'+(m.annual?"取消年度瞬间":"标为年度瞬间")+'</button>'+
     '<button class="btn sm" data-act="mem-edit" data-id="'+m.id+'" data-src="'+m.src+'">编辑</button>'+
@@ -1406,7 +1432,7 @@ function actionSheet(dir,id){
     S.projects.map(function(p){return '<option value="'+p.id+'"'+(a&&a.projectId===p.id?" selected":"")+">"+esc(p.name)+"</option>"}).join("")+"</select>":"")+
   '<label class="fl"><input type="checkbox" id="fSpecial" '+(a&&a.special?"checked":"")+' style="width:17px;height:17px;vertical-align:-3px"> 这是一次特别经历（额外 +1 点）</label>'+
   '<button class="btn block" data-act="sheet-photo">'+(sheetState.photo?"已选照片，点击更换":"添加照片（可选）")+"</button>"+
-  (sheetState.photo?'<img class="photo" src="'+sheetState.photo+'">':"")+sheetBtns("act-save"));
+  (sheetState.photo?'<img class="photo" src="'+photoSrc(sheetState.photo)+'"">':"")+sheetBtns("act-save"));
 }
 function projectSheet(id){
   var p=id?S.projects.filter(function(x){return x.id===id})[0]:null;sheetState={kind:"project",id:id||null};
@@ -1429,7 +1455,7 @@ function memorySheet(id,src){
   (S.people.length?'<label class="fl">关联人物（可选）</label><select id="mPerson"><option value="">不关联</option>'+
     S.people.map(function(p){return '<option value="'+p.id+'"'+(m&&m.personId===p.id?" selected":"")+">"+esc(p.name)+"</option>"}).join("")+"</select>":"")+
   '<button class="btn block" data-act="sheet-photo">'+(sheetState.photo?"已选照片，点击更换":"添加照片（可选）")+"</button>"+
-  (sheetState.photo?'<img class="photo" src="'+sheetState.photo+'">':"")+sheetBtns("mem-save"));
+  (sheetState.photo?'<img class="photo" src="'+photoSrc(sheetState.photo)+'"">':"")+sheetBtns("mem-save"));
 }
 
 function interestSheet(id){
@@ -1586,7 +1612,7 @@ document.addEventListener("click",function(e){
   case "act-edit":actionSheet(null,id);break;
   case "act-del":confirmSheet("删除这次行动？成长点会随记录同步减少。","act-del",{id:id});break;
   case "sheet-photo":photoInput(function(data){sheetState.photo=data;
-    var img=document.createElement("img");img.className="photo";img.src=data;$("sheet").appendChild(img);
+    var img=document.createElement("img");img.className="photo";img.src=photoSrc(data);$("sheet").appendChild(img);
     toast("照片已添加，保存后生效")});break;
   case "act-save":{var name=$("fName").value.trim();if(!name)return toast("给这次行动起个名字");
     var rec={id:sheetState.id||uid("a"),date:$("fDate").value||today(),ts:Date.now(),
@@ -1694,7 +1720,11 @@ document.addEventListener("click",function(e){
       target:Math.max(1,+$("setTarget").value||30),motto:$("setMotto").value.trim()};
     Object.keys(DIRS).forEach(function(k){S.growth.goals[k]=Math.max(1,+$("goal-"+k).value||DIRS[k].goal)});
     done("设置已保存");break;
-  case "export":downloadJSON({__keis:2,exportedAt:Date.now(),data:S,photos:PH},"keis-life-backup-"+today()+".json");break;
+  case "export":{var expPH=JSON.parse(JSON.stringify(PH)),miss=0;
+    expPH.photos.forEach(function(ph){if(ph.type==="ref"&&ph.uri){var dd="";try{dd=Android.readPhoto(ph.uri,1200)||""}catch(e){}
+      if(dd){ph.type="copy";ph.data=dd;delete ph.uri}else miss++}});
+    downloadJSON({__keis:2,exportedAt:Date.now(),data:S,photos:expPH},"keis-life-backup-"+today()+".json");
+    if(miss)toast("有 "+miss+" 张引用照片原图已失效，未能打包进备份");break}
   case "export-nophoto":downloadJSON(S,"keis-life-backup-nophoto-"+today()+".json");break;
   case "backup-export":{var b=null;try{b=localStorage.getItem(BKEY)}catch(e){}
     if(!b)return toast("没有迁移前备份（可能本机从未有旧数据）");
@@ -1738,13 +1768,19 @@ document.addEventListener("click",function(e){
   case "go-capsules":goSub("capsules");break;
   case "go-yearly":yearCursor=today().slice(0,4);goSub("yearly");break;
   case "ph-add":photoInput(function(data){
-    PH.photos.push({id:uid("ph"),ts:Date.now(),date:today(),cat:"日常",note:"",place:"",personId:null,lifeId:null,data:data});
+    var rec={id:uid("ph"),ts:Date.now(),date:today(),cat:"日常",note:"",place:"",personId:null,lifeId:null};
+    if(isRefPhoto(data)){rec.type="ref";rec.uri=data.slice(4)}else{rec.type="copy";rec.data=data}
+    PH.photos.push(rec);
     if(savePhotos()){render();toast("照片已存进照片墙，可点开补备注")}});break;
   case "phf-month":phFilter.month=el.getAttribute("data-c");render();break;
   case "phf-cat":phFilter.cat=el.getAttribute("data-c");render();break;
   case "phf-person":phFilter.personId=el.getAttribute("data-c");render();break;
   case "phf-place":phFilter.place=el.getAttribute("data-c");render();break;
   case "ph-view":photoSheet(id);break;
+  case "ph-copyin":{var pc=PH.photos.filter(function(x){return x.id===id})[0];
+    if(pc&&pc.type==="ref"){var dd="";try{dd=Android.readPhoto(pc.uri,1200)||""}catch(e){}
+      if(dd){pc.type="copy";pc.data=dd;delete pc.uri;savePhotos();render();toast("已存入 App，相册删图也不受影响")}
+      else toast("读取相册原图失败，可能已被删除")}break}
   case "ph-del":confirmSheet("删除这张照片？删除后无法恢复（除非有含照片备份）。","ph-del",{id:id});break;
   case "ph-save":{var ph2=PH.photos.filter(function(x){return x.id===sheetState.id})[0];
     if(ph2){ph2.date=$("phDate").value||ph2.date;ph2.cat=$("phCat").value;ph2.note=$("phNote").value.trim();
