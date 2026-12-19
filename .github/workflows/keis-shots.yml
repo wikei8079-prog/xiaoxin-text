@@ -1,0 +1,39 @@
+name: keis-shots
+on: {workflow_dispatch: {}}
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: screenshot
+        run: |
+          python3 - <<'PY'
+          import json,datetime
+          today=datetime.date.today().isoformat()
+          seed={"schemaVer":12,"settings":{"name":"Kei","startDate":"2026-12-15","target":30},
+           "checkins":{today:{"status":"ok"}},
+           "life":[{"id":"e1","date":today,"ts":1766000000000,"type":"memory","text":"傍晚去操场走了两圈，风很舒服","place":"操场"},
+                   {"id":"e2","date":today,"ts":1766003600000,"type":"song","text":"听到一首很安静的歌"}],
+           "posts":[],"wishes":[{"id":"w1","text":"去一次海边看日落","done":False}],
+           "actions":[{"id":"a1","date":today,"dir":"body","name":"操场散步 30 分钟"}],
+           "plans":{today:[{"id":"p1","text":"晚上去操场走两圈","done":False}]},
+           "dayMeta":{today:{"mood":"平静","energy":7}},"budget":2000}
+          pages=[("today",""),("action",""),("memory",""),("deer",""),("me",""),
+                 ("monthly","curSub='monthly';"),("yearly","curSub='yearly';")]
+          for ver in ["before","after"]:
+              html=open(f"shots/{ver}.html").read()
+              for name,sub in pages:
+                  if ver=="before" and name not in ("today","action","memory"): continue
+                  inject=f"<script>localStorage.setItem('jieDeerV1',JSON.stringify({json.dumps(seed,ensure_ascii=False)}));setTimeout(function(){{curPage='{name if name in ('today','action','memory','deer','me') else 'memory'}';{sub}render();}},400);</script>"
+                  open(f"shots/{ver}-{name}.html","w").write(html.replace("</body>",inject+"</body>"))
+          PY
+          mkdir -p out
+          for f in shots/before-*.html shots/after-*.html; do
+            n=$(basename $f .html)
+            google-chrome --headless=new --disable-gpu --no-sandbox --hide-scrollbars \
+              --window-size=390,844 --virtual-time-budget=4000 \
+              --screenshot=out/$n.png "file://$PWD/$f" 2>/dev/null || true
+          done
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: {name: keis-shots, path: out}
