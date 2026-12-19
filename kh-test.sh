@@ -102,7 +102,8 @@ grep -q "共 2 部" ui.xml && grep -q "TG独有样本" ui.xml && ! grep -q "rand
 tap "我的"
 for i in 1 2 3 4; do dump; grep -q "显示未插入U盘的片" ui.xml && break; scroll_down; done
 tap "显示未插入U盘的片"; sleep 2; dump; grep -q "开（灰色显示）" ui.xml && say offline_toggle_on PASS || say offline_toggle_on FAIL
-tap "首页"; sleep 2; dump
+tap "首页"; sleep 2; shot 10b-toggle; dump
+grep -o '共 [0-9]* 部' ui.xml | head -1
 grep -q "共 4 部" ui.xml && say offline_toggle PASS || say offline_toggle FAIL
 adb shell mv /sdcard/khtest_off /sdcard/khtest
 
