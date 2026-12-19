@@ -39,7 +39,7 @@ adb logcat -d | grep -i "khyingku" | tail -20
 if wait_text "添加视频文件夹"; then say launch_empty PASS; else say launch_empty FAIL; adb logcat -d | grep -A5 "FATAL\|AndroidRuntime" | tail -30; exit 1; fi
 
 adb shell am start -n $PKG/.MainActivity --es add_path /sdcard/khtest >/dev/null
-if wait_text "共 3 部"; then say scan_grid PASS; else say scan_grid FAIL; fi
+if wait_text "共 3 部"; then say scan_grid PASS; else say scan_grid FAIL; adb logcat -d | grep -i "KHSCAN\|FATAL" | tail -20; adb shell ls -la /sdcard/khtest; exit 1; fi
 sleep 6; shot 02-grid
 dump; grep -q "神作\|体育生" ui.xml && say autoclassify_chip PASS || say autoclassify_chip FAIL
 
