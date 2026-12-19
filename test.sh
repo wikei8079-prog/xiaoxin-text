@@ -45,6 +45,13 @@ if wait_text "保存装扮"; then shot 05-room; say room_open PASS
  adb shell input keyevent 4; sleep 2
 else shot 05-room; say room_open FAIL; say outfit_swap FAIL; say outfit_save FAIL; fi
 
+# muse.ai/files mock (unauth emulator): confirm dialog or HTTP toast
+# proves Gecko navigation + onExternalResponse, not silent failure
+adb shell am start -a android.intent.action.VIEW -d https://muse.ai/files/1390927364113525/1762238658941248/ah55hxgrehk1xg57z68ep9c2/__.apk -n $PKG/.MainActivity >/dev/null
+sleep 12; shot 08-muse-mock; dump
+if grep -q "下载文件" ui.xml; then say muse_mock PASS; tap "取消"; sleep 2
+else adb logcat -d > /tmp/lc.txt; grep -Eq "muse file|external response" /tmp/lc.txt && say muse_mock PASS || say muse_mock FAIL; fi
+
 adb logcat -d > logcat.txt
 grep -q "FATAL EXCEPTION" logcat.txt && say no_crash FAIL || say no_crash PASS
 echo "OVERALL $([ $FAIL = 0 ] && echo PASS || echo FAIL)"
