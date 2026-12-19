@@ -1,0 +1,41 @@
+name: kh-test
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: APK URL
+        required: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download APK and make samples
+        run: |
+          curl -L -f -o app.apk "${{ inputs.apk_url }}"
+          ls -lh app.apk
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          ffmpeg -y -f lavfi -i testsrc=duration=30:size=640x360:rate=15 -f lavfi -i sine=frequency=440:duration=30 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest sample1.mp4 >/dev/null 2>&1
+          ffmpeg -y -f lavfi -i smptebars=duration=30:size=640x360:rate=15 -f lavfi -i sine=frequency=660:duration=30 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest sample2.mp4 >/dev/null 2>&1
+          ffmpeg -y -f lavfi -i color=c=teal:duration=30:size=640x360:rate=15 -f lavfi -i sine=frequency=550:duration=30 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest sample3.mp4 >/dev/null 2>&1
+          ls -lh sample*.mp4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - name: Emulator tap-through
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          script: bash kh-test.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kh-test-output
+          path: |
+            *.png
+            logcat.txt
+            ui.xml
