@@ -99,7 +99,9 @@ adb shell am force-stop $PKG; sleep 1
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 5
 shot 10-offline; dump
 grep -q "共 2 部" ui.xml && grep -q "TG独有样本" ui.xml && ! grep -q "random001" ui.xml && say offline_hide PASS || say offline_hide FAIL
-tap "我的"; scroll_down; tap "显示未插入U盘的片" || { scroll_down; tap "显示未插入U盘的片"; }
+tap "我的"
+for i in 1 2 3 4; do dump; grep -q "显示未插入U盘的片" ui.xml && break; scroll_down; done
+tap "显示未插入U盘的片"; sleep 2; dump; grep -q "开（灰色显示）" ui.xml && say offline_toggle_on PASS || say offline_toggle_on FAIL
 tap "首页"; sleep 2; dump
 grep -q "共 4 部" ui.xml && say offline_toggle PASS || say offline_toggle FAIL
 adb shell mv /sdcard/khtest_off /sdcard/khtest
