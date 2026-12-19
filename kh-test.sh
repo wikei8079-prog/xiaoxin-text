@@ -19,6 +19,7 @@ PY
 tap(){ dump; c=$(tap_text "$1"); if [ -n "$c" ]; then adb shell input tap $c; sleep 1; return 0; fi; echo "tap miss: $1"; return 1; }
 wait_text(){ for i in $(seq 1 30); do dump; grep -q "$1" ui.xml && return 0; sleep 1; done; echo "wait miss: $1"; return 1; }
 scroll_down(){ read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' '); adb shell input swipe $((W/2)) $((H*3/4)) $((W/2)) $((H/4)) 400; sleep 2; }
+scroll_up(){ read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' '); adb shell input swipe $((W/2)) $((H/4)) $((W/2)) $((H*3/4)) 400; sleep 1; }
 
 adb install -r app.apk || { say install FAIL; exit 1; }
 say install PASS
@@ -156,21 +157,21 @@ tap "开始快速整理"
 if wait_text "1 / 1200"; then say sort_start PASS; else say sort_start FAIL; fi
 for i in 2 3 4; do
   tap "极品"; scroll_down; tap "保存，下一部"
-  wait_text "$i / 1200" || true
+  sleep 1
 done
-dump; grep -q "4 / 1200" ui.xml && say sort_progress PASS || say sort_progress FAIL
+scroll_up; scroll_up; dump; grep -q "4 / 1200" ui.xml && say sort_progress PASS || say sort_progress FAIL
 adb shell am force-stop $PKG; sleep 1
 adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1; sleep 5
 tap "喜欢"; dump
 grep -q "未分类(1197)" ui.xml && say sort_inbox_updated PASS || say sort_inbox_updated FAIL
 for i in 1 2 3 4 5 6; do dump; grep -q "极品(4)" ui.xml && break; scroll_down; done
 dump; grep -q "极品(4)" ui.xml && say sort_group_updated PASS || say sort_group_updated FAIL
-tap "开始快速整理"
-if wait_text "4 / 1200"; then say sort_resume PASS; else say sort_resume FAIL; fi
-scroll_down; tap "撤销上一步"
-if wait_text "3 / 1200"; then say sort_undo PASS; else say sort_undo FAIL; fi
-tap "极品"; scroll_down; tap "保存，下一部"
-if wait_text "4 / 1200"; then say sort_redo_save PASS; else say sort_redo_save FAIL; fi
+tap "开始快速整理"; sleep 2; scroll_up; dump
+grep -q "4 / 1200" ui.xml && say sort_resume PASS || say sort_resume FAIL
+scroll_down; tap "撤销上一步"; sleep 1; scroll_up; scroll_up; dump
+grep -q "3 / 1200" ui.xml && say sort_undo PASS || say sort_undo FAIL
+tap "极品"; scroll_down; tap "保存，下一部"; sleep 1; scroll_up; scroll_up; dump
+grep -q "4 / 1200" ui.xml && say sort_redo_save PASS || say sort_redo_save FAIL
 
 # player still opens with large library
 tap "首页"; sleep 1
