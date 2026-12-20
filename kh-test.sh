@@ -35,7 +35,7 @@ ts=[t for t in re.findall(r'text="([^"]+)"',x)]
 print("UITEXTS "+" | ".join(ts[:40]))
 PYEOF
 }
-scroll_tap(){ for i in 1 2 3 4 5; do tap "$1" && return 0; scroll_down; done; return 1; }
+scroll_tap(){ for i in 1 2 3 4 5 6 7 8; do tap "$1" && return 0; scroll_down; done; texts; return 1; }
 tap(){ dump; c=$(coords "$1"); if [ -n "$c" ]; then adb shell input tap $c; sleep 1; return 0; fi; echo "tap miss: $1"; return 1; }
 longpress(){ dump; c=$(coords "$1"); if [ -n "$c" ]; then adb shell input swipe $c $c 900; sleep 1; return 0; fi; echo "lp miss: $1"; return 1; }
 wait_text(){ for i in $(seq 1 25); do dump; grep -q "$1" ui.xml && return 0; sleep 1; done; echo "wait miss: $1"; return 1; }
@@ -124,14 +124,14 @@ adb shell input keyevent 4; sleep 1
 tap "分类"; sleep 2
 tap "体育生组X"; sleep 2; shot 08-group-page
 dump; grep -q "全部" ui.xml && say group_page PASS || say group_page FAIL
-texts; longpress "未评" || longpress "a1" || longpress "体育生组X"; sleep 2; dump; texts
+texts; longpress "a1"; sleep 2; dump; texts
 grep -q "编辑这部" ui.xml && say longpress_quickedit PASS || say longpress_quickedit FAIL
 shot 09-quickedit
 adb shell input keyevent 4; sleep 1; dump
 grep -q "体育生组X" ui.xml && say quickedit_back_realtime PASS || say quickedit_back_realtime FAIL
 
 # --- detail orient icons + player ---
-texts; tap "未评" || tap "a1"; sleep 3; dump; texts
+tap "体育生组X"; sleep 2; texts; tap "a1"; sleep 3; dump; texts
 grep -q "竖屏" ui.xml && grep -q "横屏" ui.xml && say detail_orient_icons PASS || say detail_orient_icons FAIL
 shot 10-detail
 tap "横屏"; sleep 3; dump
