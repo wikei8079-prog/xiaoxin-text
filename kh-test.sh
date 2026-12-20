@@ -236,6 +236,15 @@ grep -q "共 1 部" ui.xml && grep -q "RenamedTitleX" ui.xml && say external_ren
 adb shell am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'https://x.com/test123' -n com.wikei.khyingku/.MainActivity >/dev/null 2>&1; sleep 2; dump
 grep -q "待下载清单" ui.xml && grep -q "x.com/test123" ui.xml && say share_wishlist PASS || say share_wishlist FAIL
 for pg in 首页 分类 笔记 管理 我的; do tap "$pg"; sleep 2; adb shell screencap -p /sdcard/shot-$pg.png; adb pull /sdcard/shot-$pg.png shot-$pg.png >/dev/null 2>&1; done
+# perf: cold relaunch, cached covers + tab switching
+adb shell am force-stop $PKG; sleep 1
+START=$(date +%s)
+adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1
+if wait_text "今日推荐"; then say cold_start_cache PASS; else say cold_start_cache FAIL; fi
+THUMBS=$(adb shell run-as $PKG ls files/thumbs 2>/dev/null | wc -l)
+[ "$THUMBS" -gt 0 ] && say thumb_disk_cache PASS || say thumb_disk_cache FAIL
+for pg in 分类 笔记 管理 我的 首页 分类 管理 首页; do tap "$pg"; sleep 1; done
+dump; grep -q "今日推荐" ui.xml && say tab_switch_smooth PASS || say tab_switch_smooth FAIL
 adb logcat -d > logcat.txt
 grep -q "FATAL EXCEPTION" logcat.txt && say no_crash FAIL || say no_crash PASS
 echo "OVERALL $([ $FAIL = 0 ] && echo PASS || echo FAIL)"
