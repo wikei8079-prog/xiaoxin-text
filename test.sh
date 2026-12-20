@@ -1,9 +1,9 @@
 #!/bin/bash
 PKG=com.wikei.khyingku
 which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1)
-ffmpeg -y -f lavfi -i testsrc=duration=30:size=640x360:rate=15 -f lavfi -i sine=frequency=440:duration=30 -c:v libx264 -b:v 2000k -pix_fmt yuv420p -c:a aac -shortest sample1.mp4 >/dev/null 2>&1
-ffmpeg -y -f lavfi -i smptebars=duration=30:size=640x360:rate=15 -f lavfi -i sine=frequency=660:duration=30 -c:v libx264 -b:v 2000k -pix_fmt yuv420p -c:a aac -shortest sample2.mp4 >/dev/null 2>&1
-ffmpeg -y -f lavfi -i color=c=teal:duration=30:size=640x360:rate=15 -f lavfi -i sine=frequency=550:duration=30 -c:v libx264 -b:v 2000k -pix_fmt yuv420p -c:a aac -shortest sample3.mp4 >/dev/null 2>&1
+ffmpeg -y -f lavfi -i testsrc=duration=30:size=640x360:rate=15 -f lavfi -i sine=frequency=440:duration=30 -c:v libx264 -b:v 2000k -minrate 2000k -maxrate 2000k -bufsize 4000k -pix_fmt yuv420p -c:a aac -shortest sample1.mp4 >/dev/null 2>&1
+ffmpeg -y -f lavfi -i smptebars=duration=30:size=640x360:rate=15 -f lavfi -i sine=frequency=660:duration=30 -c:v libx264 -b:v 2000k -minrate 2000k -maxrate 2000k -bufsize 4000k -pix_fmt yuv420p -c:a aac -shortest sample2.mp4 >/dev/null 2>&1
+ffmpeg -y -f lavfi -i color=c=teal:duration=30:size=640x360:rate=15 -f lavfi -i sine=frequency=550:duration=30 -c:v libx264 -b:v 2000k -minrate 2000k -maxrate 2000k -bufsize 4000k -pix_fmt yuv420p -c:a aac -shortest sample3.mp4 >/dev/null 2>&1
 ls -lh sample*.mp4
 dump(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml ui.xml >/dev/null 2>&1; }
 taptext(){ dump; c=$(python3 - "$1" <<'PY'
@@ -49,10 +49,10 @@ taptext "管理"; sleep 1; taptext "快速重复筛选"; sleep 3; #shot shot-dup
 dump; grep -q "相似度" ui.xml && echo "RESULT dupe_similarity PASS" || echo "RESULT dupe_similarity FAIL"
 grep -q "html" ui.xml && echo "RESULT tiny_excluded FAIL" || echo "RESULT tiny_excluded PASS"
 taptext "分类"; sleep 2; #shot shot-groups
-dump; grep -q "jipin" ui.xml && echo "RESULT folder_group PASS" || echo "RESULT folder_group FAIL"
+dump; grep -o 'text="[^"]*"' ui.xml | head -40; grep -q "jipin" ui.xml && echo "RESULT folder_group PASS" || echo "RESULT folder_group FAIL"
 adb shell am force-stop $PKG; sleep 1
 adb shell am start -n $PKG/.MainActivity --es move_first_to "zhilnan" >/dev/null; sleep 5
-adb shell ls -R /sdcard/khtest
+adb shell ls -R /sdcard/khtest; adb logcat -d | grep -E "KHGROUP|KHSCAN" | tail -5
 [ "$(adb shell '[ -f "/sdcard/khtest/zhilnan/movie1.mp4" ] && echo yes' | tr -d '\r')" = yes ] && echo "RESULT group_move_file PASS" || echo "RESULT group_move_file FAIL"
 [ "$(adb shell '[ -f /sdcard/khtest/other/keep.mp4 ] && [ -f /sdcard/khtest/other/notes.txt ] && echo yes' | tr -d '\r')" = yes ] && echo "RESULT decoys_untouched PASS" || echo "RESULT decoys_untouched FAIL"
 adb shell pidof $PKG >/dev/null && echo "RESULT no_crash PASS" || echo "RESULT no_crash FAIL"
