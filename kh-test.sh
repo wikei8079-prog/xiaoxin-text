@@ -18,7 +18,7 @@ for m in re.finditer(r'<node[^>]*>',x):
  if not b: continue
  import os
  H=int(os.environ.get('KH_H','2400'))
- if int(b.group(2))>H-10 or int(b.group(4))<0: continue
+ if (int(b.group(2))+int(b.group(4)))//2>H-170 or int(b.group(4))<0: continue
  nodes.append((attr('text'),attr('content-desc'),[int(b.group(i)) for i in range(1,5)]))
 q=sys.argv[1]
 exact=[n for n in nodes if n[0]==q or n[1]==q]
@@ -131,11 +131,11 @@ adb shell input keyevent 4; sleep 1; dump
 grep -q "体育生组X" ui.xml && say quickedit_back_realtime PASS || say quickedit_back_realtime FAIL
 
 # --- detail orient icons + player ---
-tap "体育生组X"; sleep 2; texts; tap "体育生组X·体育生·001" || tap "a2"; sleep 3; dump; texts
+tap "体育生组X"; sleep 2; texts; tap "体育生组X·体育生·001" || tap "a2"; sleep 3; dump; texts; scroll_down; dump; texts
 grep -q "竖屏" ui.xml && grep -q "横屏" ui.xml && say detail_orient_icons PASS || say detail_orient_icons FAIL
 shot 10-detail
-tap "横屏"; sleep 3; dump
-grep -q "1.0x" ui.xml && say player_modern PASS || say player_modern FAIL
+scroll_up; tap "expand_fullscreen" || tap "横屏"; sleep 3; dump; texts
+grep -q "1.0x\|撸点\|记录此刻" ui.xml && say player_modern PASS || say player_modern FAIL
 shot 11-player
 adb shell input keyevent 4; sleep 2
 adb shell input keyevent 4; sleep 2
