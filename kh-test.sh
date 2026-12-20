@@ -104,6 +104,15 @@ grep -q "共 1 部" ui.xml && grep -q "RenamedTitleX" ui.xml && say search_by_ne
 adb shell am force-stop $PKG; sleep 1
 adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1; sleep 4
 
+# notes auto-record
+tap "笔记"; sleep 1; dump
+grep -q "记录一下" ui.xml && grep -q "本周记录" ui.xml && say notes_page PASS || say notes_page FAIL
+tap "● 记录一下"; sleep 1; dump
+grep -q "保存记录" ui.xml && say record_dialog PASS || say record_dialog FAIL
+tap "爽"; sleep 1
+tap "保存记录"; sleep 1; dump
+grep -q "本周记录 1 次" ui.xml && say auto_note_created PASS || say auto_note_created FAIL
+
 # quick tools hub + storage report + duplicate report
 tap "我的"; sleep 1
 for i in 1 2 3 4; do dump; grep -q "快速工具" ui.xml && break; scroll_down; done
