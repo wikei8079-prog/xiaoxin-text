@@ -7,9 +7,10 @@ coords(){ python3 - "$1" <<'PY'
 import re,sys
 x=open('ui.xml',encoding='utf-8',errors='ignore').read()
 ms=list(re.finditer(r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x))
-for m in ms:
- if m.group(1)==sys.argv[1]:
-  print((int(m.group(2))+int(m.group(4)))//2,(int(m.group(3))+int(m.group(5)))//2); sys.exit()
+exact=[m for m in ms if m.group(1)==sys.argv[1]]
+if exact:
+ m=max(exact,key=lambda m:int(m.group(3))) if sys.argv[1] in ('首页','分类','笔记','管理','我的') else exact[0]
+ print((int(m.group(2))+int(m.group(4)))//2,(int(m.group(3))+int(m.group(5)))//2); sys.exit()
 for m in ms:
  if sys.argv[1] in m.group(1):
   print((int(m.group(2))+int(m.group(4)))//2,(int(m.group(3))+int(m.group(5)))//2); break
@@ -51,6 +52,7 @@ grep -q "随机一部" ui.xml && say home_mix_rows PASS || say home_mix_rows FAI
 sleep 3
 tap "▶"; sleep 2; dump
 for i in 1 2 3; do dump; grep -q "全屏播放" ui.xml && break; scroll_down; done
+python3 -c "import re;print('DETAILTEXTS',[t for t in re.findall(r'text=\"([^\"]+)\"',open('ui.xml',encoding='utf-8',errors='ignore').read()) if t][:30])"
 grep -q "全屏播放" ui.xml && say hero_play PASS || say hero_play FAIL
 adb logcat -d | grep KHDETAIL | tail -3
 tap "⛶ 全屏播放"; sleep 2
