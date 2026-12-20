@@ -28,6 +28,7 @@ adb shell rm -rf /sdcard/khtest
 adb shell mkdir -p "/sdcard/khtest/极品" "/sdcard/khtest/直男" "/sdcard/khtest/评分_待删" "/sdcard/khtest/other"
 for i in 1 2 3 4 5 6; do adb push sample1.mp4 "/sdcard/khtest/极品/g$i.mp4" >/dev/null; done
 adb push sample2.mp4 "/sdcard/khtest/直男/b1.mp4" >/dev/null
+adb shell "printf uniquetail >> '/sdcard/khtest/直男/b1.mp4'"
 adb push sample2.mp4 "/sdcard/khtest/直男/b2.mp4" >/dev/null
 adb push sample3.mp4 "/sdcard/khtest/评分_待删/del1.mp4" >/dev/null
 adb push sample3.mp4 "/sdcard/khtest/评分_待删/del2.mp4" >/dev/null
@@ -82,6 +83,16 @@ tap "我的"; sleep 1
 for i in 1 2 3 4; do dump; grep -q "快速命名" ui.xml && break; scroll_down; done
 tap "快速命名"; sleep 1; dump
 grep -q "2 / 14" ui.xml && say rename_resume PASS || say rename_resume FAIL
+# actual-file rename: collision abort then success
+tap "给它起个标题"; sleep 1
+adb shell input text b1; sleep 1
+tap "同步修改U盘文件名：关"; sleep 1
+tap "保存，下一部"; sleep 2; dump
+grep -q "2 / 14" ui.xml && [ "$(exists '/sdcard/khtest/直男/b2.mp4')" = yes ] && say rename_collision_abort PASS || say rename_collision_abort FAIL
+tap "给它起个标题"; sleep 1
+adb shell input text x; sleep 1
+tap "保存，下一部"; sleep 2; dump
+grep -q "3 / 14" ui.xml && [ "$(exists '/sdcard/khtest/直男/b1x.mp4')" = yes ] && [ "$(exists '/sdcard/khtest/直男/b2.mp4')" = no ] && say rename_actual_file PASS || say rename_actual_file FAIL
 tap "先到这，进度已存"; sleep 1
 tap "首页"; sleep 1
 tap "搜索标题、模特、标签"; sleep 1
@@ -170,6 +181,16 @@ tap "全部组"; sleep 1; dump
 grep -q "直男(4)" ui.xml && say batch_assign_group PASS || say batch_assign_group FAIL
 [ "$(exists '/sdcard/khtest/极品/g1.mp4')" = yes ] && [ "$(exists '/sdcard/khtest/极品/g2.mp4')" = yes ] \
   && say batch_assign_files_untouched PASS || say batch_assign_files_untouched FAIL
+
+# external rename on computer, rescan reattaches metadata by fingerprint
+adb shell mv "/sdcard/khtest/直男/b1.mp4" "/sdcard/khtest/直男/b1-ext.mp4"
+adb shell am force-stop $PKG; sleep 1
+adb shell am start -n $PKG/.MainActivity --es add_path /sdcard/khtest >/dev/null
+sleep 8
+tap "搜索标题、模特、标签"; sleep 1
+adb shell input text RenamedTitleX; sleep 2; dump
+grep -q "共 1 部" ui.xml && grep -q "RenamedTitleX" ui.xml && say external_rename_reattach PASS || say external_rename_reattach FAIL
+[ "$(exists '/sdcard/khtest/直男/b1-ext.mp4')" = yes ] && [ "$(exists '/sdcard/khtest/other/keep.mp4')" = yes ] && say external_rename_decoys PASS || say external_rename_decoys FAIL
 
 adb logcat -d > logcat.txt
 grep -q "FATAL EXCEPTION" logcat.txt && say no_crash FAIL || say no_crash PASS
