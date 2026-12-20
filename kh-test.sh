@@ -6,7 +6,7 @@ dump(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdc
 coords(){ python3 - "$1" <<'PY'
 import re,sys
 x=open('ui.xml',encoding='utf-8',errors='ignore').read()
-ms=list(re.finditer(r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x))
+ms=list(re.finditer(r'(?:text|content-desc)="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x))
 exact=[m for m in ms if m.group(1)==sys.argv[1]]
 if exact:
  m=max(exact,key=lambda m:int(m.group(3))) if sys.argv[1] in ('首页','分类','笔记','管理','我的') else exact[0]
@@ -51,9 +51,9 @@ grep -q "换一部" ui.xml && say home_hero_rows PASS || say home_hero_rows FAIL
 grep -q "随机一部" ui.xml && say home_mix_rows PASS || say home_mix_rows FAIL
 sleep 3
 tap "▶"; sleep 2; dump
-grep -q "全屏播放" ui.xml && say hero_play PASS || say hero_play FAIL
+grep -q "expand_fullscreen" ui.xml && say hero_play PASS || say hero_play FAIL
 adb logcat -d | grep KHDETAIL | tail -3
-tap "全屏播放"; sleep 2
+tap "expand_fullscreen"; sleep 2
 read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' ')
 adb shell input swipe $((W/4)) $((H/2)) $((W*3/4)) $((H/2)) 600; sleep 2
 adb logcat -d | grep -q "KHGESTURE.*seek_to=" && say gesture_seek PASS || say gesture_seek FAIL
@@ -63,7 +63,7 @@ tap "🔒锁屏"; sleep 1; dump
 grep -q "解锁" ui.xml && say player_lock PASS || say player_lock FAIL
 tap "🔓解锁"; sleep 1
 adb shell input keyevent 4; sleep 2; dump
-tap "全屏播放"; sleep 2; dump
+tap "expand_fullscreen"; sleep 2; dump
 grep -q "◆" ui.xml && say point_persist PASS || say point_persist FAIL
 longpress "◆"; sleep 1; dump
 grep -q "删除这个撸点" ui.xml && say point_menu PASS || say point_menu FAIL
@@ -210,7 +210,7 @@ tap "g1"; sleep 3; dump
 grep -q "全屏播放" ui.xml && grep -q "预览帧" ui.xml && grep -q "相关推荐" ui.xml && say detail_open PASS || say detail_open FAIL
 for i in 1 2 3 4 5; do dump; grep -q "0:0" ui.xml && break; sleep 1; done
 grep -q "正在抽帧" ui.xml && say detail_frames FAIL || say detail_frames PASS
-tap "全屏播放"; sleep 2
+tap "expand_fullscreen"; sleep 2
 if wait_text "全屏"; then say detail_expand PASS; else say detail_expand FAIL; fi
 adb shell input keyevent 4; sleep 2
 adb shell input keyevent 4; sleep 2; dump
