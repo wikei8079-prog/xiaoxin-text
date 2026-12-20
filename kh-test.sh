@@ -242,7 +242,8 @@ START=$(date +%s)
 adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1
 if wait_text "今日推荐"; then say cold_start_cache PASS; else say cold_start_cache FAIL; fi
 THUMBS=$(adb shell run-as $PKG ls files/thumbs 2>/dev/null | wc -l)
-[ "$THUMBS" -gt 0 ] && say thumb_disk_cache PASS || say thumb_disk_cache FAIL
+adb logcat -d | grep -q "KHCOVER" && say cover_realtime_extract PASS || say cover_realtime_extract FAIL
+[ "$THUMBS" -eq 0 ] && say thumb_disk_cache PASS || say thumb_disk_cache FAIL
 for pg in 分类 笔记 管理 我的 首页 分类 管理 首页; do tap "$pg"; sleep 1; done
 dump; grep -q "今日推荐" ui.xml && say tab_switch_smooth PASS || say tab_switch_smooth FAIL
 adb logcat -d > logcat.txt
