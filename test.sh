@@ -18,6 +18,8 @@ PY
 shot(){ adb shell screencap -p /sdcard/$1.png; adb pull /sdcard/$1.png $1.png >/dev/null 2>&1; echo "RESULT shot_$1 done"; }
 adb install -r app.apk && echo "RESULT install PASS" || echo "RESULT install FAIL"
 adb shell pm grant $PKG android.permission.READ_MEDIA_VIDEO || true
+adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow || true
+adb shell pm grant $PKG android.permission.WRITE_EXTERNAL_STORAGE || true
 adb shell rm -rf /sdcard/khtest; adb shell mkdir -p "/sdcard/khtest/jipin/sub" "/sdcard/khtest/zhilnan" /sdcard/khtest/other
 adb push sample1.mp4 "/sdcard/khtest/jipin/movie1.mp4" >/dev/null
 adb push sample1.mp4 "/sdcard/khtest/jipin/sub/movie2.mp4" >/dev/null
