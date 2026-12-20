@@ -42,8 +42,14 @@ echo decoy | adb shell "cat > '/sdcard/khtest/评分_待删/del1.mp4.txt'"
 adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 4
 adb shell am force-stop $PKG; sleep 1
 adb shell am start -n $PKG/.MainActivity --es add_path /sdcard/khtest >/dev/null
-if wait_text "共 14 部"; then say scan PASS; else say scan FAIL; adb shell ls -R /sdcard/khtest; exit 1; fi
-sleep 4
+if wait_text "今日推荐"; then say scan PASS; else say scan FAIL; adb shell ls -R /sdcard/khtest; exit 1; fi
+sleep 4; dump
+grep -q "随机一部" ui.xml && grep -q "换一部" ui.xml && grep -q "新加入" ui.xml && say home_hero_rows PASS || say home_hero_rows FAIL
+tap "▶ 播放"; sleep 2
+if wait_text "全屏"; then say hero_play PASS; else say hero_play FAIL; fi
+adb shell input keyevent 4; sleep 2
+tap "🎲 随机一部"; sleep 1; dump
+grep -q "今日推荐" ui.xml && say random_pick PASS || say random_pick FAIL
 
 # group filter chips + preview limit
 tap "喜欢"; sleep 1; dump
@@ -107,8 +113,10 @@ tap "知道了"; sleep 1
   && [ "$(exists '/sdcard/khtest/notes.txt')" = yes ] && [ "$(exists '/sdcard/khtest/极品/g1-backup.mp4')" = yes ] \
   && say decoys_untouched_delete PASS || say decoys_untouched_delete FAIL
 
-# long-press menu + multi-select batch assign
-tap "首页"; sleep 1
+# long-press menu + multi-select batch assign (in group view)
+tap "喜欢"; sleep 1
+tap "全部组"; sleep 1
+tap "极品"; sleep 1
 longpress "g1"; sleep 1; dump
 grep -q "编辑分组/标签/评分" ui.xml && grep -q "移到回收站" ui.xml && grep -q "彻底删除文件" ui.xml \
   && grep -q "进入多选模式" ui.xml && say longpress_menu PASS || say longpress_menu FAIL
@@ -118,7 +126,7 @@ tap "g2"; sleep 1; dump
 grep -q "已选 2 部" ui.xml && say multiselect_tap PASS || say multiselect_tap FAIL
 tap "归到分组"; sleep 1
 tap "直男"; sleep 1
-tap "喜欢"; sleep 1; dump
+tap "全部组"; sleep 1; dump
 grep -q "直男(4)" ui.xml && say batch_assign_group PASS || say batch_assign_group FAIL
 [ "$(exists '/sdcard/khtest/极品/g1.mp4')" = yes ] && [ "$(exists '/sdcard/khtest/极品/g2.mp4')" = yes ] \
   && say batch_assign_files_untouched PASS || say batch_assign_files_untouched FAIL
