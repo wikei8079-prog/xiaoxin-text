@@ -52,6 +52,7 @@ sleep 3
 tap "▶"; sleep 2; dump
 for i in 1 2 3; do dump; grep -q "全屏播放" ui.xml && break; scroll_down; done
 grep -q "全屏播放" ui.xml && say hero_play PASS || say hero_play FAIL
+adb logcat -d | grep KHDETAIL | tail -3
 tap "⛶ 全屏播放"; sleep 2
 read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' ')
 adb shell input swipe $((W/4)) $((H/2)) $((W*3/4)) $((H/2)) 600; sleep 2
