@@ -46,19 +46,19 @@ say install PASS
 adb shell pm grant $PKG android.permission.READ_MEDIA_VIDEO || true
 adb shell appops set --uid $PKG MANAGE_EXTERNAL_STORAGE allow || true
 adb shell appops set $PKG android:manage_external_storage allow || true
-adb shell rm -rf /sdcard/khtest
-adb shell mkdir -p "/sdcard/khtest/体育生组" "/sdcard/khtest/奶狗组"
-adb push sample1.mp4 "/sdcard/khtest/体育生组/a1.mp4" >/dev/null
-adb push sample2.mp4 "/sdcard/khtest/体育生组/a2.mp4" >/dev/null
-adb push sample3.mp4 "/sdcard/khtest/奶狗组/b1.mp4" >/dev/null
-adb push sample1.mp4 "/sdcard/khtest/random001.mp4" >/dev/null
+adb shell rm -rf /sdcard/Android/data/com.wikei.khyingku/files/khtest
+adb shell mkdir -p "/sdcard/Android/data/com.wikei.khyingku/files/khtest/体育生组" "/sdcard/Android/data/com.wikei.khyingku/files/khtest/奶狗组"
+adb push sample1.mp4 "/sdcard/Android/data/com.wikei.khyingku/files/khtest/体育生组/a1.mp4" >/dev/null
+adb push sample2.mp4 "/sdcard/Android/data/com.wikei.khyingku/files/khtest/体育生组/a2.mp4" >/dev/null
+adb push sample3.mp4 "/sdcard/Android/data/com.wikei.khyingku/files/khtest/奶狗组/b1.mp4" >/dev/null
+adb push sample1.mp4 "/sdcard/Android/data/com.wikei.khyingku/files/khtest/random001.mp4" >/dev/null
 # exact duplicates for dupe screening (same content, different name/folder)
-adb push sample2.mp4 "/sdcard/khtest/奶狗组/a2copy.mp4" >/dev/null
+adb push sample2.mp4 "/sdcard/Android/data/com.wikei.khyingku/files/khtest/奶狗组/a2copy.mp4" >/dev/null
 
 adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 4
 adb shell am force-stop $PKG; sleep 1
-adb shell am start -n $PKG/.MainActivity --es add_path /sdcard/khtest >/dev/null
-if wait_text "今日神作"; then say scan_home PASS; else say scan_home FAIL; adb shell ls -R /sdcard/khtest; exit 1; fi
+adb shell am start -n $PKG/.MainActivity --es add_path /sdcard/Android/data/com.wikei.khyingku/files/khtest >/dev/null
+if wait_text "今日神作"; then say scan_home PASS; else say scan_home FAIL; adb shell ls -R /sdcard/Android/data/com.wikei.khyingku/files/khtest; exit 1; fi
 sleep 3; shot 01-home
 adb logcat -d | grep -q "KHREFRESH" && say high_refresh_request PASS || say high_refresh_request FAIL
 dump; grep -q "小新搜索" ui.xml && say mascot_home PASS || say mascot_home FAIL
@@ -84,16 +84,16 @@ shot 05-group-menu
 tap "重命名分组"; sleep 1
 tap "新分组名" || tap "体育生组"; sleep 1
 adb shell input keyevent 123; adb shell input text X; sleep 1
-tap "改名"; sleep 5; dump; adb shell ls -R /sdcard/khtest
+tap "改名"; sleep 5; tap "知道了" || true; dump; adb shell ls -R /sdcard/Android/data/com.wikei.khyingku/files/khtest
 grep -q "体育生组X" ui.xml && say group_rename_ui PASS || say group_rename_ui FAIL
-[ "$(exists '/sdcard/khtest/体育生组X/a1.mp4')" = yes ] && say group_rename_usb PASS || { say group_rename_usb FAIL; adb shell ls -R /sdcard/khtest; }
+[ "$(exists '/sdcard/Android/data/com.wikei.khyingku/files/khtest/体育生组X/a1.mp4')" = yes ] && say group_rename_usb PASS || { say group_rename_usb FAIL; adb shell ls -R /sdcard/Android/data/com.wikei.khyingku/files/khtest; }
 
 # --- group delete: videos back to root/未分类 ---
 scroll_down; texts; longpress "奶狗组" || { scroll_up; longpress "奶狗组"; }; sleep 1
 tap "删除分组（视频回未分类）"; sleep 1
 if wait_text "删除分组「奶狗组」"; then say group_delete_confirm PASS; else say group_delete_confirm FAIL; fi
-tap "删除分组"; sleep 5; adb shell ls -R /sdcard/khtest
-[ "$(exists '/sdcard/khtest/b1.mp4')" = yes ] && say group_delete_usb_root PASS || { say group_delete_usb_root FAIL; adb shell ls -R /sdcard/khtest; }
+tap "删除分组"; sleep 5; tap "知道了" || true; adb shell ls -R /sdcard/Android/data/com.wikei.khyingku/files/khtest
+[ "$(exists '/sdcard/Android/data/com.wikei.khyingku/files/khtest/b1.mp4')" = yes ] && say group_delete_usb_root PASS || { say group_delete_usb_root FAIL; adb shell ls -R /sdcard/Android/data/com.wikei.khyingku/files/khtest; }
 dump; grep -q "奶狗组" ui.xml && say group_delete_ui FAIL || say group_delete_ui PASS
 
 # --- move group to subgroup picker exists ---
@@ -154,8 +154,7 @@ shot 13-dupes
 adb shell input keyevent 4; sleep 1
 
 # --- telegram scaffold ---
-scroll_down; scroll_down; scroll_down
-scroll_tap "Telegram 云影库"
+tap "我的"; sleep 2; scroll_tap "Telegram 云影库"
 sleep 2; dump
 grep -q "等待 api_id" ui.xml && say tg_waiting_api PASS || say tg_waiting_api FAIL
 shot 14-telegram
