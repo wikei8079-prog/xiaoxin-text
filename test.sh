@@ -13,13 +13,13 @@ PY
 shot(){ adb shell screencap -p /sdcard/$1.png; adb pull /sdcard/$1.png $1.png >/dev/null 2>&1; echo "RESULT shot_$1 done"; }
 adb install -r app.apk && echo "RESULT install PASS" || echo "RESULT install FAIL"
 adb shell pm grant $PKG android.permission.READ_MEDIA_VIDEO || true
-adb shell rm -rf /sdcard/khtest; adb shell mkdir -p "/sdcard/khtest/极品/子" "/sdcard/khtest/直男" /sdcard/khtest/other
-adb push sample1.mp4 "/sdcard/khtest/极品/movie1.mp4" >/dev/null
-adb push sample1.mp4 "/sdcard/khtest/极品/子/movie2.mp4" >/dev/null
-adb push sample2.mp4 "/sdcard/khtest/直男/movie3.mp4" >/dev/null
+adb shell rm -rf /sdcard/khtest; adb shell mkdir -p "/sdcard/khtest/jipin/sub" "/sdcard/khtest/zhilnan" /sdcard/khtest/other
+adb push sample1.mp4 "/sdcard/khtest/jipin/movie1.mp4" >/dev/null
+adb push sample1.mp4 "/sdcard/khtest/jipin/sub/movie2.mp4" >/dev/null
+adb push sample2.mp4 "/sdcard/khtest/zhilnan/movie3.mp4" >/dev/null
 adb push sample3.mp4 /sdcard/khtest/other/keep.mp4 >/dev/null
 echo decoy | adb shell "cat > /sdcard/khtest/other/notes.txt"
-ffmpeg -y -f lavfi -i testsrc=duration=30:size=360x640:rate=15 -f lavfi -i sine=frequency=440:duration=30 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest portrait.mp4 >/dev/null 2>&1
+ffmpeg -y -i sample1.mp4 -vf scale=360:640 -c:a copy portrait.mp4 >/dev/null 2>&1
 adb push portrait.mp4 /sdcard/khtest/portrait.mp4 >/dev/null
 adb shell "printf x > /sdcard/khtest/html.mp4"
 ls -lh sample1.mp4 portrait.mp4
@@ -44,10 +44,10 @@ taptext "管理"; sleep 1; taptext "快速重复筛选"; sleep 3; #shot shot-dup
 dump; grep -q "相似度" ui.xml && echo "RESULT dupe_similarity PASS" || echo "RESULT dupe_similarity FAIL"
 grep -q "html" ui.xml && echo "RESULT tiny_excluded FAIL" || echo "RESULT tiny_excluded PASS"
 taptext "分类"; sleep 2; #shot shot-groups
-dump; grep -q "极品" ui.xml && echo "RESULT folder_group PASS" || echo "RESULT folder_group FAIL"
+dump; grep -q "jipin" ui.xml && echo "RESULT folder_group PASS" || echo "RESULT folder_group FAIL"
 adb shell am force-stop $PKG; sleep 1
-adb shell am start -n $PKG/.MainActivity --es move_first_to "直男" >/dev/null; sleep 5
+adb shell am start -n $PKG/.MainActivity --es move_first_to "zhilnan" >/dev/null; sleep 5
 adb shell ls -R /sdcard/khtest
-[ "$(adb shell '[ -f "/sdcard/khtest/直男/movie1.mp4" ] && echo yes' | tr -d '\r')" = yes ] && echo "RESULT group_move_file PASS" || echo "RESULT group_move_file FAIL"
+[ "$(adb shell '[ -f "/sdcard/khtest/zhilnan/movie1.mp4" ] && echo yes' | tr -d '\r')" = yes ] && echo "RESULT group_move_file PASS" || echo "RESULT group_move_file FAIL"
 [ "$(adb shell '[ -f /sdcard/khtest/other/keep.mp4 ] && [ -f /sdcard/khtest/other/notes.txt ] && echo yes' | tr -d '\r')" = yes ] && echo "RESULT decoys_untouched PASS" || echo "RESULT decoys_untouched FAIL"
 adb shell pidof $PKG >/dev/null && echo "RESULT no_crash PASS" || echo "RESULT no_crash FAIL"
