@@ -13,10 +13,19 @@ PY
 shot(){ adb shell screencap -p /sdcard/$1.png; adb pull /sdcard/$1.png $1.png >/dev/null 2>&1; echo "RESULT shot_$1 done"; }
 adb install -r app.apk && echo "RESULT install PASS" || echo "RESULT install FAIL"
 adb shell pm grant $PKG android.permission.READ_MEDIA_VIDEO || true
-adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 5
+adb shell rm -rf /sdcard/khtest; adb shell mkdir -p /sdcard/khtest
+for i in 1 2 3 4; do adb push sample1.mp4 /sdcard/khtest/movie$i.mp4 >/dev/null; done
+adb shell am start -n $PKG/.MainActivity --es add_path /sdcard/khtest >/dev/null; sleep 6
+adb shell am force-stop $PKG; sleep 1
+adb shell am start -n $PKG/.MainActivity --ez seed_demo true >/dev/null; sleep 5
 dump; grep -q "小新搜索" ui.xml && echo "RESULT mascot PASS" || echo "RESULT mascot FAIL"
 shot shot-home
 taptext "我的"; shot shot-me
-taptext "笔记"; taptext "● 记录此刻"; sleep 1; shot shot-record
-dump; grep -q "记录此刻" ui.xml && echo "RESULT record_sheet PASS" || echo "RESULT record_sheet FAIL"
+taptext "笔记"; shot shot-notes
+dump; grep -q "回忆" ui.xml && echo "RESULT memory_card PASS" || echo "RESULT memory_card FAIL"
+grep -q "最近观看" ui.xml && echo "RESULT recent_removed FAIL" || echo "RESULT recent_removed PASS"
+taptext "● 记录此刻"; sleep 1; shot shot-record
+dump; grep -q "今天看过的" ui.xml && echo "RESULT today_list PASS" || echo "RESULT today_list FAIL"
+grep -q "出来这部" ui.xml && echo "RESULT finish_select PASS" || echo "RESULT finish_select FAIL"
+grep -q "今日最喜欢" ui.xml && echo "RESULT fav_select PASS" || echo "RESULT fav_select FAIL"
 adb shell pidof $PKG >/dev/null && echo "RESULT no_crash PASS" || echo "RESULT no_crash FAIL"
