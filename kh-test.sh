@@ -50,9 +50,8 @@ grep -q "换一部" ui.xml && say home_hero_rows PASS || say home_hero_rows FAIL
 grep -q "随机一部" ui.xml && say home_mix_rows PASS || say home_mix_rows FAIL
 sleep 3
 tap "▶"; sleep 2; dump
-grep -q "全屏播放" ui.xml || { tap "▶ 播放"; sleep 2; dump; }
+for i in 1 2 3; do dump; grep -q "全屏播放" ui.xml && break; scroll_down; done
 grep -q "全屏播放" ui.xml && say hero_play PASS || say hero_play FAIL
-adb logcat -d | grep -A15 "FATAL EXCEPTION" | head -20
 tap "⛶ 全屏播放"; sleep 2
 read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' ')
 adb shell input swipe $((W/4)) $((H/2)) $((W*3/4)) $((H/2)) 600; sleep 2
@@ -63,6 +62,7 @@ tap "🔒锁屏"; sleep 1; dump
 grep -q "解锁" ui.xml && say player_lock PASS || say player_lock FAIL
 tap "🔓解锁"; sleep 1
 adb shell input keyevent 4; sleep 2
+for i in 1 2 3; do dump; grep -q "全屏播放" ui.xml && break; scroll_down; done
 tap "⛶ 全屏播放"; sleep 2; dump
 grep -q "◆" ui.xml && say point_persist PASS || say point_persist FAIL
 longpress "◆"; sleep 1; dump
