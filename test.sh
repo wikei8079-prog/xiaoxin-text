@@ -31,19 +31,16 @@ ls -lh sample1.mp4 portrait.mp4
 adb shell am start -n $PKG/.MainActivity --es add_path /sdcard/khtest >/dev/null; sleep 6
 adb shell am force-stop $PKG; sleep 1
 adb shell am start -n $PKG/.MainActivity --ez seed_demo true >/dev/null; sleep 5
-sleep 12
+sleep 8
 dump; grep -q "小新搜索" ui.xml && echo "RESULT mascot PASS" || echo "RESULT mascot FAIL"
-taptext "分类"; sleep 2
-dump; grep -q "jipin" ui.xml && echo "RESULT folder_group PASS" || echo "RESULT folder_group FAIL"
-taptext "管理"; sleep 1; taptext "快速重复筛选"; sleep 3
-dump; grep -q "相似度" ui.xml && echo "RESULT dupe_similarity PASS" || echo "RESULT dupe_similarity FAIL"
-grep -q "html" ui.xml && echo "RESULT tiny_excluded FAIL" || echo "RESULT tiny_excluded PASS"
 adb shell ls -R /sdcard/khtest
 adb shell am force-stop $PKG; sleep 1
 adb shell am start -n $PKG/.MainActivity --es move_first_to "zhilnan" >/dev/null; sleep 5
-adb shell ls -R /sdcard/khtest; adb logcat -d | grep -E "KHGROUPMOVE" | tail -3
+adb shell ls -R /sdcard/khtest; adb logcat -d | grep KHGROUPMOVE | tail -3
 [ "$(adb shell '[ -f "/sdcard/khtest/zhilnan/movie1.mp4" ] && echo yes' | tr -d '\r')" = yes ] && echo "RESULT group_move_file PASS" || echo "RESULT group_move_file FAIL"
 [ "$(adb shell '[ -f /sdcard/khtest/other/keep.mp4 ] && [ -f /sdcard/khtest/other/notes.txt ] && echo yes' | tr -d '\r')" = yes ] && echo "RESULT decoys_untouched PASS" || echo "RESULT decoys_untouched FAIL"
+taptext "分类"; sleep 2
+dump; grep -q "jipin" ui.xml && echo "RESULT folder_group PASS" || echo "RESULT folder_group FAIL"
 taptext "笔记"; sleep 1
 dump; grep -q "回忆" ui.xml && echo "RESULT memory_card PASS" || echo "RESULT memory_card FAIL"
 grep -q "最近观看" ui.xml && echo "RESULT recent_removed FAIL" || echo "RESULT recent_removed PASS"
@@ -52,4 +49,7 @@ dump; grep -q "今天看过的" ui.xml && echo "RESULT today_list PASS" || echo 
 grep -q "出来这部" ui.xml && echo "RESULT finish_select PASS" || echo "RESULT finish_select FAIL"
 grep -q "今日最喜欢" ui.xml && echo "RESULT fav_select PASS" || echo "RESULT fav_select FAIL"
 adb shell input keyevent 4; sleep 1
+taptext "管理"; sleep 1; taptext "快速重复筛选"; sleep 3
+dump; grep -q "相似度" ui.xml && echo "RESULT dupe_similarity PASS" || echo "RESULT dupe_similarity FAIL"
+grep -q "html" ui.xml && echo "RESULT tiny_excluded FAIL" || echo "RESULT tiny_excluded PASS"
 adb shell pidof $PKG >/dev/null && echo "RESULT no_crash PASS" || echo "RESULT no_crash FAIL"
