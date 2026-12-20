@@ -51,6 +51,18 @@ if wait_text "全屏"; then say hero_play PASS; else say hero_play FAIL; fi
 read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' ')
 adb shell input swipe $((W/4)) $((H/2)) $((W*3/4)) $((H/2)) 600; sleep 2
 adb logcat -d | grep -q "KHGESTURE.*seek_to=" && say gesture_seek PASS || say gesture_seek FAIL
+tap "＋撸点"; sleep 1; dump
+grep -q "◆" ui.xml && say point_add PASS || say point_add FAIL
+tap "🔒锁屏"; sleep 1; dump
+grep -q "解锁" ui.xml && say player_lock PASS || say player_lock FAIL
+tap "🔓解锁"; sleep 1
+adb shell input keyevent 4; sleep 2
+tap "▶ 播放"; sleep 2; dump
+grep -q "◆" ui.xml && say point_persist PASS || say point_persist FAIL
+longpress "◆"; sleep 1; dump
+grep -q "删除这个撸点" ui.xml && say point_menu PASS || say point_menu FAIL
+tap "删除这个撸点"; sleep 1; dump
+grep -q "暂无撸点" ui.xml && say point_delete PASS || say point_delete FAIL
 adb shell input keyevent 4; sleep 2
 tap "🎲 随机一部"; sleep 1; dump
 grep -q "今日推荐" ui.xml && say random_pick PASS || say random_pick FAIL
