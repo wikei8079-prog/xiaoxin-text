@@ -51,6 +51,7 @@ scroll_down; scroll_down; dump
 grep -q "极品专区" ui.xml || grep -q "神作精选" ui.xml && say home_mix_rows PASS || say home_mix_rows FAIL
 adb shell input swipe 540 400 540 1800 400; sleep 1
 adb shell input swipe 540 400 540 1800 400; sleep 1; dump
+for i in 1 2 3; do dump; grep -q "▶ 播放" ui.xml && break; scroll_down; done
 tap "▶ 播放"; sleep 2; dump
 grep -q "全屏播放" ui.xml && say hero_play PASS || say hero_play FAIL
 tap "⛶ 全屏播放"; sleep 2
@@ -107,7 +108,9 @@ adb shell am force-stop $PKG; sleep 1
 adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1; sleep 4
 
 tap "我的"; sleep 2; dump
-grep -q "小新照片" ui.xml && grep -q "存储体检" ui.xml && say me_orbs PASS || say me_orbs FAIL
+grep -q "小新照片" ui.xml && say me_orbs PASS || say me_orbs FAIL
+scroll_down; dump
+grep -q "存储体检" ui.xml && say me_panel PASS || say me_panel FAIL
 adb shell screencap -p /sdcard/me.png; adb pull /sdcard/me.png me.png >/dev/null 2>&1
 # notes auto-record
 tap "笔记"; sleep 1; dump
