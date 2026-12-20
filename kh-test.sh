@@ -18,7 +18,7 @@ for m in re.finditer(r'<node[^>]*>',x):
  if not b: continue
  import os
  H=int(os.environ.get('KH_H','2400'))
- if int(b.group(2))>H-40 or int(b.group(4))<0: continue
+ if int(b.group(2))>H-10 or int(b.group(4))<0: continue
  nodes.append((attr('text'),attr('content-desc'),[int(b.group(i)) for i in range(1,5)]))
 q=sys.argv[1]
 exact=[n for n in nodes if n[0]==q or n[1]==q]
@@ -131,7 +131,7 @@ adb shell input keyevent 4; sleep 1; dump
 grep -q "体育生组X" ui.xml && say quickedit_back_realtime PASS || say quickedit_back_realtime FAIL
 
 # --- detail orient icons + player ---
-tap "体育生组X"; sleep 2; texts; tap "a1"; sleep 3; dump; texts
+tap "体育生组X"; sleep 2; texts; tap "体育生组X·体育生·001" || tap "a2"; sleep 3; dump; texts
 grep -q "竖屏" ui.xml && grep -q "横屏" ui.xml && say detail_orient_icons PASS || say detail_orient_icons FAIL
 shot 10-detail
 tap "横屏"; sleep 3; dump
@@ -159,7 +159,7 @@ shot 13-dupes
 adb shell input keyevent 4; sleep 1
 
 # --- telegram scaffold ---
-tap "我的"; sleep 2; scroll_tap "Telegram 云影库"
+tap "我的"; sleep 2; scroll_tap "Telegram 云影库" || tap "私密频道"
 sleep 2; dump
 grep -q "等待 api_id" ui.xml && say tg_waiting_api PASS || say tg_waiting_api FAIL
 shot 14-telegram
