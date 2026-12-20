@@ -45,11 +45,39 @@ adb shell am start -n $PKG/.MainActivity --es add_path /sdcard/khtest >/dev/null
 if wait_text "今日推荐"; then say scan PASS; else say scan FAIL; adb shell ls -R /sdcard/khtest; exit 1; fi
 sleep 4; dump
 grep -q "随机一部" ui.xml && grep -q "换一部" ui.xml && grep -q "新加入" ui.xml && say home_hero_rows PASS || say home_hero_rows FAIL
+grep -q "小新搜索" ui.xml && say mascot_present PASS || say mascot_present FAIL
 tap "▶ 播放"; sleep 2
 if wait_text "全屏"; then say hero_play PASS; else say hero_play FAIL; fi
+read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' ')
+adb shell input swipe $((W/4)) $((H/2)) $((W*3/4)) $((H/2)) 600; sleep 2
+adb logcat -d | grep -q "KHGESTURE.*seek_to=" && say gesture_seek PASS || say gesture_seek FAIL
 adb shell input keyevent 4; sleep 2
 tap "🎲 随机一部"; sleep 1; dump
 grep -q "今日推荐" ui.xml && say random_pick PASS || say random_pick FAIL
+
+# quick rename + resume + search by new title (file name must stay)
+tap "我的"; sleep 1
+for i in 1 2 3 4; do dump; grep -q "快速命名" ui.xml && break; scroll_down; done
+tap "快速命名"; sleep 1
+if wait_text "1 / 14"; then say rename_open PASS; else say rename_open FAIL; fi
+tap "给它起个标题"; sleep 1
+adb shell input text RenamedTitleX; sleep 1
+tap "保存，下一部"; sleep 1; dump
+grep -q "2 / 14" ui.xml && say rename_save_next PASS || say rename_save_next FAIL
+adb shell am force-stop $PKG; sleep 1
+adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1; sleep 4
+tap "我的"; sleep 1
+for i in 1 2 3 4; do dump; grep -q "快速命名" ui.xml && break; scroll_down; done
+tap "快速命名"; sleep 1; dump
+grep -q "2 / 14" ui.xml && say rename_resume PASS || say rename_resume FAIL
+tap "先到这，进度已存"; sleep 1
+tap "首页"; sleep 1
+tap "搜索标题、模特、标签"; sleep 1
+adb shell input text RenamedTitleX; sleep 2; dump
+grep -q "共 1 部" ui.xml && grep -q "RenamedTitleX" ui.xml && say search_by_new_title PASS || say search_by_new_title FAIL
+[ "$(exists '/sdcard/khtest/直男/b1.mp4')" = yes ] && say rename_file_untouched PASS || say rename_file_untouched FAIL
+adb shell am force-stop $PKG; sleep 1
+adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1; sleep 4
 
 # group filter chips + preview limit
 tap "喜欢"; sleep 1; dump
