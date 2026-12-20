@@ -51,8 +51,6 @@ grep -q "换一部" ui.xml && say home_hero_rows PASS || say home_hero_rows FAIL
 grep -q "随机一部" ui.xml && say home_mix_rows PASS || say home_mix_rows FAIL
 sleep 3
 tap "▶"; sleep 2; dump
-for i in 1 2 3; do dump; grep -q "全屏播放" ui.xml && break; scroll_down; done
-python3 -c "import re;print('DETAILTEXTS',[t for t in re.findall(r'text=\"([^\"]+)\"',open('ui.xml',encoding='utf-8',errors='ignore').read()) if t][:30])"
 grep -q "全屏播放" ui.xml && say hero_play PASS || say hero_play FAIL
 adb logcat -d | grep KHDETAIL | tail -3
 tap "⛶ 全屏播放"; sleep 2
@@ -64,8 +62,7 @@ grep -q "◆" ui.xml && say point_add PASS || say point_add FAIL
 tap "🔒锁屏"; sleep 1; dump
 grep -q "解锁" ui.xml && say player_lock PASS || say player_lock FAIL
 tap "🔓解锁"; sleep 1
-adb shell input keyevent 4; sleep 2
-for i in 1 2 3; do dump; grep -q "全屏播放" ui.xml && break; scroll_down; done
+adb shell input keyevent 4; sleep 2; dump
 tap "⛶ 全屏播放"; sleep 2; dump
 grep -q "◆" ui.xml && say point_persist PASS || say point_persist FAIL
 longpress "◆"; sleep 1; dump
