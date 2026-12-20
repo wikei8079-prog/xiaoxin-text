@@ -104,6 +104,9 @@ grep -q "共 1 部" ui.xml && grep -q "RenamedTitleX" ui.xml && say search_by_ne
 adb shell am force-stop $PKG; sleep 1
 adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1; sleep 4
 
+tap "我的"; sleep 2; dump
+grep -q "小新照片" ui.xml && grep -q "存储体检" ui.xml && say me_orbs PASS || say me_orbs FAIL
+adb shell screencap -p /sdcard/me.png; adb pull /sdcard/me.png me.png >/dev/null 2>&1
 # notes auto-record
 tap "笔记"; sleep 1; dump
 grep -q "记录一下" ui.xml && grep -q "本周记录" ui.xml && say notes_page PASS || say notes_page FAIL
