@@ -6,19 +6,33 @@ FAIL=0
 say(){ echo "RESULT $1 $2"; [ "$2" = PASS ] || FAIL=1; }
 shot(){ adb shell screencap -p /sdcard/$1.png; adb pull /sdcard/$1.png $1.png >/dev/null 2>&1; }
 dump(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml ui.xml >/dev/null 2>&1; }
-coords(){ python3 - "$1" <<'PY'
+coords(){ python3 - "$1" <<'PYEOF'
 import re,sys
 x=open('ui.xml',encoding='utf-8',errors='ignore').read()
-ms=list(re.finditer(r'(?:text|content-desc)="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x))
-exact=[m for m in ms if m.group(1)==sys.argv[1]]
-if exact:
- m=max(exact,key=lambda m:int(m.group(3))) if sys.argv[1] in ('首页','分类','笔记','我的') else exact[0]
- print((int(m.group(2))+int(m.group(4)))//2,(int(m.group(3))+int(m.group(5)))//2); sys.exit()
-for m in ms:
- if sys.argv[1] in m.group(1):
-  print((int(m.group(2))+int(m.group(4)))//2,(int(m.group(3))+int(m.group(5)))//2); break
-PY
+nodes=[]
+for m in re.finditer(r'<node[^>]*>',x):
+ tag=m.group(0)
+ def attr(n):
+  mm=re.search(n+r'="([^"]*)"',tag); return mm.group(1) if mm else ""
+ b=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',tag)
+ if not b: continue
+ nodes.append((attr('text'),attr('content-desc'),[int(b.group(i)) for i in range(1,5)]))
+q=sys.argv[1]
+exact=[n for n in nodes if n[0]==q or n[1]==q]
+pool=exact or [n for n in nodes if q in n[0] or q in n[1]]
+if pool:
+ n=max(pool,key=lambda n:n[2][1]) if q in ('首页','分类','笔记','我的') else pool[0]
+ print((n[2][0]+n[2][2])//2,(n[2][1]+n[2][3])//2)
+PYEOF
 }
+texts(){ dump; python3 - <<'PYEOF'
+import re
+x=open('ui.xml',encoding='utf-8',errors='ignore').read()
+ts=[t for t in re.findall(r'text="([^"]+)"',x)]
+print("UITEXTS "+" | ".join(ts[:40]))
+PYEOF
+}
+scroll_tap(){ for i in 1 2 3 4 5; do tap "$1" && return 0; scroll_down; done; return 1; }
 tap(){ dump; c=$(coords "$1"); if [ -n "$c" ]; then adb shell input tap $c; sleep 1; return 0; fi; echo "tap miss: $1"; return 1; }
 longpress(){ dump; c=$(coords "$1"); if [ -n "$c" ]; then adb shell input swipe $c $c 900; sleep 1; return 0; fi; echo "lp miss: $1"; return 1; }
 wait_text(){ for i in $(seq 1 25); do dump; grep -q "$1" ui.xml && return 0; sleep 1; done; echo "wait miss: $1"; return 1; }
@@ -30,6 +44,8 @@ T0=$(date +%s)
 adb install -r app.apk || { say install FAIL; exit 1; }
 say install PASS
 adb shell pm grant $PKG android.permission.READ_MEDIA_VIDEO || true
+adb shell appops set --uid $PKG MANAGE_EXTERNAL_STORAGE allow || true
+adb shell appops set $PKG android:manage_external_storage allow || true
 adb shell rm -rf /sdcard/khtest
 adb shell mkdir -p "/sdcard/khtest/体育生组" "/sdcard/khtest/奶狗组"
 adb push sample1.mp4 "/sdcard/khtest/体育生组/a1.mp4" >/dev/null
@@ -68,20 +84,20 @@ shot 05-group-menu
 tap "重命名分组"; sleep 1
 tap "新分组名" || tap "体育生组"; sleep 1
 adb shell input keyevent 123; adb shell input text X; sleep 1
-tap "改名"; sleep 3; dump
+tap "改名"; sleep 5; dump; adb shell ls -R /sdcard/khtest
 grep -q "体育生组X" ui.xml && say group_rename_ui PASS || say group_rename_ui FAIL
 [ "$(exists '/sdcard/khtest/体育生组X/a1.mp4')" = yes ] && say group_rename_usb PASS || { say group_rename_usb FAIL; adb shell ls -R /sdcard/khtest; }
 
 # --- group delete: videos back to root/未分类 ---
-longpress "奶狗组"; sleep 1
+scroll_down; texts; longpress "奶狗组" || { scroll_up; longpress "奶狗组"; }; sleep 1
 tap "删除分组（视频回未分类）"; sleep 1
 if wait_text "删除分组「奶狗组」"; then say group_delete_confirm PASS; else say group_delete_confirm FAIL; fi
-tap "删除分组"; sleep 3
+tap "删除分组"; sleep 5; adb shell ls -R /sdcard/khtest
 [ "$(exists '/sdcard/khtest/b1.mp4')" = yes ] && say group_delete_usb_root PASS || { say group_delete_usb_root FAIL; adb shell ls -R /sdcard/khtest; }
 dump; grep -q "奶狗组" ui.xml && say group_delete_ui FAIL || say group_delete_ui PASS
 
 # --- move group to subgroup picker exists ---
-longpress "体育生组X"; sleep 1
+scroll_up; longpress "体育生组X" || { scroll_down; longpress "体育生组X"; }; sleep 1
 tap "移到其他分组下（变子分组）"; sleep 1; dump
 grep -q "移到哪里" ui.xml && say group_move_picker PASS || say group_move_picker FAIL
 adb shell input keyevent 4; sleep 1
@@ -103,14 +119,14 @@ adb shell input keyevent 4; sleep 1
 tap "分类"; sleep 2
 tap "体育生组X"; sleep 2; shot 08-group-page
 dump; grep -q "全部" ui.xml && say group_page PASS || say group_page FAIL
-longpress "a1" || longpress "a2"; sleep 2; dump
+texts; longpress "未评" || longpress "a1" || longpress "体育生组X"; sleep 2; dump; texts
 grep -q "编辑这部" ui.xml && say longpress_quickedit PASS || say longpress_quickedit FAIL
 shot 09-quickedit
 adb shell input keyevent 4; sleep 1; dump
 grep -q "体育生组X" ui.xml && say quickedit_back_realtime PASS || say quickedit_back_realtime FAIL
 
 # --- detail orient icons + player ---
-tap "a1" || tap "a2"; sleep 3; dump
+texts; tap "未评" || tap "a1"; sleep 3; dump; texts
 grep -q "竖屏" ui.xml && grep -q "横屏" ui.xml && say detail_orient_icons PASS || say detail_orient_icons FAIL
 shot 10-detail
 tap "横屏"; sleep 3; dump
@@ -121,7 +137,7 @@ adb shell input keyevent 4; sleep 2
 
 # --- history 3-day foldable ---
 tap "我的"; sleep 2
-tap "历史记录"; sleep 2; dump
+scroll_tap "历史记录"; sleep 2; dump; texts
 grep -q "今天" ui.xml && grep -q "昨天" ui.xml && grep -q "前天" ui.xml && say history_3day PASS || say history_3day FAIL
 shot 12-history
 tap "今天"; sleep 1; dump
@@ -131,7 +147,7 @@ adb shell input keyevent 4; sleep 1
 
 # --- dupes page fast ---
 scroll_down
-tap "重复片清理" || { scroll_down; tap "重复片清理"; }
+scroll_tap "重复片清理"
 sleep 3; dump
 grep -q "重复筛选" ui.xml && say dupes_page PASS || say dupes_page FAIL
 shot 13-dupes
@@ -139,12 +155,12 @@ adb shell input keyevent 4; sleep 1
 
 # --- telegram scaffold ---
 scroll_down; scroll_down; scroll_down
-tap "Telegram 云影库" || { scroll_down; tap "Telegram 云影库"; }
+scroll_tap "Telegram 云影库"
 sleep 2; dump
 grep -q "等待 api_id" ui.xml && say tg_waiting_api PASS || say tg_waiting_api FAIL
 shot 14-telegram
 scroll_down; scroll_down; scroll_down; dump
-tap "生成队列" || { scroll_down; tap "生成队列"; }
+scroll_tap "生成队列"
 sleep 2; dump
 grep -q "上传队列" ui.xml && say tg_queue PASS || say tg_queue FAIL
 tap "暂停"; sleep 1; dump
