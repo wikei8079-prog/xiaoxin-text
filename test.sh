@@ -1,9 +1,9 @@
 #!/bin/bash
 PKG=com.wikei.khyingku
 which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1)
-ffmpeg -y -f lavfi -i testsrc=duration=30:size=640x360:rate=15 -f lavfi -i sine=frequency=440:duration=30 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest sample1.mp4 >/dev/null 2>&1
-ffmpeg -y -f lavfi -i smptebars=duration=30:size=640x360:rate=15 -f lavfi -i sine=frequency=660:duration=30 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest sample2.mp4 >/dev/null 2>&1
-ffmpeg -y -f lavfi -i color=c=teal:duration=30:size=640x360:rate=15 -f lavfi -i sine=frequency=550:duration=30 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest sample3.mp4 >/dev/null 2>&1
+ffmpeg -y -f lavfi -i testsrc=duration=30:size=640x360:rate=15 -f lavfi -i sine=frequency=440:duration=30 -c:v libx264 -b:v 2000k -pix_fmt yuv420p -c:a aac -shortest sample1.mp4 >/dev/null 2>&1
+ffmpeg -y -f lavfi -i smptebars=duration=30:size=640x360:rate=15 -f lavfi -i sine=frequency=660:duration=30 -c:v libx264 -b:v 2000k -pix_fmt yuv420p -c:a aac -shortest sample2.mp4 >/dev/null 2>&1
+ffmpeg -y -f lavfi -i color=c=teal:duration=30:size=640x360:rate=15 -f lavfi -i sine=frequency=550:duration=30 -c:v libx264 -b:v 2000k -pix_fmt yuv420p -c:a aac -shortest sample3.mp4 >/dev/null 2>&1
 ls -lh sample*.mp4
 dump(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml ui.xml >/dev/null 2>&1; }
 taptext(){ dump; c=$(python3 - "$1" <<'PY'
