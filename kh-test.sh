@@ -229,6 +229,8 @@ adb shell input text RenamedTitleX; sleep 2; dump
 grep -q "共 1 部" ui.xml && grep -q "RenamedTitleX" ui.xml && say external_rename_reattach PASS || say external_rename_reattach FAIL
 [ "$(exists '/sdcard/khtest/直男/b1-ext.mp4')" = yes ] && [ "$(exists '/sdcard/khtest/other/keep.mp4')" = yes ] && say external_rename_decoys PASS || say external_rename_decoys FAIL
 
+adb shell am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'https://x.com/test123' -n com.wikei.khyingku/.MainActivity >/dev/null 2>&1; sleep 2; dump
+grep -q "待下载清单" ui.xml && grep -q "x.com/test123" ui.xml && say share_wishlist PASS || say share_wishlist FAIL
 for pg in 首页 分类 笔记 管理 我的; do tap "$pg"; sleep 2; adb shell screencap -p /sdcard/shot-$pg.png; adb pull /sdcard/shot-$pg.png shot-$pg.png >/dev/null 2>&1; done
 adb logcat -d > logcat.txt
 grep -q "FATAL EXCEPTION" logcat.txt && say no_crash FAIL || say no_crash PASS
