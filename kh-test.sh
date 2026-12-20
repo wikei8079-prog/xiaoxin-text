@@ -48,7 +48,9 @@ sleep 4; dump
 grep -q "小新搜索" ui.xml && say mascot_present PASS || say mascot_present FAIL
 grep -q "换一部" ui.xml && say home_hero_rows PASS || say home_hero_rows FAIL
 grep -q "随机一部" ui.xml && say home_mix_rows PASS || say home_mix_rows FAIL
-sleep 3
+sleep 3; dump
+python3 -c "import re;x=open('ui.xml',encoding='utf-8',errors='ignore').read();print('BOUNDS',[m.groups() for m in re.finditer(r'text=\"([^\"]*(?:播放|换一部|随机)[^\"]*)\"[^>]*bounds=\"([^\"]+)\"',x)])"
+adb shell wm size
 tap "▶ 播放"; sleep 2; dump
 grep -q "全屏播放" ui.xml || { tap "▶ 播放"; sleep 2; dump; }
 grep -q "全屏播放" ui.xml && say hero_play PASS || say hero_play FAIL
