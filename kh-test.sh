@@ -47,11 +47,7 @@ if wait_text "今日推荐"; then say scan PASS; else say scan FAIL; adb shell l
 sleep 4; dump
 grep -q "小新搜索" ui.xml && say mascot_present PASS || say mascot_present FAIL
 grep -q "换一部" ui.xml && say home_hero_rows PASS || say home_hero_rows FAIL
-scroll_down; scroll_down; dump
-grep -q "极品专区" ui.xml || grep -q "神作精选" ui.xml && say home_mix_rows PASS || say home_mix_rows FAIL
-adb shell input swipe 540 400 540 1800 400; sleep 1
-adb shell input swipe 540 400 540 1800 400; sleep 1; dump
-for i in 1 2 3; do dump; grep -q "▶ 播放" ui.xml && break; scroll_down; done
+grep -q "随机一部" ui.xml && say home_mix_rows PASS || say home_mix_rows FAIL
 tap "▶ 播放"; sleep 2; dump
 grep -q "全屏播放" ui.xml && say hero_play PASS || say hero_play FAIL
 tap "⛶ 全屏播放"; sleep 2
@@ -138,7 +134,7 @@ adb shell input keyevent 4; sleep 1
 tap "管理"; sleep 1
 
 # group filter chips + preview limit
-for i in 1 2 3 4; do dump; grep -q "全部组" ui.xml && break; scroll_down; done
+for i in 1 2 3 4 5 6 7 8; do dump; grep -q "全部组" ui.xml && break; scroll_down; done
 grep -q "全部组" ui.xml && grep -q "极品" ui.xml && say group_chips PASS || say group_chips FAIL
 grep -q 'text="g6"' ui.xml && say group_preview_limit FAIL || say group_preview_limit PASS
 tap "极品"; sleep 1; dump
@@ -163,9 +159,9 @@ grep -q "共 1 部" ui.xml && say custom_tag_filter PASS || say custom_tag_filte
 tap "全部"; sleep 1
 
 # cleanup page: both actions, move to recycle, decoys untouched
-tap "我的"; sleep 1
-for i in 1 2 3 4; do dump; grep -q "清理待删" ui.xml && break; scroll_down; done
-tap "清理待删"; sleep 1; dump
+tap "管理"; sleep 1
+for i in 1 2 3 4 5 6; do dump; grep -q "快速删除待删" ui.xml && break; scroll_down; done
+tap "快速删除待删"; sleep 1; dump
 grep -q "移到回收站（可恢复）" ui.xml && grep -q "彻底删除（不可恢复）" ui.xml && say cleanup_two_actions PASS || say cleanup_two_actions FAIL
 tap "移到回收站（可恢复）"; sleep 1; dump
 grep -q "del1.mp4" ui.xml && grep -q "del2.mp4" ui.xml && say confirm_lists_names PASS || say confirm_lists_names FAIL
@@ -201,8 +197,11 @@ tap "知道了"; sleep 1
 
 # long-press menu + multi-select batch assign (in group view)
 tap "管理"; sleep 1
+for i in 1 2 3 4 5 6 7 8; do dump; grep -q "全部组" ui.xml && break; scroll_down; done
 tap "全部组"; sleep 1
+for i in 1 2 3 4 5 6 7 8; do dump; grep -q 'text="极品"' ui.xml && break; scroll_down; done
 tap "极品"; sleep 1
+for i in 1 2 3 4; do dump; grep -q 'text="g1"' ui.xml && break; scroll_down; done
 tap "g1"; sleep 3; dump
 grep -q "全屏播放" ui.xml && grep -q "预览帧" ui.xml && grep -q "相关推荐" ui.xml && say detail_open PASS || say detail_open FAIL
 for i in 1 2 3 4 5; do dump; grep -q "0:0" ui.xml && break; sleep 1; done
