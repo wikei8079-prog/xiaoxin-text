@@ -52,6 +52,7 @@ sleep 3
 tap "▶ 播放"; sleep 2; dump
 grep -q "全屏播放" ui.xml || { tap "▶ 播放"; sleep 2; dump; }
 grep -q "全屏播放" ui.xml && say hero_play PASS || say hero_play FAIL
+adb logcat -d | grep -A15 "FATAL EXCEPTION" | head -20
 tap "⛶ 全屏播放"; sleep 2
 read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' ')
 adb shell input swipe $((W/4)) $((H/2)) $((W*3/4)) $((H/2)) 600; sleep 2
