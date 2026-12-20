@@ -109,12 +109,13 @@ grep -q "小新照片" ui.xml && grep -q "存储体检" ui.xml && say me_orbs PA
 adb shell screencap -p /sdcard/me.png; adb pull /sdcard/me.png me.png >/dev/null 2>&1
 # notes auto-record
 tap "笔记"; sleep 1; dump
-grep -q "记录一下" ui.xml && grep -q "本周记录" ui.xml && say notes_page PASS || say notes_page FAIL
-tap "● 记录一下"; sleep 1; dump
-grep -q "保存记录" ui.xml && say record_dialog PASS || say record_dialog FAIL
+grep -q "记录此刻" ui.xml && grep -q "本周记录" ui.xml && say notes_page PASS || say notes_page FAIL
+tap "● 记录此刻"; sleep 1; dump
+grep -q "已保存" ui.xml && say record_instant PASS || say record_instant FAIL
 tap "爽"; sleep 1
-tap "保存记录"; sleep 1; dump
+tap "完成"; sleep 1; dump
 grep -q "本周记录 1 次" ui.xml && say auto_note_created PASS || say auto_note_created FAIL
+grep -q "小新统计" ui.xml && say notes_stats PASS || say notes_stats FAIL
 
 # quick tools hub + storage report + duplicate report
 tap "我的"; sleep 1
@@ -228,6 +229,7 @@ adb shell input text RenamedTitleX; sleep 2; dump
 grep -q "共 1 部" ui.xml && grep -q "RenamedTitleX" ui.xml && say external_rename_reattach PASS || say external_rename_reattach FAIL
 [ "$(exists '/sdcard/khtest/直男/b1-ext.mp4')" = yes ] && [ "$(exists '/sdcard/khtest/other/keep.mp4')" = yes ] && say external_rename_decoys PASS || say external_rename_decoys FAIL
 
+for pg in 首页 分类 笔记 管理 我的; do tap "$pg"; sleep 2; adb shell screencap -p /sdcard/shot-$pg.png; adb pull /sdcard/shot-$pg.png shot-$pg.png >/dev/null 2>&1; done
 adb logcat -d > logcat.txt
 grep -q "FATAL EXCEPTION" logcat.txt && say no_crash FAIL || say no_crash PASS
 echo "OVERALL $([ $FAIL = 0 ] && echo PASS || echo FAIL)"
