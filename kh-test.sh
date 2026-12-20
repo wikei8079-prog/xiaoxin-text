@@ -50,7 +50,7 @@ grep -q "小新搜索" ui.xml && say mascot_present PASS || say mascot_present F
 grep -q "换一部" ui.xml && say home_hero_rows PASS || say home_hero_rows FAIL
 grep -q "随机一部" ui.xml && say home_mix_rows PASS || say home_mix_rows FAIL
 sleep 3
-tap "▶"; sleep 2; dump
+tap "▶"; sleep 2; dump; adb shell screencap -p /sdcard/shot-detail.png; adb pull /sdcard/shot-detail.png shot-detail.png >/dev/null 2>&1
 grep -q "expand_fullscreen" ui.xml && say hero_play PASS || say hero_play FAIL
 adb logcat -d | grep KHDETAIL | tail -3
 tap "expand_fullscreen"; sleep 2
