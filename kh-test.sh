@@ -168,6 +168,15 @@ tap "知道了"; sleep 1
 tap "喜欢"; sleep 1
 tap "全部组"; sleep 1
 tap "极品"; sleep 1
+tap "g1"; sleep 3; dump
+grep -q "全屏播放" ui.xml && grep -q "预览帧" ui.xml && grep -q "相关推荐" ui.xml && say detail_open PASS || say detail_open FAIL
+for i in 1 2 3 4 5; do dump; grep -q "0:0" ui.xml && break; sleep 1; done
+grep -q "正在抽帧" ui.xml && say detail_frames FAIL || say detail_frames PASS
+tap "⛶ 全屏播放"; sleep 2
+if wait_text "全屏"; then say detail_expand PASS; else say detail_expand FAIL; fi
+adb shell input keyevent 4; sleep 2
+adb shell input keyevent 4; sleep 2; dump
+grep -q "我的喜欢" ui.xml && say detail_back PASS || say detail_back FAIL
 longpress "g1"; sleep 1; dump
 grep -q "编辑分组/标签/评分" ui.xml && grep -q "移到回收站" ui.xml && grep -q "彻底删除文件" ui.xml \
   && grep -q "进入多选模式" ui.xml && say longpress_menu PASS || say longpress_menu FAIL
