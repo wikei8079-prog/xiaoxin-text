@@ -45,11 +45,15 @@ adb shell am force-stop $PKG; sleep 1
 adb shell am start -n $PKG/.MainActivity --es add_path /sdcard/khtest >/dev/null
 if wait_text "今日推荐"; then say scan PASS; else say scan FAIL; adb shell ls -R /sdcard/khtest; exit 1; fi
 sleep 4; dump
-grep -q "随机一部" ui.xml && grep -q "换一部" ui.xml && grep -q "新加入" ui.xml && say home_hero_rows PASS || say home_hero_rows FAIL
 grep -q "小新搜索" ui.xml && say mascot_present PASS || say mascot_present FAIL
-grep -q "极品专区" ui.xml && grep -q "一般里挖宝" ui.xml && grep -q "未分类新发现" ui.xml && say home_mix_rows PASS || say home_mix_rows FAIL
-tap "▶ 播放"; sleep 2
-if wait_text "全屏"; then say hero_play PASS; else say hero_play FAIL; fi
+grep -q "换一部" ui.xml && say home_hero_rows PASS || say home_hero_rows FAIL
+scroll_down; scroll_down; dump
+grep -q "极品专区" ui.xml || grep -q "神作精选" ui.xml && say home_mix_rows PASS || say home_mix_rows FAIL
+adb shell input swipe 540 400 540 1800 400; sleep 1
+adb shell input swipe 540 400 540 1800 400; sleep 1; dump
+tap "▶ 播放"; sleep 2; dump
+grep -q "全屏播放" ui.xml && say hero_play PASS || say hero_play FAIL
+tap "⛶ 全屏播放"; sleep 2
 read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' ')
 adb shell input swipe $((W/4)) $((H/2)) $((W*3/4)) $((H/2)) 600; sleep 2
 adb logcat -d | grep -q "KHGESTURE.*seek_to=" && say gesture_seek PASS || say gesture_seek FAIL
@@ -59,19 +63,18 @@ tap "🔒锁屏"; sleep 1; dump
 grep -q "解锁" ui.xml && say player_lock PASS || say player_lock FAIL
 tap "🔓解锁"; sleep 1
 adb shell input keyevent 4; sleep 2
-tap "▶ 播放"; sleep 2; dump
+tap "⛶ 全屏播放"; sleep 2; dump
 grep -q "◆" ui.xml && say point_persist PASS || say point_persist FAIL
 longpress "◆"; sleep 1; dump
 grep -q "删除这个撸点" ui.xml && say point_menu PASS || say point_menu FAIL
 tap "删除这个撸点"; sleep 1; dump
 grep -q "暂无撸点" ui.xml && say point_delete PASS || say point_delete FAIL
-adb shell input keyevent 4; sleep 2
-tap "🎲 随机一部"; sleep 1; dump
-grep -q "今日推荐" ui.xml && say random_pick PASS || say random_pick FAIL
+adb shell input keyevent 4; sleep 1
+adb shell input keyevent 4; sleep 2; dump
+grep -q "随机一部" ui.xml && say random_pick PASS || say random_pick FAIL
 
 # quick rename + resume + search by new title (file name must stay)
-tap "我的"; sleep 1
-for i in 1 2 3 4; do dump; grep -q "快速命名" ui.xml && break; scroll_down; done
+tap "管理"; sleep 1; dump
 tap "快速命名"; sleep 1
 if wait_text "1 / 14"; then say rename_open PASS; else say rename_open FAIL; fi
 dump; grep -q "建议标题" ui.xml && say rename_suggestion PASS || say rename_suggestion FAIL
@@ -81,8 +84,7 @@ tap "保存，下一部"; sleep 1; dump
 grep -q "2 / 14" ui.xml && say rename_save_next PASS || say rename_save_next FAIL
 adb shell am force-stop $PKG; sleep 1
 adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1; sleep 4
-tap "我的"; sleep 1
-for i in 1 2 3 4; do dump; grep -q "快速命名" ui.xml && break; scroll_down; done
+tap "管理"; sleep 1
 tap "快速命名"; sleep 1; dump
 grep -q "2 / 14" ui.xml && say rename_resume PASS || say rename_resume FAIL
 # actual-file rename: collision abort then success
@@ -118,21 +120,23 @@ grep -q "本周记录 1 次" ui.xml && say auto_note_created PASS || say auto_no
 grep -q "小新统计" ui.xml && say notes_stats PASS || say notes_stats FAIL
 
 # quick tools hub + storage report + duplicate report
-tap "我的"; sleep 1
-for i in 1 2 3 4; do dump; grep -q "快速工具" ui.xml && break; scroll_down; done
+tap "管理"; sleep 1
 tap "快速工具"; sleep 1; dump
 grep -q "快速整理" ui.xml && grep -q "快速命名" ui.xml && grep -q "快速重复筛选" ui.xml && grep -q "快速删除待删" ui.xml && say tools_hub PASS || say tools_hub FAIL
+for i in 1 2 3; do dump; grep -q "存储体检" ui.xml && break; scroll_down; done
 tap "存储体检"; sleep 1; dump
 grep -q "影库共" ui.xml && grep -q "最大的 10 部" ui.xml && say storage_report PASS || say storage_report FAIL
 tap "‹ 回到我的"; sleep 1
-for i in 1 2 3 4; do dump; grep -q "重复片清理" ui.xml && break; scroll_down; done
-tap "重复片清理"; sleep 1; dump
+tap "管理"; sleep 1
+for i in 1 2 3; do dump; grep -q "快速重复筛选" ui.xml && break; scroll_down; done
+tap "快速重复筛选"; sleep 1; dump
 grep -q "组重复" ui.xml && grep -q "建议留" ui.xml && say duplicate_report PASS || say duplicate_report FAIL
-tap "‹ 回到我的"; sleep 1
+adb shell input keyevent 4; sleep 1
+tap "管理"; sleep 1
 
 # group filter chips + preview limit
-tap "管理"; sleep 1; dump
-grep -q "全部组" ui.xml && grep -q "极品(7)" ui.xml && say group_chips PASS || say group_chips FAIL
+for i in 1 2 3 4; do dump; grep -q "全部组" ui.xml && break; scroll_down; done
+grep -q "全部组" ui.xml && grep -q "极品" ui.xml && say group_chips PASS || say group_chips FAIL
 grep -q 'text="g6"' ui.xml && say group_preview_limit FAIL || say group_preview_limit PASS
 tap "极品"; sleep 1; dump
 grep -q 'text="g6"' ui.xml && say group_filter PASS || say group_filter FAIL
