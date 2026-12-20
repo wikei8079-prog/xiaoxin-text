@@ -47,7 +47,7 @@ if wait_text "今日推荐"; then say scan PASS; else say scan FAIL; adb shell l
 sleep 4; dump
 grep -q "随机一部" ui.xml && grep -q "换一部" ui.xml && grep -q "新加入" ui.xml && say home_hero_rows PASS || say home_hero_rows FAIL
 grep -q "小新搜索" ui.xml && say mascot_present PASS || say mascot_present FAIL
-grep -q "猜你喜欢" ui.xml && grep -q "还没看过" ui.xml && say home_mix_rows PASS || say home_mix_rows FAIL
+grep -q "极品专区" ui.xml && grep -q "一般里挖宝" ui.xml && grep -q "未分类新发现" ui.xml && say home_mix_rows PASS || say home_mix_rows FAIL
 tap "▶ 播放"; sleep 2
 if wait_text "全屏"; then say hero_play PASS; else say hero_play FAIL; fi
 read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' ')
