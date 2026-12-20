@@ -47,6 +47,7 @@ if wait_text "今日推荐"; then say scan PASS; else say scan FAIL; adb shell l
 sleep 4; dump
 grep -q "随机一部" ui.xml && grep -q "换一部" ui.xml && grep -q "新加入" ui.xml && say home_hero_rows PASS || say home_hero_rows FAIL
 grep -q "小新搜索" ui.xml && say mascot_present PASS || say mascot_present FAIL
+grep -q "猜你喜欢" ui.xml && grep -q "还没看过" ui.xml && say home_mix_rows PASS || say home_mix_rows FAIL
 tap "▶ 播放"; sleep 2
 if wait_text "全屏"; then say hero_play PASS; else say hero_play FAIL; fi
 read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' ')
@@ -73,6 +74,7 @@ tap "我的"; sleep 1
 for i in 1 2 3 4; do dump; grep -q "快速命名" ui.xml && break; scroll_down; done
 tap "快速命名"; sleep 1
 if wait_text "1 / 14"; then say rename_open PASS; else say rename_open FAIL; fi
+dump; grep -q "建议标题" ui.xml && say rename_suggestion PASS || say rename_suggestion FAIL
 tap "给它起个标题"; sleep 1
 adb shell input text RenamedTitleX; sleep 1
 tap "保存，下一部"; sleep 1; dump
@@ -101,6 +103,19 @@ grep -q "共 1 部" ui.xml && grep -q "RenamedTitleX" ui.xml && say search_by_ne
 [ "$(exists '/sdcard/khtest/直男/b1.mp4')" = yes ] && say rename_file_untouched PASS || say rename_file_untouched FAIL
 adb shell am force-stop $PKG; sleep 1
 adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1; sleep 4
+
+# quick tools hub + storage report + duplicate report
+tap "我的"; sleep 1
+for i in 1 2 3 4; do dump; grep -q "快速工具" ui.xml && break; scroll_down; done
+tap "快速工具"; sleep 1; dump
+grep -q "快速整理" ui.xml && grep -q "快速命名" ui.xml && grep -q "快速重复筛选" ui.xml && grep -q "快速删除待删" ui.xml && say tools_hub PASS || say tools_hub FAIL
+tap "存储体检"; sleep 1; dump
+grep -q "影库共" ui.xml && grep -q "最大的 10 部" ui.xml && say storage_report PASS || say storage_report FAIL
+tap "‹ 回到我的"; sleep 1
+for i in 1 2 3 4; do dump; grep -q "重复片清理" ui.xml && break; scroll_down; done
+tap "重复片清理"; sleep 1; dump
+grep -q "组重复" ui.xml && grep -q "建议留" ui.xml && say duplicate_report PASS || say duplicate_report FAIL
+tap "‹ 回到我的"; sleep 1
 
 # group filter chips + preview limit
 tap "喜欢"; sleep 1; dump
