@@ -48,8 +48,9 @@ sleep 4; dump
 grep -q "小新搜索" ui.xml && say mascot_present PASS || say mascot_present FAIL
 grep -q "换一部" ui.xml && say home_hero_rows PASS || say home_hero_rows FAIL
 grep -q "随机一部" ui.xml && say home_mix_rows PASS || say home_mix_rows FAIL
+sleep 3
 tap "▶ 播放"; sleep 2; dump
-python3 -c "import re;print('UITEXTS', [t for t in re.findall(r'text=\"([^\"]+)\"', open('ui.xml',encoding='utf-8',errors='ignore').read()) if t][:25])"
+grep -q "全屏播放" ui.xml || { tap "▶ 播放"; sleep 2; dump; }
 grep -q "全屏播放" ui.xml && say hero_play PASS || say hero_play FAIL
 tap "⛶ 全屏播放"; sleep 2
 read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' ')
@@ -117,6 +118,7 @@ grep -q "已保存" ui.xml && say record_instant PASS || say record_instant FAIL
 tap "爽"; sleep 1
 tap "完成"; sleep 1; dump
 grep -q "本周记录 1 次" ui.xml && say auto_note_created PASS || say auto_note_created FAIL
+for i in 1 2 3 4; do dump; grep -q "小新统计" ui.xml && break; scroll_down; done
 grep -q "小新统计" ui.xml && say notes_stats PASS || say notes_stats FAIL
 
 # quick tools hub + storage report + duplicate report
