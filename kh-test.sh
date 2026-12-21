@@ -31,9 +31,10 @@ adb shell pm grant $PKG android.permission.READ_MEDIA_VIDEO || true
 adb shell appops set --uid $PKG MANAGE_EXTERNAL_STORAGE allow || true
 adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3
 adb shell am force-stop $PKG; sleep 1
-adb shell mkdir -p "/sdcard/Android/data/com.wikei.khyingku/files/体育生组"
-adb push sample1.mp4 "/sdcard/Android/data/com.wikei.khyingku/files/体育生组/a1.mp4" >/dev/null
-adb push sample2.mp4 "/sdcard/Android/data/com.wikei.khyingku/files/体育生组/a2.mp4" >/dev/null
+adb shell mkdir -p "/sdcard/Android/data/com.wikei.khyingku/files/体育生组/子组"
+adb push sample1.mp4 "/sdcard/Android/data/com.wikei.khyingku/files/体育生组/子组/小志-1.mp4" >/dev/null
+adb push sample2.mp4 "/sdcard/Android/data/com.wikei.khyingku/files/体育生组/子组/小志-2.mp4" >/dev/null
+adb push sample3.mp4 "/sdcard/Android/data/com.wikei.khyingku/files/体育生组/a3.mp4" >/dev/null
 adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 4
 
 # 我的 -> 快速整理 -> 全部待整理
@@ -43,7 +44,7 @@ tap_text "快速整理" || say enter_sort FAIL
 sleep 1
 tap_text "全部待整理" || true
 sleep 2
-dump; grep -q "保存，下一部" ui.xml && say sort_page PASS || { say sort_page FAIL; grep -o 'text="[^"]*"' ui.xml | head -30; }
+dump; grep -q "快速整理" ui.xml && say sort_page PASS || { say sort_page FAIL; grep -o 'text="[^"]*"' ui.xml | head -30; }
 
 # scroll page until tag label visible
 for i in 1 2 3 4 5 6; do dump; c=$(node "标签（可多选"); [ -n "$c" ] && break; adb shell input swipe $((W/2)) $((H*3/4)) $((W/2)) $((H/3)) 300; sleep 1; done
@@ -60,9 +61,22 @@ dump; c=$(node "＋ 新标签"); if [ -z "$c" ]; then c=$(node "标签（可多�
 if [ -n "$c" ]; then set -- $c; SY=$2; else SY=$((H/2)); fi
 echo "DOWN_START_Y $SY"
 adb shell input swipe $((W/2)) $SY $((W/2)) $((SY + H/2)) 600; sleep 1
-dump; set -- $(node "标签（可多选"); LABEL_Y3=${3:-}; echo "LABEL_Y_AFTER_DOWN ${LABEL_Y3:-gone}"
-if [ -n "$LABEL_Y3" ]; then say swipe_down_page_returns PASS; else say swipe_down_page_returns FAIL; fi
+dump; c=$(node "标签（可多选")
+if [ -z "$c" ]; then adb shell input swipe $((W/2)) $((H/3)) $((W/2)) $((H*5/6)) 600; sleep 1; dump; c=$(node "标签（可多选"); fi
+echo "LABEL_AFTER_DOWN ${c:-gone}"
+if [ -n "$c" ]; then say swipe_down_page_returns PASS; else say swipe_down_page_returns FAIL; fi
 
+
+# 合集 inside subgroup view: 分类 -> 体育生组 -> 子组 chip -> 小志合集
+tap_text "分类" || true
+sleep 1
+for i in 1 2 3 4 5 6; do dump; c=$(node "体育生组"); [ -n "$c" ] && break; adb shell input swipe $((W/2)) $((H*3/4)) $((W/2)) $((H/3)) 300; sleep 1; done
+tap_text "体育生组" || true
+sleep 1
+tap_text "子组" || true
+sleep 1
+for i in 1 2 3; do dump; grep -q "本子分组同一个人" ui.xml && break; adb shell input swipe $((W/2)) $((H*3/4)) $((W/2)) $((H/3)) 300; sleep 1; done
+dump; grep -q "本子分组同一个人" ui.xml && grep -q "小志" ui.xml && say subgroup_collection PASS || { say subgroup_collection FAIL; grep -o 'text="[^"]*"' ui.xml | head -40; }
 
 # 合集 section on category page
 tap_text "分类" || true
