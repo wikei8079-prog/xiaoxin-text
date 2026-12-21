@@ -27,8 +27,8 @@ jobs:
                       {"id":"a4","date":d(-3),"dir":"exp","name":"去没去过的老街走走","minutes":120,"special":True},
                       {"id":"a5","date":d(-4),"dir":"body","name":"全身拉伸","minutes":15},
                       {"id":"a6","date":d(-5),"dir":"skills","name":"整理一页学习笔记","minutes":40}],
-           "life":[{"id":"e1","date":d(0),"ts":ts(0,19),"type":"memory","text":"傍晚去操场走了两圈，风很舒服（演示）","place":"操场"},
-                   {"id":"e2","date":d(0),"ts":ts(0,21),"type":"song","text":"听到一首很安静的歌"},
+           "life":[{"id":"e1","date":d(-1),"ts":ts(-1,19),"type":"memory","text":"傍晚去操场走了两圈，风很舒服（演示）","place":"操场"},
+                   {"id":"e2","date":d(-1),"ts":ts(-1,21),"type":"song","text":"听到一首很安静的歌"},
                    {"id":"e3","date":d(-2),"ts":ts(-2,16),"type":"memory","text":"老街的书店门口有一只晒太阳的猫","place":"老街书店"},
                    {"id":"e4","date":d(-4),"ts":ts(-4,22),"type":"thought","text":"普通的日子也值得被记住。"}],
            "posts":[{"id":"po1","ts":ts(-1,21),"text":"慢慢来，比较快。（演示）","mood":"","pinned":True}],
@@ -49,14 +49,7 @@ jobs:
            "monthly":{},"yearly":{},"weeklyMoments":{},
            "dayMeta":{d(0):{"mood":"平静","energy":7},d(-1):{"mood":"充实","energy":8},d(-2):{"mood":"开心","energy":8}},
            "budget":2000,"prefs":{"theme":"light"}}
-          pages=[("today","today",None),("action","action",None),("memory","memory",None),
-                 ("deer","deer",None),("me","me",None),
-                 ("explore","action","explore"),("interests","memory","interests"),
-                 ("people","memory","people"),("monthly","memory","monthly"),
-                 ("photos","memory","photos"),("places","memory","places"),
-                 ("sounds","memory","sounds"),("capsules","memory","capsules"),
-                 ("yearly","memory","yearly"),("moments","memory","moments"),
-                 ("insights","me","insights")]
+          pages=[("today","today",None)]
           html=open("shots/after.html").read()
           assert html.count("</body>")>=1
           for name,page,sub in pages:
