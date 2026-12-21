@@ -56,7 +56,8 @@ sleep 2
 dump; grep -q "快速整理" ui.xml && say sort_page PASS || { say sort_page FAIL; grep -o 'text="[^"]*"' ui.xml | head -30; }
 
 # scroll page until tag label visible
-for i in 1 2 3 4 5 6; do dump; c=$(node "标签（可多选"); [ -n "$c" ] && break; adb shell input swipe $((W/2)) $((H*3/4)) $((W/2)) $((H/3)) 300; sleep 1; done
+for i in $(seq 1 12); do dump; c=$(node "标签（可多选"); [ -n "$c" ] && break; adb shell input swipe $((W/2)) $((H*65/100)) $((W/2)) $((H*45/100)) 300; sleep 1; done
+dump; grep -o 'text="[^"]*"' ui.xml | head -40
 dump; set -- $(node "标签（可多选"); LABEL_Y1=$3; echo "LABEL_Y_BEFORE $LABEL_Y1"
 # start swipe ON a tag chip below the label
 START_Y=$((LABEL_Y1 + 160))
@@ -82,6 +83,7 @@ sleep 1
 for i in 1 2 3 4 5 6; do dump; c=$(node "体育生组"); [ -n "$c" ] && break; adb shell input swipe $((W/2)) $((H*3/4)) $((W/2)) $((H/3)) 300; sleep 1; done
 tap_text "体育生组" || true
 sleep 1
+dump; grep -o 'text="[^"]*"' ui.xml | head -40
 tap_text "子组" || true
 sleep 1
 for i in 1 2 3; do dump; grep -q "本子分组同一个人" ui.xml && break; adb shell input swipe $((W/2)) $((H*3/4)) $((W/2)) $((H/3)) 300; sleep 1; done
