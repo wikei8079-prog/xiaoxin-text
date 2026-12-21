@@ -49,7 +49,14 @@ jobs:
            "monthly":{},"yearly":{},"weeklyMoments":{},
            "dayMeta":{d(0):{"mood":"平静","energy":7},d(-1):{"mood":"充实","energy":8},d(-2):{"mood":"开心","energy":8}},
            "budget":2000,"prefs":{"theme":"light"}}
-          pages=[("today","today",None)]
+          pages=[("today","today",None),("action","action",None),("memory","memory",None),
+                 ("deer","deer",None),("me","me",None),
+                 ("explore","action","explore"),("interests","memory","interests"),
+                 ("people","memory","people"),("monthly","memory","monthly"),
+                 ("photos","memory","photos"),("places","memory","places"),
+                 ("sounds","memory","sounds"),("capsules","memory","capsules"),
+                 ("yearly","memory","yearly"),("moments","memory","moments"),
+                 ("insights","me","insights")]
           html=open("shots/after.html").read()
           assert html.count("</body>")>=1
           for name,page,sub in pages:
