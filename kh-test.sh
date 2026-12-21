@@ -70,9 +70,9 @@ if [ -z "$LABEL_Y2" ] || [ "$LABEL_Y2" -lt $((LABEL_Y1 - 150)) ]; then say swipe
 dump; c=$(node "＋ 新标签"); if [ -z "$c" ]; then c=$(node "标签（可多选"); fi
 if [ -n "$c" ]; then set -- $c; SY=$2; else SY=$((H/2)); fi
 echo "DOWN_START_Y $SY"
-adb shell input swipe $((W/2)) $SY $((W/2)) $((SY + H/2)) 600; sleep 1
+adb shell input swipe $((W/2)) $SY $((W/2)) $((SY + H/4)) 600; sleep 1
 dump; c=$(node "标签（可多选")
-if [ -z "$c" ]; then adb shell input swipe $((W/2)) $((H/3)) $((W/2)) $((H*5/6)) 600; sleep 1; dump; c=$(node "标签（可多选"); fi
+if [ -z "$c" ]; then adb shell input swipe $((W/2)) $((H/3)) $((W/2)) $((H/2)) 600; sleep 1; dump; c=$(node "标签（可多选"); fi
 echo "LABEL_AFTER_DOWN ${c:-gone}"
 if [ -n "$c" ]; then say swipe_down_page_returns PASS; else say swipe_down_page_returns FAIL; fi
 
@@ -80,8 +80,8 @@ if [ -n "$c" ]; then say swipe_down_page_returns PASS; else say swipe_down_page_
 # 合集 inside subgroup view: 分类 -> 体育生组 -> 子组 chip -> 小志合集
 tap_text "分类" || true
 sleep 1
-for i in 1 2 3 4 5 6; do dump; c=$(node "files"); [ -n "$c" ] && break; adb shell input swipe $((W/2)) $((H*3/4)) $((W/2)) $((H/3)) 300; sleep 1; done
-tap_text "files" || true
+for i in 1 2 3 4 5 6; do dump; c=$(node "体育生组"); [ -n "$c" ] && break; adb shell input swipe $((W/2)) $((H*3/4)) $((W/2)) $((H/3)) 300; sleep 1; done
+tap_text "体育生组" || true
 sleep 1
 dump; grep -o 'text="[^"]*"' ui.xml | head -40
 tap_text "子组" || true
