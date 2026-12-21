@@ -44,7 +44,7 @@ adb shell mkdir -p "/sdcard/Android/data/com.wikei.khyingku/files/体育生组/�
 adb push sample1.mp4 "/sdcard/Android/data/com.wikei.khyingku/files/体育生组/子组/小志-1.mp4" >/dev/null
 adb push sample2.mp4 "/sdcard/Android/data/com.wikei.khyingku/files/体育生组/子组/小志-2.mp4" >/dev/null
 adb push sample3.mp4 "/sdcard/Android/data/com.wikei.khyingku/files/体育生组/a3.mp4" >/dev/null
-adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 4
+adb shell am start -W -n $PKG/.MainActivity --es add_path /sdcard/Android/data/com.wikei.khyingku/files >/dev/null; sleep 5
 
 # 我的 -> 快速整理 -> 全部待整理
 tap_text "我的" || true
@@ -80,8 +80,8 @@ if [ -n "$c" ]; then say swipe_down_page_returns PASS; else say swipe_down_page_
 # 合集 inside subgroup view: 分类 -> 体育生组 -> 子组 chip -> 小志合集
 tap_text "分类" || true
 sleep 1
-for i in 1 2 3 4 5 6; do dump; c=$(node "体育生组"); [ -n "$c" ] && break; adb shell input swipe $((W/2)) $((H*3/4)) $((W/2)) $((H/3)) 300; sleep 1; done
-tap_text "体育生组" || true
+for i in 1 2 3 4 5 6; do dump; c=$(node "files"); [ -n "$c" ] && break; adb shell input swipe $((W/2)) $((H*3/4)) $((W/2)) $((H/3)) 300; sleep 1; done
+tap_text "files" || true
 sleep 1
 dump; grep -o 'text="[^"]*"' ui.xml | head -40
 tap_text "子组" || true
