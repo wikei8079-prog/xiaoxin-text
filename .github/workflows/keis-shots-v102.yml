@@ -1,0 +1,82 @@
+name: keis-shots-v102
+on: {workflow_dispatch: {}}
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fonts
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+      - name: screenshot
+        run: |
+          python3 - <<'PY'
+          import json,datetime
+          T=datetime.date.today()
+          def d(n): return (T+datetime.timedelta(days=n)).isoformat()
+          def ts(n,h=20): return int(datetime.datetime.combine(T+datetime.timedelta(days=n),datetime.time(h,0)).timestamp()*1000)
+          seed={"schemaVer":12,
+           "settings":{"name":"Kei","startDate":d(-20),"target":30,"motto":"演示数据 · 认真生活，慢慢成为自己喜欢的人。"},
+           "checkins":{d(-i):{"status":"ok"} for i in range(0,6)},
+           "urges":[],
+           "plans":{d(0):[{"id":"p1","text":"晨间散步 20 分钟","done":True},
+                          {"id":"p2","text":"完成一个小项目原型","done":False},
+                          {"id":"p3","text":"晚上给朋友发条消息","done":False}]},
+           "actions":[{"id":"a1","date":d(0),"dir":"body","name":"操场散步","minutes":30,"note":"傍晚的风很舒服"},
+                      {"id":"a2","date":d(-1),"dir":"skills","name":"写了一个小工具原型","minutes":90,"note":"先跑起来，再慢慢改"},
+                      {"id":"a3","date":d(-2),"dir":"people","name":"和朋友一起吃晚饭","minutes":80},
+                      {"id":"a4","date":d(-3),"dir":"exp","name":"去没去过的老街走走","minutes":120,"special":True},
+                      {"id":"a5","date":d(-4),"dir":"body","name":"全身拉伸","minutes":15},
+                      {"id":"a6","date":d(-5),"dir":"skills","name":"整理一页学习笔记","minutes":40}],
+           "life":[{"id":"e1","date":d(0),"ts":ts(0,19),"type":"memory","text":"傍晚去操场走了两圈，风很舒服（演示）","place":"操场"},
+                   {"id":"e2","date":d(0),"ts":ts(0,21),"type":"song","text":"听到一首很安静的歌"},
+                   {"id":"e3","date":d(-2),"ts":ts(-2,16),"type":"memory","text":"老街的书店门口有一只晒太阳的猫","place":"老街书店"},
+                   {"id":"e4","date":d(-4),"ts":ts(-4,22),"type":"thought","text":"普通的日子也值得被记住。"}],
+           "posts":[{"id":"po1","ts":ts(-1,21),"text":"慢慢来，比较快。（演示）","mood":"","pinned":True}],
+           "wishes":[{"id":"w1","ts":ts(-10),"text":"去一次海边看日落","kind":"do","price":None,"done":False},
+                     {"id":"w2","ts":ts(-9),"text":"学会做一道拿手菜","kind":"do","price":None,"done":False},
+                     {"id":"w3","ts":ts(-15),"text":"跑完一次 3 公里","kind":"do","price":None,"done":True}],
+           "interests":[{"id":"in1","type":"电影","title":"演示收藏 · 一部想看的电影","note":"周末晚上看","fav":True,"status":"想尝试","createdAt":ts(-6),"updatedAt":ts(-6)},
+                        {"id":"in2","type":"音乐","title":"演示收藏 · 一张安静的专辑","note":"","fav":False,"status":"正在体验","createdAt":ts(-5),"updatedAt":ts(-1)},
+                        {"id":"in3","type":"技能","title":"演示收藏 · 学一点摄影构图","note":"","fav":False,"status":"想尝试","createdAt":ts(-3),"updatedAt":ts(-3)}],
+           "people":[{"id":"pp1","name":"演示朋友 · 阿哲","shared":"一起打过球、吃过夜市","recommend":"他推荐的歌单","nextTalk":"问问他最近的项目","note":""},
+                     {"id":"pp2","name":"演示朋友 · 小林","shared":"一起去过老街书店","recommend":"","nextTalk":"","note":""}],
+           "places":[{"id":"pl1","name":"演示地点 · 校园湖边","date":d(-3),"note":"傍晚光线很好，适合散步"},
+                     {"id":"pl2","name":"演示地点 · 老街书店","date":d(-2),"note":"门口有只晒太阳的猫"}],
+           "sounds":[{"id":"sd1","kind":"歌曲","title":"演示声音 · 一首安静的歌","creator":"","album":"","date":d(0),"feeling":"听完心里很静","interestId":None},
+                     {"id":"sd2","kind":"电影","title":"演示声音 · 一部旧电影","creator":"","album":"","date":d(-7),"feeling":"","interestId":None}],
+           "capsules":[{"id":"cap1","title":"演示胶囊 · 写给三个月后的自己","content":"希望那时候的你，还在认真生活。","createdDate":d(-5),"openDate":d(85),"readAt":None}],
+           "projects":[{"id":"pr1","name":"演示项目 · 个人小工具","goal":"做出能每天用的版本","progress":"原型已跑通","milestone":"补齐数据备份"}],
+           "monthly":{},"yearly":{},"weeklyMoments":{},
+           "dayMeta":{d(0):{"mood":"平静","energy":7},d(-1):{"mood":"充实","energy":8},d(-2):{"mood":"开心","energy":8}},
+           "budget":2000,"prefs":{"theme":"light"}}
+          pages=[("today","today",None),("action","action",None),("memory","memory",None),
+                 ("deer","deer",None),("me","me",None),
+                 ("explore","action","explore"),("interests","memory","interests"),
+                 ("people","memory","people"),("monthly","memory","monthly"),
+                 ("photos","memory","photos"),("places","memory","places"),
+                 ("sounds","memory","sounds"),("capsules","memory","capsules"),
+                 ("yearly","memory","yearly"),("moments","memory","moments"),
+                 ("insights","me","insights")]
+          html=open("shots/after.html").read()
+          assert html.count("</body>")>=1
+          for name,page,sub in pages:
+              subjs=("curSub='"+sub+"';") if sub else "curSub=null;"
+              inject=("<style>*{animation:none!important;transition:none!important}</style>"
+                      "<script>if(!sessionStorage.getItem('seeded')){localStorage.setItem('jieDeerV1',JSON.stringify("
+                      +json.dumps(seed,ensure_ascii=False)
+                      +"));sessionStorage.setItem('seeded','1');location.reload();}"
+                      "window.addEventListener('load',function(){setTimeout(function(){curPage='"+page+"';"+subjs+"render();window.scrollTo(0,0);},350);});</script>")
+              i=html.rfind("</body>")
+              open("shots/shot-"+name+".html","w").write(html[:i]+inject+html[i:])
+          print("generated",len(pages))
+          PY
+          mkdir -p out
+          for f in shots/shot-*.html; do
+            n=$(basename $f .html); n=${n#shot-}
+            google-chrome --headless=new --disable-gpu --no-sandbox --hide-scrollbars \
+              --window-size=390,844 --force-device-scale-factor=1 --virtual-time-budget=6000 \
+              --screenshot=out/$n.png "file://$PWD/$f" 2>/dev/null || echo "FAIL $n"
+          done
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: {name: keis-shots-v102, path: out}
