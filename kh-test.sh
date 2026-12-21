@@ -63,6 +63,13 @@ adb shell input swipe $((W/2)) $SY $((W/2)) $((SY + H/2)) 600; sleep 1
 dump; set -- $(node "标签（可多选"); LABEL_Y3=${3:-}; echo "LABEL_Y_AFTER_DOWN ${LABEL_Y3:-gone}"
 if [ -n "$LABEL_Y3" ]; then say swipe_down_page_returns PASS; else say swipe_down_page_returns FAIL; fi
 
+
+# 合集 section on category page
+tap_text "分类" || true
+sleep 1
+for i in 1 2 3 4 5 6; do dump; c=$(node "同一个人"); [ -n "$c" ] && break; adb shell input swipe $((W/2)) $((H*3/4)) $((W/2)) $((H/3)) 300; sleep 1; done
+dump; grep -q "同一个人" ui.xml && say collection_section PASS || say collection_section FAIL
+
 adb shell screencap -p /sdcard/tag.png; adb pull /sdcard/tag.png tag.png >/dev/null 2>&1
 echo "OVERALL $([ $FAIL = 0 ] && echo PASS || echo FAIL)"
 exit $FAIL
