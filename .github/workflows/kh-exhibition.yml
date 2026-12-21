@@ -1,0 +1,53 @@
+name: kh-exhibition
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: APK URL
+        required: true
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download APK and build sample library
+        run: |
+          curl -L -f -o app.apk "${{ inputs.apk_url }}"
+          ls -lh app.apk
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python3 - <<'PY'
+          import json,os,subprocess
+          meta=json.load(open('kh-exhibition/meta.json'))
+          for m in meta:
+              d=f"khlib/{m['group']}/{m['sub']}"; os.makedirs(d,exist_ok=True)
+              out=f"{d}/{m['title']}.mp4"
+              subprocess.run(['ffmpeg','-y','-loop','1','-i',f"kh-exhibition/posters/{m['poster']}",
+                '-f','lavfi','-i','sine=frequency=440:duration=12',
+                '-vf','scale=720:960,zoompan=z=min(zoom+0.0008,1.12):d=288:s=720x960:fps=24',
+                '-t','12','-c:v','libx264','-pix_fmt','yuv420p','-crf','26','-c:a','aac','-shortest',out],
+                check=True,capture_output=True)
+              print(out,os.path.getsize(out))
+          PY
+          cp kh-exhibition/library.json library.json
+          cp kh-exhibition/shots.sh shots.sh
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - name: Emulator screenshots
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          script: bash shots.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kh-exhibition-shots
+          path: |
+            *.png
+            ui-*.xml
+            logcat.txt
