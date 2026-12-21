@@ -7,21 +7,30 @@ FAIL=0
 say(){ echo "RESULT $1 $2"; [ "$2" = PASS ] || FAIL=1; }
 dump(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml ui.xml >/dev/null 2>&1; }
 # print "cx cy top" for first node whose text contains $1
-node(){ python3 - "$1" <<'PYEOF'
-import re,sys
+node(){ KH_H=$H python3 - "$1" <<'PYEOF'
+import re,sys,os
+H=int(os.environ.get('KH_H','2400'))
 x=open('ui.xml',encoding='utf-8',errors='ignore').read()
+nodes=[]
 for m in re.finditer(r'<node[^>]*>',x):
  tag=m.group(0)
  mm=re.search(r'text="([^"]*)"',tag)
- if not mm or sys.argv[1] not in mm.group(1): continue
+ if not mm: continue
  b=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',tag)
  if not b: continue
  x1,y1,x2,y2=[int(b.group(i)) for i in range(1,5)]
- if y2<0: continue
- print((x1+x2)//2,(y1+y2)//2,y1); break
+ if y2<=0 or y1>=H: continue
+ nodes.append((mm.group(1),(x1+x2)//2,(y1+y2)//2,y1))
+q=sys.argv[1]
+exact=[n for n in nodes if n[0]==q]
+pool=exact or [n for n in nodes if q in n[0]]
+if pool:
+ n=max(pool,key=lambda n:n[3]) if q in ('首页','分类','笔记','我的') else pool[0]
+ print(n[1],n[2],n[3])
 PYEOF
 }
 tap_text(){ dump; c=$(node "$1"); if [ -n "$c" ]; then set -- $c; adb shell input tap $1 $2; sleep 1; return 0; fi; echo "tap miss"; return 1; }
+adb shell wm size 1080x2400 >/dev/null 2>&1; adb shell wm density 420 >/dev/null 2>&1; sleep 1
 read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | tr x ' ')
 echo "SCREEN $W $H"
 
