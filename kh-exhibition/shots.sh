@@ -20,11 +20,12 @@ adb shell dumpsys package $PKG | grep -E "versionCode|versionName" | head -4
 adb shell pm grant $PKG android.permission.READ_MEDIA_VIDEO || true
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS || true
 adb push khlib /sdcard/ >/dev/null
-adb push library.json /sdcard/library.json >/dev/null
+adb shell mkdir -p /sdcard/Android/data/$PKG/files
+adb push library.json /sdcard/Android/data/$PKG/files/library.json >/dev/null
 adb shell am start -W -n $PKG/.MainActivity --es add_path /sdcard/khlib
 sleep 12
 adb shell am force-stop $PKG; sleep 1
-adb shell am start -n $PKG/.MainActivity --es import_library /sdcard/library.json >/dev/null
+adb shell am start -n $PKG/.MainActivity --es import_library /sdcard/Android/data/$PKG/files/library.json >/dev/null
 sleep 8
 adb shell am force-stop $PKG; sleep 1
 adb shell am start -n $PKG/.MainActivity --ez seed_demo true >/dev/null
