@@ -22,8 +22,12 @@ adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS || true
 adb push khlib /sdcard/ >/dev/null
 adb push library.json /sdcard/library.json >/dev/null
 adb shell am start -W -n $PKG/.MainActivity --es add_path /sdcard/khlib
-sleep 10
-adb shell am start -n $PKG/.MainActivity --ez seed_demo true --es import_library /sdcard/library.json >/dev/null
+sleep 12
+adb shell am force-stop $PKG; sleep 1
+adb shell am start -n $PKG/.MainActivity --es import_library /sdcard/library.json >/dev/null
+sleep 8
+adb shell am force-stop $PKG; sleep 1
+adb shell am start -n $PKG/.MainActivity --ez seed_demo true >/dev/null
 sleep 8
 shot 01-home
 tap_text "分类"; sleep 3; shot 02-category
@@ -40,7 +44,7 @@ if ! tap_text "球场边的加油声"; then
   if ! tap_text "泳池边的体育生"; then read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' '); adb shell input tap $((W/2)) $((H/3)); sleep 2; fi
 fi
 sleep 4; shot 08-detail
-if tap_text "横屏"; then sleep 4; shot 09-player; back; else shot 09-player-miss; fi
+read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' '); adb shell input tap $((W*87/100)) $((H*635/1000)); sleep 5; shot 09-player; back; sleep 2; adb shell input keyevent 4; sleep 1
 back
 tap_text "我的"; sleep 2; scroll
 if tap_text "快速工具"; then sleep 3; shot 10-tools; back; fi
