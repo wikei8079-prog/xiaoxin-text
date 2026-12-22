@@ -60,7 +60,7 @@ if tap_text "photo2"; then sleep 2; shot 07-photo; adb shell input keyevent 4; s
 # open detail via home 播放 pill, then portrait player
 tap_text "首页"; sleep 2; shot 07b-home2
 adb shell input tap 255 335; sleep 5; shot 08-detail
-adb shell input tap 198 168; sleep 5; shot 09-player
+adb shell input tap 198 206; sleep 5; shot 09-player
 say detail_open PASS
 has "edge_challenge" && say player_open PASS || say player_open FAIL
 has "撸点" && say player_ludian PASS || say player_ludian FAIL
