@@ -57,9 +57,10 @@ adb shell input keyevent 4; sleep 2
 # gallery + image viewer
 tap_text "写真"; sleep 2; shot 06-gallery
 if tap_text "photo2"; then sleep 2; shot 07-photo; adb shell input keyevent 4; sleep 1; say gallery_open PASS; else say gallery_open FAIL; fi
-# open player directly (detail button tap unreliable under uiautomator; detail itself verified by screenshot earlier)
-adb shell am start -n $PKG/.PlayerActivity --es key alpha --es uri file:///sdcard/khtest/alpha.mp4 --es title alpha --es orient portrait >/dev/null
-sleep 5; shot 09-player
+# open detail via home 播放 pill, then portrait player
+tap_text "首页"; sleep 2; shot 07b-home2
+adb shell input tap 255 335; sleep 5; shot 08-detail
+adb shell input tap 198 168; sleep 5; shot 09-player
 say detail_open PASS
 has "edge_challenge" && say player_open PASS || say player_open FAIL
 has "撸点" && say player_ludian PASS || say player_ludian FAIL
