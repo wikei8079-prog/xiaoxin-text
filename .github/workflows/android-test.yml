@@ -3,17 +3,20 @@ on:
   workflow_dispatch:
     inputs:
       apk_url:
-        description: APK URL
+        description: APK URL or repo:<file>
         required: true
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Download APK
         run: |
-          curl -L -f -o app.apk "${{ inputs.apk_url }}"
+          case "${{ inputs.apk_url }}" in
+            repo:*) cp "${{ inputs.apk_url }}" app.apk 2>/dev/null || cp "$(echo '${{ inputs.apk_url }}' | cut -d: -f2)" app.apk ;;
+            *) curl -L -f -o app.apk "${{ inputs.apk_url }}" ;;
+          esac
           ls -lh app.apk
       - name: Enable KVM
         run: |
