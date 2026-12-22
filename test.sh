@@ -63,12 +63,12 @@ for i in 1 2 3; do tap_text "khtest"; sleep 2; has "全部视频" && break; done
 shot 07b-group
 adb shell input tap 95 275; sleep 4; shot 08-detail
 say detail_open PASS
-for xy in "198 168" "270 168"; do adb shell input tap $xy; sleep 5; dump; echo "DESCS $(grep -o 'content-desc=\"[^\"]*\"' ui.xml | sort -u | tr '\n' ' ')"; grep -q edge_challenge ui.xml && break; done
+for xy in "270 168" "198 168"; do adb shell input tap $xy; sleep 5; dump; echo "DESCS $(grep -o 'content-desc=\"[^\"]*\"' ui.xml | sort -u | tr '\n' ' ')"; grep -q edge_challenge ui.xml && break; done
 shot 09-player
-has "寸止挑战" && say player_open PASS || say player_open FAIL
+has "edge_challenge" && say player_open PASS || say player_open FAIL
 has "＋撸点" && say player_ludian PASS || say player_ludian FAIL
 # edge switch expands 4 squares
-tap_text "寸止挑战"; sleep 1; shot 10-edge-modes
+tap_desc "edge_challenge"; sleep 1; shot 10-edge-modes
 has "七彩" && say edge_modes PASS || say edge_modes FAIL
 # constant slow mode
 tap_desc "edge_mode_0"; sleep 1; shot 11-edge-slow
@@ -76,18 +76,18 @@ has "慢速 SLOW" && say edge_constant PASS || say edge_constant FAIL
 has "NEXT" && say edge_constant_no_next FAIL || say edge_constant_no_next PASS
 # clean screen after ~1.8s: chrome hidden, strip remains
 sleep 3; shot 12-edge-clean; dump
-grep -q "慢速 SLOW" ui.xml && ! grep -q "寸止挑战" ui.xml && say edge_clean PASS || say edge_clean FAIL
+grep -q "慢速 SLOW" ui.xml && ! grep -q "edge_challenge" ui.xml && say edge_clean PASS || say edge_clean FAIL
 # tap video -> chrome back
-center_tap; shot 13-edge-chrome; has "寸止挑战" && say edge_chrome_back PASS || say edge_chrome_back FAIL
+center_tap; shot 13-edge-chrome; has "edge_challenge" && say edge_chrome_back PASS || say edge_chrome_back FAIL
 # pause linkage: tap pause, strip stays, no crash; resume
 tap_text "❚❚" || true; sleep 1; shot 14-paused
 has "慢速 SLOW" && say pause_link PASS || say pause_link FAIL
 tap_text "▶" || true; sleep 1
 # switch off resets
-tap_text "寸止挑战"; sleep 1; shot 15-edge-off; dump
+tap_desc "edge_challenge"; sleep 1; shot 15-edge-off; dump
 grep -q "慢速 SLOW" ui.xml && say edge_off FAIL || say edge_off PASS
 # rainbow one round: 8+7+5+3+10=33s to 射吧, sample phases
-tap_text "寸止挑战"; sleep 1; tap_desc "edge_mode_3"; sleep 2; shot 16-rainbow-slow
+tap_desc "edge_challenge"; sleep 1; tap_desc "edge_mode_3"; sleep 2; shot 16-rainbow-slow
 has "慢速 SLOW" && has "NEXT" && say rainbow_start PASS || say rainbow_start FAIL
 sleep 8; center_tap; shot 17-rainbow-mid; dump
 grep -Eq "中速 NORMAL|快速 FAST" ui.xml && say rainbow_advance PASS || say rainbow_advance FAIL
@@ -96,7 +96,7 @@ sleep 26; center_tap; sleep 1
 shot 18-rainbow-final; has "射吧" && say rainbow_final PASS || say rainbow_final FAIL
 has "NEXT" && say rainbow_final_no_next FAIL || say rainbow_final_no_next PASS
 # off final
-tap_text "寸止挑战" || { center_tap; tap_text "寸止挑战"; }
+tap_desc "edge_challenge" || { center_tap; tap_desc "edge_challenge"; }
 sleep 1; dump; grep -q "射吧" ui.xml && say rainbow_off FAIL || say rainbow_off PASS
 adb shell input keyevent 4; sleep 2; shot 19-back
 adb logcat -d > logcat.txt
