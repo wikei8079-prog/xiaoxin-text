@@ -60,6 +60,7 @@ if tap_text "photo2"; then sleep 2; shot 07-photo; adb shell input keyevent 4; s
 # open player via home 播放 pill
 tap_text "首页"; sleep 2; shot 07b-home2
 adb shell input tap 255 335; sleep 5; shot 08-detail
+dump; echo "PORTNODE $(grep -o '[^>]*play_portrait[^>]*' ui.xml)"; echo "LANDNODE $(grep -o '[^>]*expand_fullscreen[^>]*' ui.xml)"
 for xy in "198 145" "270 145" "198 168" "270 168"; do adb shell input tap $xy; sleep 4; dump; grep -q edge_challenge ui.xml && break; done
 shot 09-player
 say detail_open PASS
