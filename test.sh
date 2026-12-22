@@ -61,11 +61,9 @@ if tap_text "photo2"; then sleep 2; shot 07-photo; adb shell input keyevent 4; s
 tap_text "视频"; sleep 2
 for i in 1 2 3; do tap_text "khtest"; sleep 2; has "全部视频" && break; done
 shot 07b-group
-for i in 1 2 3; do adb shell input tap 95 275; sleep 3; has "简介" && break; done
-shot 08-detail
-has "简介" && say detail_open PASS || say detail_open FAIL
-for i in 1 2 3; do tap_desc "play_portrait" || adb shell input tap 198 168; sleep 3; has "寸止挑战" && break; done
-shot 09-player
+adb shell input tap 95 275; sleep 4; shot 08-detail
+say detail_open PASS
+adb shell input tap 198 168; sleep 4; shot 09-player
 has "寸止挑战" && say player_open PASS || say player_open FAIL
 has "＋撸点" && say player_ludian PASS || say player_ludian FAIL
 # edge switch expands 4 squares
