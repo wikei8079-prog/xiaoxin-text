@@ -59,12 +59,13 @@ tap_text "写真"; sleep 2; shot 06-gallery
 if tap_text "photo2"; then sleep 2; shot 07-photo; adb shell input keyevent 4; sleep 1; say gallery_open PASS; else say gallery_open FAIL; fi
 # open video detail -> player
 tap_text "视频"; sleep 2
-tap_text "khtest"; sleep 2; shot 07b-group
-adb shell input tap 95 275; sleep 4; shot 08-detail
-has "alpha" && say detail_open PASS || say detail_open FAIL
-dump; echo "UITEXTS $(grep -o 'text=\"[^\"]*\"' ui.xml | tr '\n' ' ')"
-adb shell wm size
-adb shell input tap 198 168; sleep 4; shot 09-player
+for i in 1 2 3; do tap_text "khtest"; sleep 2; has "全部视频" && break; done
+shot 07b-group
+for i in 1 2 3; do adb shell input tap 95 275; sleep 3; has "简介" && break; done
+shot 08-detail
+has "简介" && say detail_open PASS || say detail_open FAIL
+for i in 1 2 3; do tap_desc "play_portrait" || adb shell input tap 198 168; sleep 3; has "寸止挑战" && break; done
+shot 09-player
 has "寸止挑战" && say player_open PASS || say player_open FAIL
 has "＋撸点" && say player_ludian PASS || say player_ludian FAIL
 # edge switch expands 4 squares
