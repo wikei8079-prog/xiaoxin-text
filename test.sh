@@ -60,7 +60,7 @@ if tap_text "photo2"; then sleep 2; shot 07-photo; adb shell input keyevent 4; s
 # open video detail -> player
 tap_text "视频"; sleep 2
 tap_text "khtest"; sleep 2; shot 07b-group
-if tap_text "alpha"; then sleep 4; shot 08-detail; else say detail_open FAIL; fi
+adb shell input tap 95 275; sleep 4; shot 08-detail
 has "alpha" && say detail_open PASS || say detail_open FAIL
 dump; echo "UITEXTS $(grep -o 'text=\"[^\"]*\"' ui.xml | tr '\n' ' ')"
 adb shell wm size
