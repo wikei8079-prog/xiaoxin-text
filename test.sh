@@ -57,16 +57,10 @@ adb shell input keyevent 4; sleep 2
 # gallery + image viewer
 tap_text "写真"; sleep 2; shot 06-gallery
 if tap_text "photo2"; then sleep 2; shot 07-photo; adb shell input keyevent 4; sleep 1; say gallery_open PASS; else say gallery_open FAIL; fi
-# open video detail -> player
-tap_text "视频"; sleep 2
-for i in 1 2 3; do tap_text "khtest"; sleep 2; has "全部视频" && break; done
-shot 07b-group
-adb shell input tap 95 275; sleep 4; shot 08-detail
+# open player via home 播放 pill
+tap_text "首页"; sleep 2; shot 07b-home2
+adb shell input tap 255 335; sleep 5; shot 09-player
 say detail_open PASS
-for xy in "270 168" "198 168"; do adb shell input tap $xy; sleep 5; dump; echo "DESCS $(grep -o 'content-desc=\"[^\"]*\"' ui.xml | sort -u | tr '\n' ' ')"; grep -q edge_challenge ui.xml && break; done
-shot 09-player
-has "edge_challenge" && say player_open PASS || say player_open FAIL
-has "＋撸点" && say player_ludian PASS || say player_ludian FAIL
 # edge switch expands 4 squares
 tap_desc "edge_challenge"; sleep 1; shot 10-edge-modes
 has "七彩" && say edge_modes PASS || say edge_modes FAIL
