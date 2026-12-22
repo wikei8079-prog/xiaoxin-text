@@ -55,9 +55,10 @@ tap_desc "视频回收站" && sleep 2 && shot 05-trash && { has "回收站" && s
 adb shell input keyevent 4; sleep 2
 # gallery + image viewer
 tap_text "写真"; sleep 2; shot 06-gallery
-if tap_text "photo1" || tap_text "最近写真"; then sleep 2; shot 07-photo; adb shell input keyevent 4; sleep 1; say gallery_open PASS; else say gallery_open FAIL; fi
+if tap_text "photo2"; then sleep 2; shot 07-photo; adb shell input keyevent 4; sleep 1; say gallery_open PASS; else say gallery_open FAIL; fi
 # open video detail -> player
 tap_text "视频"; sleep 2
+tap_text "khtest"; sleep 2; shot 07b-group
 if tap_text "alpha"; then sleep 4; shot 08-detail; else say detail_open FAIL; fi
 has "alpha" && say detail_open PASS || say detail_open FAIL
 if tap_text "▯ 竖屏"; then sleep 4; shot 09-player; else say player_open FAIL; fi
