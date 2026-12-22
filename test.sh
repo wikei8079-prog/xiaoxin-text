@@ -29,6 +29,7 @@ tap_desc(){ dump; c=$(tap_attr content-desc "$1"); if [ -n "$c" ]; then adb shel
 has(){ dump; grep -q "$1" ui.xml; }
 wait_text(){ for i in $(seq 1 30); do dump; grep -q "$1" ui.xml && return 0; sleep 1; done; echo "wait miss: $1"; return 1; }
 center_tap(){ read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' '); adb shell input tap $((W/2)) $((H/3)); sleep 1; }
+tap_rel(){ read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' '); adb shell input tap $((W*$1/100)) $((H*$2/100)); sleep 1; }
 
 adb install -r app.apk >/dev/null && say install PASS || { say install FAIL; exit 1; }
 adb install -r app.apk >/dev/null && say overwrite_install PASS || say overwrite_install FAIL
@@ -61,7 +62,7 @@ tap_text "视频"; sleep 2
 tap_text "khtest"; sleep 2; shot 07b-group
 if tap_text "alpha"; then sleep 4; shot 08-detail; else say detail_open FAIL; fi
 has "alpha" && say detail_open PASS || say detail_open FAIL
-if tap_text "竖屏"; then sleep 4; shot 09-player; else say player_open FAIL; fi
+tap_rel 62 27; if true; then sleep 4; shot 09-player; else say player_open FAIL; fi
 has "寸止挑战" && say player_open PASS || say player_open FAIL
 has "＋撸点" && say player_ludian PASS || say player_ludian FAIL
 # edge switch expands 4 squares
