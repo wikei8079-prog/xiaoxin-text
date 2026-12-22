@@ -1,42 +1,100 @@
 #!/bin/bash
+# v8.37 emulator full run (Kei: 模拟器全跑完无误再交付)
 PKG=com.wikei.khyingku
 which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1)
-ffmpeg -y -f lavfi -i testsrc=duration=30:size=640x360:rate=15 -f lavfi -i sine=frequency=440:duration=30 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest sample1.mp4 >/dev/null 2>&1
-ffmpeg -y -f lavfi -i smptebars=duration=30:size=640x360:rate=15 -f lavfi -i sine=frequency=660:duration=30 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest sample2.mp4 >/dev/null 2>&1
-ffmpeg -y -f lavfi -i color=c=teal:duration=30:size=640x360:rate=15 -f lavfi -i sine=frequency=550:duration=30 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest sample3.mp4 >/dev/null 2>&1
-ffmpeg -y -f lavfi -i color=c=orange:size=640x800 -frames:v 1 photo1.jpg >/dev/null 2>&1
+ffmpeg -y -f lavfi -i testsrc=duration=90:size=640x360:rate=15 -f lavfi -i sine=frequency=440:duration=90 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest sample1.mp4 >/dev/null 2>&1
+ffmpeg -y -f lavfi -i smptebars=duration=90:size=640x360:rate=15 -f lavfi -i sine=frequency=660:duration=90 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest sample2.mp4 >/dev/null 2>&1
+ffmpeg -y -f lavfi -i color=c=teal:duration=90:size=640x360:rate=15 -f lavfi -i sine=frequency=550:duration=90 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest sample3.mp4 >/dev/null 2>&1
+ffmpeg -y -f lavfi -i color=c=orange:size=640x800 -frames:v 1 img1.jpg >/dev/null 2>&1
+ffmpeg -y -f lavfi -i color=c=purple:size=640x800 -frames:v 1 img2.jpg >/dev/null 2>&1
+FAIL=0
+say(){ echo "RESULT $1 $2"; [ "$2" = PASS ] || FAIL=1; }
+shot(){ adb shell screencap -p /sdcard/$1.png; adb pull /sdcard/$1.png $1.png >/dev/null 2>&1; }
 dump(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml ui.xml >/dev/null 2>&1; }
-coords(){ dump; python3 - "$1" <<'PY'
+tap_attr(){ python3 - "$1" "$2" <<'PY'
 import re,sys
 x=open('ui.xml',encoding='utf-8',errors='ignore').read()
-ms=list(re.finditer(r'(?:text|content-desc)="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x))
-exact=[m for m in ms if m.group(1)==sys.argv[1]]
-m=(max(exact,key=lambda m:int(m.group(3))) if sys.argv[1] in ('首页','分类','笔记','我的') else exact[0]) if exact else None
-if m: print((int(m.group(2))+int(m.group(4)))//2,(int(m.group(3))+int(m.group(5)))//2)
+for m in re.finditer(r'(\w[\w-]*)="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x):
+    pass
+# find node containing attr="val" then its bounds (order varies: search chunks)
+for node in re.findall(r'<node [^>]+>',x):
+    if f'{sys.argv[1]}="{sys.argv[2]}"' in node or (sys.argv[2] in node and sys.argv[1] in node):
+        b=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',node)
+        if b:
+            print((int(b.group(1))+int(b.group(3)))//2,(int(b.group(2))+int(b.group(4)))//2);break
 PY
 }
-taptext(){ c=$(coords "$1"); [ -n "$c" ] && adb shell input tap $c; sleep 2; }
-shot(){ adb shell screencap -p /sdcard/$1.png; adb pull /sdcard/$1.png $1.png >/dev/null 2>&1; echo "RESULT shot_$1 done"; }
-adb install -r app.apk && echo "RESULT install PASS" || echo "RESULT install FAIL"
+tap_text(){ dump; c=$(tap_attr text "$1"); if [ -n "$c" ]; then adb shell input tap $c; sleep 1; return 0; fi; echo "tap miss: $1"; return 1; }
+tap_desc(){ dump; c=$(tap_attr content-desc "$1"); if [ -n "$c" ]; then adb shell input tap $c; sleep 1; return 0; fi; echo "tap desc miss: $1"; return 1; }
+has(){ dump; grep -q "$1" ui.xml; }
+wait_text(){ for i in $(seq 1 30); do dump; grep -q "$1" ui.xml && return 0; sleep 1; done; echo "wait miss: $1"; return 1; }
+center_tap(){ read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' '); adb shell input tap $((W/2)) $((H/3)); sleep 1; }
+
+adb install -r app.apk >/dev/null && say install PASS || { say install FAIL; exit 1; }
+adb install -r app.apk >/dev/null && say overwrite_install PASS || say overwrite_install FAIL
 adb shell pm grant $PKG android.permission.READ_MEDIA_VIDEO || true
 adb shell pm grant $PKG android.permission.READ_MEDIA_IMAGES || true
-adb shell rm -rf /sdcard/khtest; adb shell mkdir -p "/sdcard/khtest/jipin/sub" "/sdcard/khtest/zhilnan" /sdcard/khtest/other
-adb push sample1.mp4 "/sdcard/khtest/jipin/movie1.mp4" >/dev/null
-adb push sample1.mp4 "/sdcard/khtest/jipin/sub/movie2.mp4" >/dev/null
-adb push sample2.mp4 "/sdcard/khtest/zhilnan/movie3.mp4" >/dev/null
-adb push sample3.mp4 /sdcard/khtest/other/keep.mp4 >/dev/null
-adb push photo1.jpg /sdcard/khtest/jipin/photo1.jpg >/dev/null
-adb shell am start -n $PKG/.MainActivity --es add_path /sdcard/khtest >/dev/null; sleep 6
+adb shell mkdir -p "/sdcard/khtest"
+adb push sample1.mp4 "/sdcard/khtest/alpha.mp4" >/dev/null
+adb push sample2.mp4 "/sdcard/khtest/beta.mp4" >/dev/null
+adb push sample3.mp4 "/sdcard/khtest/gamma.mp4" >/dev/null
+adb push img1.jpg "/sdcard/khtest/photo1.jpg" >/dev/null
+adb push img2.jpg "/sdcard/khtest/photo2.jpg" >/dev/null
+adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 5; shot 01-launch
+has "首页" && say launch PASS || say launch FAIL
 adb shell am force-stop $PKG; sleep 1
-adb shell am start -n $PKG/.MainActivity --ez seed_demo true >/dev/null; sleep 8
-shot 01-home
-taptext "分类"; sleep 2; shot 02-category
-c=$(coords "隐私"); [ -n "$c" ] && adb shell input swipe $c $c 1000; sleep 2; shot 03-privacy-sheet
-adb shell input keyevent 4; sleep 1
-taptext "笔记"; sleep 2; shot 04-notes
-taptext "我的"; sleep 2; shot 05-me
-taptext "首页"; sleep 2; taptext "▶ 播放"; sleep 3; shot 06-player
-adb shell input keyevent 4; sleep 1; dump
+adb shell am start -n $PKG/.MainActivity --es add_path /sdcard/khtest >/dev/null
+sleep 6; shot 02-home
+has "alpha" && say scan_home PASS || say scan_home FAIL
+# five tabs
+for t in 视频 写真 笔记 我的 首页; do tap_text "$t" >/dev/null 2>&1; sleep 2; done
+shot 03-tabs; has "首页" && say five_tabs PASS || say five_tabs FAIL
+# video tab + trash entry
+tap_text "视频"; sleep 2; shot 04-video
+tap_desc "视频回收站" && sleep 2 && shot 05-trash && { has "回收站" && say trash_entry PASS || say trash_entry FAIL; } || say trash_entry FAIL
+adb shell input keyevent 4; sleep 2
+# gallery + image viewer
+tap_text "写真"; sleep 2; shot 06-gallery
+if tap_text "photo1" || tap_text "最近写真"; then sleep 2; shot 07-photo; adb shell input keyevent 4; sleep 1; say gallery_open PASS; else say gallery_open FAIL; fi
+# open video detail -> player
+tap_text "视频"; sleep 2
+if tap_text "alpha"; then sleep 4; shot 08-detail; else say detail_open FAIL; fi
+has "alpha" && say detail_open PASS || say detail_open FAIL
+if tap_text "▯ 竖屏"; then sleep 4; shot 09-player; else say player_open FAIL; fi
+has "寸止挑战" && say player_open PASS || say player_open FAIL
+has "＋撸点" && say player_ludian PASS || say player_ludian FAIL
+# edge switch expands 4 squares
+tap_text "寸止挑战"; sleep 1; shot 10-edge-modes
+has "七彩" && say edge_modes PASS || say edge_modes FAIL
+# constant slow mode
+tap_desc "edge_mode_0"; sleep 1; shot 11-edge-slow
+has "慢速 SLOW" && say edge_constant PASS || say edge_constant FAIL
+has "NEXT" && say edge_constant_no_next FAIL || say edge_constant_no_next PASS
+# clean screen after ~1.8s: chrome hidden, strip remains
+sleep 3; shot 12-edge-clean; dump
+grep -q "慢速 SLOW" ui.xml && ! grep -q "寸止挑战" ui.xml && say edge_clean PASS || say edge_clean FAIL
+# tap video -> chrome back
+center_tap; shot 13-edge-chrome; has "寸止挑战" && say edge_chrome_back PASS || say edge_chrome_back FAIL
+# pause linkage: tap pause, strip stays, no crash; resume
+tap_text "❚❚" || true; sleep 1; shot 14-paused
+has "慢速 SLOW" && say pause_link PASS || say pause_link FAIL
+tap_text "▶" || true; sleep 1
+# switch off resets
+tap_text "寸止挑战"; sleep 1; shot 15-edge-off; dump
+grep -q "慢速 SLOW" ui.xml && say edge_off FAIL || say edge_off PASS
+# rainbow one round: 8+7+5+3+10=33s to 射吧, sample phases
+tap_text "寸止挑战"; sleep 1; tap_desc "edge_mode_3"; sleep 2; shot 16-rainbow-slow
+has "慢速 SLOW" && has "NEXT" && say rainbow_start PASS || say rainbow_start FAIL
+sleep 8; center_tap; shot 17-rainbow-mid; dump
+grep -Eq "中速 NORMAL|快速 FAST" ui.xml && say rainbow_advance PASS || say rainbow_advance FAIL
+# wait through remaining phases to 射吧 (total ~33s from start; already ~11s)
+for i in $(seq 1 30); do dump; grep -q "射吧" ui.xml && break; sleep 2; center_tap; done
+shot 18-rainbow-final; has "射吧" && say rainbow_final PASS || say rainbow_final FAIL
+has "NEXT" && say rainbow_final_no_next FAIL || say rainbow_final_no_next PASS
+# off final
+tap_text "寸止挑战" || { center_tap; tap_text "寸止挑战"; }
+sleep 1; dump; grep -q "射吧" ui.xml && say rainbow_off FAIL || say rainbow_off PASS
+adb shell input keyevent 4; sleep 2; shot 19-back
 adb logcat -d > logcat.txt
-adb shell pidof $PKG >/dev/null && echo "RESULT no_crash PASS" || echo "RESULT no_crash FAIL"
-ls -lh *.png
+grep -q "FATAL EXCEPTION" logcat.txt && say no_crash FAIL || say no_crash PASS
+echo "OVERALL $([ $FAIL = 0 ] && echo PASS || echo FAIL)"; exit $FAIL
