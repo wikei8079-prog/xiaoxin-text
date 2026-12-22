@@ -59,7 +59,9 @@ tap_text "写真"; sleep 2; shot 06-gallery
 if tap_text "photo2"; then sleep 2; shot 07-photo; adb shell input keyevent 4; sleep 1; say gallery_open PASS; else say gallery_open FAIL; fi
 # open player via home 播放 pill
 tap_text "首页"; sleep 2; shot 07b-home2
-adb shell input tap 255 335; sleep 5; shot 09-player
+adb shell input tap 255 335; sleep 5; shot 08-detail
+for xy in "198 145" "270 145" "198 168" "270 168"; do adb shell input tap $xy; sleep 4; dump; grep -q edge_challenge ui.xml && break; done
+shot 09-player
 say detail_open PASS
 # edge switch expands 4 squares
 tap_desc "edge_challenge"; sleep 1; shot 10-edge-modes
