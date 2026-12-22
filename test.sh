@@ -63,7 +63,8 @@ for i in 1 2 3; do tap_text "khtest"; sleep 2; has "全部视频" && break; done
 shot 07b-group
 adb shell input tap 95 275; sleep 4; shot 08-detail
 say detail_open PASS
-adb shell input tap 198 168; sleep 4; shot 09-player
+for xy in "198 168" "190 160" "210 175" "270 168"; do adb shell input tap $xy; sleep 3; dump; grep -q edge_challenge ui.xml && break; done
+shot 09-player
 has "寸止挑战" && say player_open PASS || say player_open FAIL
 has "＋撸点" && say player_ludian PASS || say player_ludian FAIL
 # edge switch expands 4 squares
