@@ -26,7 +26,7 @@ PY
 }
 tap_text(){ dump; c=$(tap_attr text "$1"); if [ -n "$c" ]; then adb shell input tap $c; sleep 1; return 0; fi; echo "tap miss: $1"; return 1; }
 tap_desc(){ dump; c=$(tap_attr content-desc "$1"); if [ -n "$c" ]; then adb shell input tap $c; sleep 1; return 0; fi; echo "tap desc miss: $1"; return 1; }
-has(){ dump; grep -q "$1" ui.xml; }
+has(){ for i in 1 2 3 4; do dump; grep -q "$1" ui.xml && return 0; sleep 2; done; return 1; }
 wait_text(){ for i in $(seq 1 30); do dump; grep -q "$1" ui.xml && return 0; sleep 1; done; echo "wait miss: $1"; return 1; }
 center_tap(){ read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' '); adb shell input tap $((W/2)) $((H/3)); sleep 1; }
 tap_rel(){ read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' '); adb shell input tap $((W*$1/100)) $((H*$2/100)); sleep 1; }
