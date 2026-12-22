@@ -61,7 +61,7 @@ tap_text "视频"; sleep 2
 tap_text "khtest"; sleep 2; shot 07b-group
 if tap_text "alpha"; then sleep 4; shot 08-detail; else say detail_open FAIL; fi
 has "alpha" && say detail_open PASS || say detail_open FAIL
-if tap_text "▯ 竖屏"; then sleep 4; shot 09-player; else say player_open FAIL; fi
+if tap_text "竖屏"; then sleep 4; shot 09-player; else say player_open FAIL; fi
 has "寸止挑战" && say player_open PASS || say player_open FAIL
 has "＋撸点" && say player_ludian PASS || say player_ludian FAIL
 # edge switch expands 4 squares
