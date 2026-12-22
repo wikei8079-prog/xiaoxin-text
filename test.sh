@@ -62,7 +62,9 @@ tap_text "视频"; sleep 2
 tap_text "khtest"; sleep 2; shot 07b-group
 if tap_text "alpha"; then sleep 4; shot 08-detail; else say detail_open FAIL; fi
 has "alpha" && say detail_open PASS || say detail_open FAIL
-if tap_desc "play_portrait"; then sleep 4; shot 09-player; else say player_open FAIL; fi
+dump; echo "UITEXTS $(grep -o 'text=\"[^\"]*\"' ui.xml | tr '\n' ' ')"
+adb shell wm size
+adb shell input tap 198 168; sleep 4; shot 09-player
 has "寸止挑战" && say player_open PASS || say player_open FAIL
 has "＋撸点" && say player_ludian PASS || say player_ludian FAIL
 # edge switch expands 4 squares
