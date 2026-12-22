@@ -2,9 +2,9 @@
 # v8.37 emulator full run (Kei: 模拟器全跑完无误再交付)
 PKG=com.wikei.khyingku
 which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1)
-ffmpeg -y -f lavfi -i testsrc=duration=90:size=640x360:rate=15 -f lavfi -i sine=frequency=440:duration=90 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest sample1.mp4 >/dev/null 2>&1
-ffmpeg -y -f lavfi -i smptebars=duration=90:size=640x360:rate=15 -f lavfi -i sine=frequency=660:duration=90 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest sample2.mp4 >/dev/null 2>&1
-ffmpeg -y -f lavfi -i color=c=teal:duration=90:size=640x360:rate=15 -f lavfi -i sine=frequency=550:duration=90 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest sample3.mp4 >/dev/null 2>&1
+ffmpeg -y -f lavfi -i testsrc=duration=60:size=640x360:rate=15 -f lavfi -i sine=frequency=440:duration=60 -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -shortest sample1.mp4 >/dev/null 2>&1
+ffmpeg -y -f lavfi -i smptebars=duration=60:size=640x360:rate=15 -f lavfi -i sine=frequency=660:duration=60 -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -shortest sample2.mp4 >/dev/null 2>&1
+ffmpeg -y -f lavfi -i color=c=teal:duration=60:size=640x360:rate=15 -f lavfi -i sine=frequency=550:duration=60 -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -shortest sample3.mp4 >/dev/null 2>&1
 ffmpeg -y -f lavfi -i color=c=orange:size=640x800 -frames:v 1 img1.jpg >/dev/null 2>&1
 ffmpeg -y -f lavfi -i color=c=purple:size=640x800 -frames:v 1 img2.jpg >/dev/null 2>&1
 FAIL=0
@@ -91,7 +91,7 @@ has "慢速 SLOW" && has "NEXT" && say rainbow_start PASS || say rainbow_start F
 sleep 8; center_tap; shot 17-rainbow-mid; dump
 grep -Eq "中速 NORMAL|快速 FAST" ui.xml && say rainbow_advance PASS || say rainbow_advance FAIL
 # wait through remaining phases to 射吧 (total ~33s from start; already ~11s)
-for i in $(seq 1 30); do dump; grep -q "射吧" ui.xml && break; sleep 2; center_tap; done
+sleep 26; center_tap; sleep 1
 shot 18-rainbow-final; has "射吧" && say rainbow_final PASS || say rainbow_final FAIL
 has "NEXT" && say rainbow_final_no_next FAIL || say rainbow_final_no_next PASS
 # off final
