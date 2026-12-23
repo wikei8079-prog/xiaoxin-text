@@ -15,7 +15,7 @@ PY
 tap(){ dump; c=$(tap_text "$1"); if [ -n "$c" ]; then adb shell input tap $c; sleep 1; return 0; fi; echo "tap miss: $1"; return 1; }
 type_into(){ # hint text value
   if tap "$1"; then adb shell input text "$2"; sleep 1; adb shell input keyevent 111; sleep 1; return 0; fi; return 1; }
-scroll(){ adb shell input swipe 540 1800 540 700 400; sleep 2; }
+scroll(){ adb shell input swipe 540 1600 540 450 800; sleep 2; }
 
 adb install -r app.apk || { say install FAIL; exit 1; }
 say install PASS
@@ -26,7 +26,7 @@ alive && say launch PASS || say launch FAIL
 dump; echo "UITEXTS $(grep -o 'text="[^"]*"' ui.xml | head -40 | tr '\n' ' ')"
 tap "我的" || adb shell input tap 950 2280; sleep 2
 dump; echo "UITEXTS $(grep -o 'text="[^"]*"' ui.xml | head -60 | tr '\n' ' ')"
-for i in 1 2 3 4 5 6; do dump; grep -q 'text="Telegram"' ui.xml && break; scroll; done
+for i in 1 2 3 4 5 6 7 8; do dump; grep -q 'text="Telegram"' ui.xml && break; scroll; dump; echo "UITEXTS $(grep -o 'text="[^"]*"' ui.xml | tail -30 | tr '\n' ' ')"; done
 tap "Telegram" || true; sleep 3
 dump; echo "UITEXTS $(grep -o 'text="[^"]*"' ui.xml | head -40 | tr '\n' ' ')"
 for i in 1 2 3; do dump; grep -q "Telegram 直连" ui.xml && break; scroll; done
