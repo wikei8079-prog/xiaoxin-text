@@ -34,7 +34,9 @@ adb shell screencap -p /sdcard/tg1.png; adb pull /sdcard/tg1.png tg1.png >/dev/n
 # fake creds + save/start (x86_64 emu: arm64 so load fails -> must show error, not crash)
 type_into "api_id" "12345678" || true
 type_into "api_hash" "0123456789abcdef0123456789abcdef" || true
+adb shell input keyevent 4; sleep 1; dump; echo "AFTERKB $(grep -o 'text="[^"]*"' ui.xml | head -30 | tr '\n' ' ')"
 type_into "手机号" "+8613800000000" || true
+adb shell input keyevent 4; sleep 1
 tap_scroll "保存凭据并启动" || true; sleep 4
 alive && say start_no_crash PASS || say start_no_crash FAIL
 dump; grep -o 'text="状态：[^"]*"' ui.xml | head -2
