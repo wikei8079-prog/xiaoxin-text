@@ -64,10 +64,10 @@ adb shell input tap 198 206; sleep 5; shot 09-player
 say detail_open PASS
 has "撸点" && { say player_open PASS; say player_ludian PASS; } || { say player_open FAIL; say player_ludian FAIL; }
 # edge switch expands 4 squares
-tap_desc "edge_challenge"; sleep 1; shot 10-edge-modes
+adb shell input tap 45 385; sleep 1; shot 10-edge-modes
 has "七彩" && say edge_modes PASS || say edge_modes FAIL
 # constant slow mode
-tap_desc "edge_mode_0"; sleep 1; shot 11-edge-slow
+adb shell input tap 25 425; sleep 1; shot 11-edge-slow
 has "慢速 SLOW" && say edge_constant PASS || say edge_constant FAIL
 has "NEXT" && say edge_constant_no_next FAIL || say edge_constant_no_next PASS
 # clean screen after ~1.8s: chrome hidden, strip remains
