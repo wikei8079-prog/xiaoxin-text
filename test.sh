@@ -2,9 +2,9 @@
 # v8.37 emulator full run (Kei: 模拟器全跑完无误再交付)
 PKG=com.wikei.khyingku
 which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1)
-ffmpeg -y -f lavfi -i testsrc=duration=60:size=640x360:rate=15 -f lavfi -i sine=frequency=440:duration=60 -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -shortest sample1.mp4 >/dev/null 2>&1
-ffmpeg -y -f lavfi -i smptebars=duration=60:size=640x360:rate=15 -f lavfi -i sine=frequency=660:duration=60 -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -shortest sample2.mp4 >/dev/null 2>&1
-ffmpeg -y -f lavfi -i color=c=teal:duration=60:size=640x360:rate=15 -f lavfi -i sine=frequency=550:duration=60 -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -shortest sample3.mp4 >/dev/null 2>&1
+ffmpeg -y -f lavfi -i testsrc=duration=120:size=640x360:rate=15 -f lavfi -i sine=frequency=440:duration=120 -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -shortest sample1.mp4 >/dev/null 2>&1
+ffmpeg -y -f lavfi -i smptebars=duration=120:size=640x360:rate=15 -f lavfi -i sine=frequency=660:duration=120 -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -shortest sample2.mp4 >/dev/null 2>&1
+ffmpeg -y -f lavfi -i color=c=teal:duration=120:size=640x360:rate=15 -f lavfi -i sine=frequency=550:duration=120 -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -shortest sample3.mp4 >/dev/null 2>&1
 ffmpeg -y -f lavfi -i color=c=orange:size=640x800 -frames:v 1 img1.jpg >/dev/null 2>&1
 ffmpeg -y -f lavfi -i color=c=purple:size=640x800 -frames:v 1 img2.jpg >/dev/null 2>&1
 FAIL=0
