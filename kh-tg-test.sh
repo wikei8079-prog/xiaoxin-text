@@ -48,6 +48,7 @@ dump; grep -o 'text="状态：[^"]*"' ui.xml | head -2
 adb shell screencap -p /sdcard/tg2.png; adb pull /sdcard/tg2.png tg2.png >/dev/null 2>&1
 # channel UI + upload entry taps must not crash when not logged in
 tap_scroll "选择频道" || true; sleep 3; alive && say pick_channel_no_crash PASS || say pick_channel_no_crash FAIL
+tap "取消" || true; sleep 1
 tap_scroll "试传 1 部" || true; sleep 3; alive && say test_upload_no_crash PASS || say test_upload_no_crash FAIL
 tap_scroll "新建 kh 频道" || true; sleep 3; alive && say create_channel_no_crash PASS || say create_channel_no_crash FAIL
 
