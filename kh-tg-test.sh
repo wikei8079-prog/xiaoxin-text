@@ -15,7 +15,7 @@ PY
 tap(){ dump; c=$(tap_text "$1"); if [ -n "$c" ]; then adb shell input tap $c; sleep 1; return 0; fi; echo "tap miss: $1"; return 1; }
 type_into(){ # hint text value
   if tap "$1"; then adb shell input text "$2"; sleep 1; sleep 1; return 0; fi; return 1; }
-scroll(){ adb shell input swipe 540 1500 540 900 900; sleep 1; }
+scroll(){ adb shell input keyevent 93; sleep 1; adb shell input swipe 540 1500 540 900 900; sleep 1; }
 tap_scroll(){ for i in 1 2 3 4 5 6; do dump; c=$(tap_text "$1"); if [ -n "$c" ]; then adb shell input tap $c; sleep 1; return 0; fi; scroll; done; echo "tap miss: $1"; return 1; }
 
 for id in $(adb shell ime list -s | tr -d "\r"); do adb shell ime disable "$id" >/dev/null 2>&1 || true; done
