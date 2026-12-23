@@ -35,6 +35,8 @@ adb shell am force-stop $PKG; sleep 1
 adb shell am start -n $PKG/.MainActivity --es import_library /sdcard/Android/data/$PKG/files/library.json >/dev/null; sleep 8
 adb shell am force-stop $PKG; sleep 1
 adb shell am start -n $PKG/.MainActivity --ez seed_demo true >/dev/null; sleep 8
+# dismiss Pixel Launcher ANR if present
+for i in 1 2 3; do dump; if grep -q "isn't responding" ui.xml; then tap_text "Wait"; sleep 3; else break; fi; done
 shot 01-home
 scroll; shot 02-home-scroll
 tap_text "视频"; sleep 3; shot 03-video
