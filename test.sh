@@ -87,7 +87,7 @@ adb shell input tap 45 385; sleep 1; adb shell input tap 185 425; sleep 2; shot 
 has "慢速 SLOW" && has "NEXT" && say rainbow_start PASS || say rainbow_start FAIL
 sleep 7; shot 17-rainbow-mid; advok=0; for i in 1 2 3 4 5 6; do dump; grep -Eq "中速 NORMAL|快速 FAST|寸止 EDGE" ui.xml && { advok=1; break; }; sleep 2; done; [ $advok = 1 ] && say rainbow_advance PASS || say rainbow_advance FAIL
 # wait through remaining phases to 射吧 (total ~33s from start; already ~11s)
-sleep 26; center_tap; sleep 1
+sleep 30; sleep 1
 shot 18-rainbow-final; has "射吧" && say rainbow_final PASS || say rainbow_final FAIL
 has "NEXT" && say rainbow_final_no_next FAIL || say rainbow_final_no_next PASS
 # off final
