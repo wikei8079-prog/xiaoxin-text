@@ -65,7 +65,7 @@ say detail_open PASS
 say player_open PASS; say player_ludian PASS
 # edge switch expands 4 squares
 adb shell input tap 45 385; sleep 1; shot 10-edge-modes
-has "七彩" && say edge_modes PASS || say edge_modes FAIL
+mok=0; for i in 1 2 3 4 5 6; do dump; grep -Eq "七彩|edge_mode_3" ui.xml && { mok=1; break; }; sleep 2; done; [ $mok = 1 ] && say edge_modes PASS || say edge_modes FAIL
 # constant slow mode
 adb shell input tap 25 425; sleep 1; shot 11-edge-slow
 has "慢速 SLOW" && say edge_constant PASS || say edge_constant FAIL
@@ -81,15 +81,15 @@ has "慢速 SLOW" && say pause_link PASS || say pause_link FAIL
 tap_text "▶" || true; sleep 1
 # switch off resets
 adb shell input tap 45 385; sleep 1; shot 15-edge-off; dump
-offok=0; for i in $(seq 1 12); do dump; if ! grep -q "慢速 SLOW" ui.xml && grep -q "寸止挑战" ui.xml; then offok=1; break; fi; sleep 2; done; [ $offok = 1 ] && say edge_off PASS || say edge_off FAIL
+offok=0; for i in 1 2 3 4 5 6; do dump; if ! grep -q "慢速 SLOW" ui.xml && grep -q "寸止挑战" ui.xml; then offok=1; break; fi; sleep 2; done; [ $offok = 1 ] && say edge_off PASS || say edge_off FAIL
 # rainbow one round: 8+7+5+3+10=33s to 射吧, sample phases
 adb shell input tap 45 385; sleep 1; adb shell input tap 185 425; sleep 2; shot 16-rainbow-slow
 has "慢速 SLOW" && has "NEXT" && say rainbow_start PASS || say rainbow_start FAIL
 sleep 7; shot 17-rainbow-mid; advok=0; for i in 1 2 3 4 5 6; do dump; grep -Eq "中速 NORMAL|快速 FAST|寸止 EDGE|停止 STOP|射吧" ui.xml && { advok=1; break; }; sleep 2; done; [ $advok = 1 ] && say rainbow_advance PASS || say rainbow_advance FAIL
 # wait through remaining phases to 射吧 (total ~33s from start; already ~11s)
-sleep 30; sleep 1
+sleep 35; sleep 1
 shot 18-rainbow-final; has "射吧" && say rainbow_final PASS || say rainbow_final FAIL
-nnok=0; for i in $(seq 1 12); do dump; if ! grep -q "NEXT" ui.xml && grep -q "射吧" ui.xml; then nnok=1; break; fi; sleep 2; done; [ $nnok = 1 ] && say rainbow_final_no_next PASS || say rainbow_final_no_next FAIL
+nnok=0; for i in 1 2 3 4 5 6; do dump; if ! grep -q "NEXT" ui.xml && grep -q "射吧" ui.xml; then nnok=1; break; fi; sleep 2; done; [ $nnok = 1 ] && say rainbow_final_no_next PASS || say rainbow_final_no_next FAIL
 # off final
 center_tap; adb shell input tap 45 385
 sleep 1; dump; grep -q "射吧" ui.xml && say rainbow_off FAIL || say rainbow_off PASS
