@@ -22,6 +22,10 @@ for id in $(adb shell ime list -s | tr -d "\r"); do adb shell ime disable "$id" 
 adb install -r app.apk || { say install FAIL; exit 1; }
 say install PASS
 adb shell pm grant $PKG android.permission.READ_MEDIA_VIDEO || true
+adb shell mkdir -p /sdcard/Movies
+for f in sample1.mp4 sample2.mp4 sample3.mp4; do [ -f "$f" ] && adb push "$f" /sdcard/Movies/ >/dev/null 2>&1; done
+adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Movies/sample1.mp4 >/dev/null 2>&1 || true
+sleep 2
 adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 6
 alive && say launch PASS || say launch FAIL
 # navigate: 我的 -> Telegram (scroll/find)
