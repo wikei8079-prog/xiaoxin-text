@@ -57,6 +57,18 @@ if ! tap_text "泳池边的体育生"; then read W H <<< $(adb shell wm size | g
 sleep 4; shot 12-detail
 read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' '); adb shell input tap $((W*87/100)) $((H*635/1000)); sleep 5; shot 13-player
 tap_text "寸止挑战"; sleep 2; shot 14-edge-modes
+
+# Telegram 上传页/选片/队列/还没上传/已上传（v8.82 展览）
+tap_text "我的"; sleep 2; scroll
+if tap_text "Telegram"; then sleep 4; shot 15-telegram; 
+  if tap_text "选择视频上传"; then sleep 4; shot 16-tg-picker; back; fi
+  dump; grep -o 'text="[^"]*队列[^"]*"' ui.xml | head
+  if tap_text "队列"; then sleep 3; shot 17-tg-queue;
+    tap_text "还没上传"; sleep 3; shot 18-tg-pending;
+    tap_text "已上传"; sleep 3; shot 19-tg-uploaded; back; fi
+  back; fi
+# 来源页
+tap_text "视频"; sleep 3; shot 20-sources
 dump; grep -o 'text="[^"]*"' ui.xml | head -40
 adb logcat -d > logcat.txt; grep -c "FATAL EXCEPTION" logcat.txt || true
 echo DONE
