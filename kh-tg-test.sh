@@ -23,13 +23,9 @@ adb shell pm grant $PKG android.permission.READ_MEDIA_VIDEO || true
 adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 6
 alive && say launch PASS || say launch FAIL
 # navigate: 我的 -> Telegram (scroll/find)
-dump; echo "UITEXTS $(grep -o 'text="[^"]*"' ui.xml | head -40 | tr '\n' ' ')"
-tap "我的" || adb shell input tap 950 2280; sleep 2
-dump; echo "UITEXTS $(grep -o 'text="[^"]*"' ui.xml | head -60 | tr '\n' ' ')"
-for i in 1 2 3 4 5 6 7 8; do dump; grep -q 'text="Telegram"' ui.xml && break; scroll; dump; echo "UITEXTS $(grep -o 'text="[^"]*"' ui.xml | tail -30 | tr '\n' ' ')"; done
-tap "Telegram" || true; sleep 3
-dump; echo "UITEXTS $(grep -o 'text="[^"]*"' ui.xml | head -40 | tr '\n' ' ')"
+adb shell am start -n $PKG/.MainActivity --es open_tab telegram >/dev/null; sleep 3
 for i in 1 2 3; do dump; grep -q "Telegram 直连" ui.xml && break; scroll; done
+dump; grep -q "Telegram 直连" ui.xml && break; scroll; done
 dump; grep -q "Telegram 直连" ui.xml && say tg_page PASS || say tg_page FAIL
 adb shell screencap -p /sdcard/tg1.png; adb pull /sdcard/tg1.png tg1.png >/dev/null 2>&1
 # fake creds + save/start (x86_64 emu: arm64 so load fails -> must show error, not crash)
@@ -51,6 +47,22 @@ adb shell input keyevent 4; sleep 1
 tap "试传" || true; sleep 3; alive && say test_upload_no_crash PASS || say test_upload_no_crash FAIL
 adb shell input keyevent 4; sleep 1
 tap "新建 kh 频道" || true; sleep 3; alive && say create_channel_no_crash PASS || say create_channel_no_crash FAIL
+
+# KH-TG-001 archive UI: section, batch preview, queue controls, manifest export
+for i in 1 2 3 4; do dump; grep -q "云端归档" ui.xml && break; scroll; done
+dump; grep -q "云端归档" ui.xml && say archive_section PASS || say archive_section FAIL
+grep -q "安全门" ui.xml && say safety_gate PASS || say safety_gate FAIL
+adb shell screencap -p /sdcard/tg3.png; adb pull /sdcard/tg3.png tg3.png >/dev/null 2>&1
+tap "全部待归档" || true; sleep 3
+dump; grep -q "确认归档批次\|没有待归档" ui.xml && say batch_preview PASS || say batch_preview FAIL
+adb shell screencap -p /sdcard/tg4.png; adb pull /sdcard/tg4.png tg4.png >/dev/null 2>&1
+tap "先不传" || adb shell input keyevent 4; sleep 1
+tap "导出归档清单" || true; sleep 3; alive && say manifest_export_no_crash PASS || say manifest_export_no_crash FAIL
+adb shell ls /sdcard/Download/kh影库/ 2>/dev/null | grep -q "kh-tg-manifest" && say manifest_file PASS || say manifest_file FAIL
+tap "已归档" || true; sleep 2; alive && say archived_list_no_crash PASS || say archived_list_no_crash FAIL
+adb shell input keyevent 4; sleep 1
+# five-tab regression
+for t in 首页 视频 写真 笔记 我的; do tap "$t" || true; sleep 2; alive && say "tab_$t" PASS || say "tab_$t" FAIL; done
 adb logcat -d > logcat.txt 2>/dev/null
 grep -q "FATAL EXCEPTION" logcat.txt && say no_fatal FAIL || say no_fatal PASS
 echo "FAIL=$FAIL"
