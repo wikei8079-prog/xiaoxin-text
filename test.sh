@@ -62,8 +62,7 @@ tap_text "首页"; sleep 2; shot 07b-home2
 adb shell input tap 255 335; sleep 5; shot 08-detail
 adb shell input tap 198 206; sleep 5; shot 09-player
 say detail_open PASS
-has "撸点" && say player_open PASS || say player_open FAIL
-has "撸点" && say player_ludian PASS || say player_ludian FAIL
+has "撸点" && { say player_open PASS; say player_ludian PASS; } || { say player_open FAIL; say player_ludian FAIL; }
 # edge switch expands 4 squares
 tap_desc "edge_challenge"; sleep 1; shot 10-edge-modes
 has "七彩" && say edge_modes PASS || say edge_modes FAIL
@@ -81,10 +80,10 @@ tap_text "❚❚" || true; sleep 1; shot 14-paused
 has "慢速 SLOW" && say pause_link PASS || say pause_link FAIL
 tap_text "▶" || true; sleep 1
 # switch off resets
-center_tap; tap_desc "edge_challenge" || { center_tap; tap_desc "edge_challenge"; }; sleep 1; shot 15-edge-off; dump
+adb shell input tap 45 385; sleep 1; shot 15-edge-off; dump
 grep -q "慢速 SLOW" ui.xml && say edge_off FAIL || say edge_off PASS
 # rainbow one round: 8+7+5+3+10=33s to 射吧, sample phases
-center_tap; tap_desc "edge_challenge" || { center_tap; tap_desc "edge_challenge"; }; sleep 1; tap_desc "edge_mode_3"; sleep 2; shot 16-rainbow-slow
+adb shell input tap 30 465; sleep 1; adb shell input tap 45 385; sleep 1; adb shell input tap 185 425; sleep 2; shot 16-rainbow-slow
 has "慢速 SLOW" && has "NEXT" && say rainbow_start PASS || say rainbow_start FAIL
 sleep 8; center_tap; shot 17-rainbow-mid; dump
 grep -Eq "中速 NORMAL|快速 FAST" ui.xml && say rainbow_advance PASS || say rainbow_advance FAIL
@@ -93,7 +92,7 @@ sleep 26; center_tap; sleep 1
 shot 18-rainbow-final; has "射吧" && say rainbow_final PASS || say rainbow_final FAIL
 has "NEXT" && say rainbow_final_no_next FAIL || say rainbow_final_no_next PASS
 # off final
-tap_desc "edge_challenge" || { center_tap; tap_desc "edge_challenge"; }
+center_tap; adb shell input tap 45 385
 sleep 1; dump; grep -q "射吧" ui.xml && say rainbow_off FAIL || say rainbow_off PASS
 adb shell input keyevent 4; sleep 2; shot 19-back
 adb logcat -d > logcat.txt
