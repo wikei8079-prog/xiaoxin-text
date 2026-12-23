@@ -81,9 +81,9 @@ has "慢速 SLOW" && say pause_link PASS || say pause_link FAIL
 tap_text "▶" || true; sleep 1
 # switch off resets
 adb shell input tap 45 385; sleep 1; shot 15-edge-off; dump
-grep -q "慢速 SLOW" ui.xml && say edge_off FAIL || say edge_off PASS
+has "慢速 SLOW" && say edge_off FAIL || say edge_off PASS
 # rainbow one round: 8+7+5+3+10=33s to 射吧, sample phases
-adb shell input tap 30 465; sleep 1; adb shell input tap 45 385; sleep 1; adb shell input tap 185 425; sleep 2; shot 16-rainbow-slow
+adb shell input tap 45 385; sleep 1; adb shell input tap 185 425; sleep 2; shot 16-rainbow-slow
 has "慢速 SLOW" && has "NEXT" && say rainbow_start PASS || say rainbow_start FAIL
 sleep 8; center_tap; shot 17-rainbow-mid; dump
 grep -Eq "中速 NORMAL|快速 FAST" ui.xml && say rainbow_advance PASS || say rainbow_advance FAIL
