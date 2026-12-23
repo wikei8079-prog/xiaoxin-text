@@ -23,7 +23,9 @@ adb shell pm grant $PKG android.permission.READ_MEDIA_VIDEO || true
 adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 6
 alive && say launch PASS || say launch FAIL
 # navigate: 我的 -> Telegram (scroll/find)
-adb shell am start -n $PKG/.MainActivity --es open_tab telegram >/dev/null; sleep 3
+adb shell am force-stop $PKG; sleep 1
+adb shell am start -W -n $PKG/.MainActivity --es open_tab telegram; sleep 5
+dump; echo "UITEXTS $(grep -o 'text="[^"]*"' ui.xml | head -50 | tr '\n' ' ')"
 for i in 1 2 3; do dump; grep -q "Telegram 直连" ui.xml && break; scroll; done
 dump; grep -q "Telegram 直连" ui.xml && say tg_page PASS || say tg_page FAIL
 adb shell screencap -p /sdcard/tg1.png; adb pull /sdcard/tg1.png tg1.png >/dev/null 2>&1
