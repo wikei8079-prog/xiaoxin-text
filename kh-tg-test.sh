@@ -16,6 +16,7 @@ tap(){ dump; c=$(tap_text "$1"); if [ -n "$c" ]; then adb shell input tap $c; sl
 type_into(){ # hint text value
   if tap "$1"; then adb shell input text "$2"; sleep 1; sleep 1; return 0; fi; return 1; }
 scroll(){ adb shell input swipe 540 1600 540 450 800; sleep 2; }
+tap_scroll(){ for i in 1 2 3 4 5 6 7 8; do dump; c=$(tap_text "$1"); if [ -n "$c" ]; then adb shell input tap $c; sleep 1; return 0; fi; scroll; done; echo "tap miss: $1"; return 1; }
 
 for id in $(adb shell ime list -s | tr -d "\r"); do adb shell ime disable "$id" >/dev/null 2>&1 || true; done
 adb install -r app.apk || { say install FAIL; exit 1; }
@@ -33,22 +34,20 @@ adb shell screencap -p /sdcard/tg1.png; adb pull /sdcard/tg1.png tg1.png >/dev/n
 # fake creds + save/start (x86_64 emu: arm64 so load fails -> must show error, not crash)
 type_into "api_id" "12345678" || true
 type_into "api_hash" "0123456789abcdef0123456789abcdef" || true
-tap "保存凭据并启动" || true; sleep 4
+type_into "手机号" "+8613800000000" || true
+tap_scroll "保存凭据并启动" || true; sleep 4
 alive && say start_no_crash PASS || say start_no_crash FAIL
 dump; grep -o 'text="状态：[^"]*"' ui.xml | head -2
 grep -q "TDLib 加载失败\|启动中\|待手机号\|参数被拒" ui.xml && say tdlib_state_shown PASS || say tdlib_state_shown FAIL
 # fake phone + send code: the exact crash repro
-type_into "手机号" "+8613800000000" || true
-tap "发验证码" || true; sleep 5
+tap "发验证码" || tap_scroll "发验证码" || true; sleep 5
 alive && say send_code_no_crash PASS || say send_code_no_crash FAIL
 dump; grep -o 'text="状态：[^"]*"' ui.xml | head -2
 adb shell screencap -p /sdcard/tg2.png; adb pull /sdcard/tg2.png tg2.png >/dev/null 2>&1
 # channel UI + upload entry taps must not crash when not logged in
-tap "选择频道" || true; sleep 3; alive && say pick_channel_no_crash PASS || say pick_channel_no_crash FAIL
-adb shell input keyevent 4; sleep 1
-tap "试传" || true; sleep 3; alive && say test_upload_no_crash PASS || say test_upload_no_crash FAIL
-adb shell input keyevent 4; sleep 1
-tap "新建 kh 频道" || true; sleep 3; alive && say create_channel_no_crash PASS || say create_channel_no_crash FAIL
+tap_scroll "选择频道" || true; sleep 3; alive && say pick_channel_no_crash PASS || say pick_channel_no_crash FAIL
+tap_scroll "试传 1 部" || true; sleep 3; alive && say test_upload_no_crash PASS || say test_upload_no_crash FAIL
+tap_scroll "新建 kh 频道" || true; sleep 3; alive && say create_channel_no_crash PASS || say create_channel_no_crash FAIL
 
 # KH-TG-001 archive UI: section, batch preview, queue controls, manifest export
 for i in 1 2 3 4 5 6 7 8; do dump; grep -q "云端归档" ui.xml && break; scroll; done
@@ -56,13 +55,13 @@ dump; echo "UITEXTS2 $(grep -o 'text="[^"]*"' ui.xml | head -60 | tr '\n' ' ')"
 dump; grep -q "云端归档" ui.xml && say archive_section PASS || say archive_section FAIL
 grep -q "安全门" ui.xml && say safety_gate PASS || say safety_gate FAIL
 adb shell screencap -p /sdcard/tg3.png; adb pull /sdcard/tg3.png tg3.png >/dev/null 2>&1
-tap "全部待归档" || true; sleep 3
+tap_scroll "全部待归档" || true; sleep 3
 dump; grep -q "确认归档批次\|没有待归档" ui.xml && say batch_preview PASS || say batch_preview FAIL
 adb shell screencap -p /sdcard/tg4.png; adb pull /sdcard/tg4.png tg4.png >/dev/null 2>&1
 tap "先不传" || adb shell input keyevent 4; sleep 1
-tap "导出归档清单" || true; sleep 3; alive && say manifest_export_no_crash PASS || say manifest_export_no_crash FAIL
+tap_scroll "导出归档清单" || true; sleep 3; alive && say manifest_export_no_crash PASS || say manifest_export_no_crash FAIL
 adb shell ls /sdcard/Download/kh影库/ 2>/dev/null | grep -q "kh-tg-manifest" && say manifest_file PASS || say manifest_file FAIL
-tap "已归档" || true; sleep 2; alive && say archived_list_no_crash PASS || say archived_list_no_crash FAIL
+tap_scroll "已归档" || true; sleep 2; alive && say archived_list_no_crash PASS || say archived_list_no_crash FAIL
 adb shell input keyevent 4; sleep 1
 # five-tab regression
 for t in 首页 视频 写真 笔记 我的; do tap "$t" || true; sleep 2; alive && say "tab_$t" PASS || say "tab_$t" FAIL; done
