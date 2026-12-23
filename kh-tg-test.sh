@@ -25,7 +25,6 @@ alive && say launch PASS || say launch FAIL
 # navigate: 我的 -> Telegram (scroll/find)
 adb shell am start -n $PKG/.MainActivity --es open_tab telegram >/dev/null; sleep 3
 for i in 1 2 3; do dump; grep -q "Telegram 直连" ui.xml && break; scroll; done
-dump; grep -q "Telegram 直连" ui.xml && break; scroll; done
 dump; grep -q "Telegram 直连" ui.xml && say tg_page PASS || say tg_page FAIL
 adb shell screencap -p /sdcard/tg1.png; adb pull /sdcard/tg1.png tg1.png >/dev/null 2>&1
 # fake creds + save/start (x86_64 emu: arm64 so load fails -> must show error, not crash)
