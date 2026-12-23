@@ -14,9 +14,10 @@ PY
 }
 tap(){ dump; c=$(tap_text "$1"); if [ -n "$c" ]; then adb shell input tap $c; sleep 1; return 0; fi; echo "tap miss: $1"; return 1; }
 type_into(){ # hint text value
-  if tap "$1"; then adb shell input text "$2"; sleep 1; adb shell input keyevent 111; sleep 1; adb shell input swipe 540 500 540 1500 400; sleep 1; return 0; fi; return 1; }
+  if tap "$1"; then adb shell input text "$2"; sleep 1; sleep 1; return 0; fi; return 1; }
 scroll(){ adb shell input swipe 540 1600 540 450 800; sleep 2; }
 
+for id in $(adb shell ime list -s | tr -d "\r"); do adb shell ime disable "$id" >/dev/null 2>&1 || true; done
 adb install -r app.apk || { say install FAIL; exit 1; }
 say install PASS
 adb shell pm grant $PKG android.permission.READ_MEDIA_VIDEO || true
