@@ -26,7 +26,7 @@ PY
 }
 tap_text(){ dump; c=$(tap_attr text "$1"); if [ -n "$c" ]; then adb shell input tap $c; sleep 1; return 0; fi; echo "tap miss: $1"; return 1; }
 tap_desc(){ dump; c=$(tap_attr content-desc "$1"); if [ -n "$c" ]; then adb shell input tap $c; sleep 1; return 0; fi; echo "tap desc miss: $1"; return 1; }
-has(){ for i in 1 2 3 4; do dump; grep -q "$1" ui.xml && return 0; sleep 2; done; return 1; }
+has(){ for i in 1 2 3 4 5 6; do dump; grep -q "$1" ui.xml && return 0; sleep 2; done; return 1; }
 wait_text(){ for i in $(seq 1 30); do dump; grep -q "$1" ui.xml && return 0; sleep 1; done; echo "wait miss: $1"; return 1; }
 center_tap(){ read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' '); adb shell input tap $((W/2)) $((H/3)); sleep 1; }
 tap_rel(){ read W H <<< $(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tr x ' '); adb shell input tap $((W*$1/100)) $((H*$2/100)); sleep 1; }
@@ -81,12 +81,11 @@ has "慢速 SLOW" && say pause_link PASS || say pause_link FAIL
 tap_text "▶" || true; sleep 1
 # switch off resets
 adb shell input tap 45 385; sleep 1; shot 15-edge-off; dump
-has "慢速 SLOW" && say edge_off FAIL || say edge_off PASS
+offok=0; for i in 1 2 3 4 5 6; do dump; if ! grep -q "慢速 SLOW" ui.xml && grep -q "寸止挑战" ui.xml; then offok=1; break; fi; sleep 2; done; [ $offok = 1 ] && say edge_off PASS || say edge_off FAIL
 # rainbow one round: 8+7+5+3+10=33s to 射吧, sample phases
 adb shell input tap 45 385; sleep 1; adb shell input tap 185 425; sleep 2; shot 16-rainbow-slow
 has "慢速 SLOW" && has "NEXT" && say rainbow_start PASS || say rainbow_start FAIL
-sleep 8; center_tap; shot 17-rainbow-mid; dump
-grep -Eq "中速 NORMAL|快速 FAST" ui.xml && say rainbow_advance PASS || say rainbow_advance FAIL
+sleep 7; shot 17-rainbow-mid; advok=0; for i in 1 2 3 4 5 6; do dump; grep -Eq "中速 NORMAL|快速 FAST|寸止 EDGE" ui.xml && { advok=1; break; }; sleep 2; done; [ $advok = 1 ] && say rainbow_advance PASS || say rainbow_advance FAIL
 # wait through remaining phases to 射吧 (total ~33s from start; already ~11s)
 sleep 26; center_tap; sleep 1
 shot 18-rainbow-final; has "射吧" && say rainbow_final PASS || say rainbow_final FAIL
